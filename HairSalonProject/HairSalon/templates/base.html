@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>  
+        <title>Base</title>
+        <meta charset="utf-8" name="viewport" content="width=device-width,initial-scale=1.0"/>
+        {% block head%}
+        
+        {% endblock%}
+    </head>
+    <body>
+        <header>
+            {% block header%}
+
+            {% endblock %}
+        </header>
+        <nav>
+            <ul>
+            </ul>
+        </nav>
+        <main>
+            <section id="main">
+                {% block section %}
+                    
+                {% endblock %}
+            </section>
+            <section id="flash">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category,message in messages %}
+                        <div class="flash-message.{{category}}">
+                            <p>{{ message }}</p>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                {% endwith%}
+            </section>
+        </main>
+        <footer>
+        </footer>
+    </body>
+</html>
