@@ -1,0 +1,55 @@
+ul{
+    display:flex;
+    justify-content: center;
+    list-style-type: none;
+}
+
+li:hover{
+    background-color: darkgray;
+}
+nav{
+    background-color: lightgray;
+    padding:10px;
+    
+}
+
+body{
+    margin:0px;
+}
+
+h1, h2{
+    display:flex;
+    justify-content: center;
+}
+
+.center{
+    margin:5px;
+    display:flex;
+    justify-content: center;
+
+}
+
+.list{
+    display:flex;
+    justify-content:center;
+}
+
+.form{
+    margin:20px;
+    display:flex;
+    justify-content: center;
+    flex-wrap: wrap;
+} 
+
+.success{
+    background-color:lightgreen
+}
+
+.error{
+    background-color:red;
+}
+
+
+
+
+
