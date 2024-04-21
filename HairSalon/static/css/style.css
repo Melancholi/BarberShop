@@ -32,6 +32,17 @@ a{
     padding:10px;
     margin:5px;
     border-radius: 5px;
+    font-size: 1.5em;
+}
+
+.details{
+    color: black;
+    text-decoration: none;
+    margin:0px;
+    padding:10px;
+    border-radius: 5px;
+    font-size: 1em;
+    background-color: rgb(197, 176, 140);
 }
 
 .auth{
@@ -49,13 +60,13 @@ h2{
     color:white;
 }
 
-
 .extend1{
+    background-color: rgba(255, 255, 255, 0.342);
     display: flex;
     justify-content: center;
-
+    margin:25px;
+    padding:10px;
 }
-
 
 .extend2{
     display:flex;
@@ -63,8 +74,33 @@ h2{
     justify-content: center;
     background-color: rgb(197, 176, 140);
     border-radius: 15px 0px;
-    margin:40px;
-    padding:30px;
+    margin:40px 20px 20px 20px;
+    padding:10px;
+}
+
+.extend3{
+    display:flex;
+    flex-direction: column; 
+    flex:1;
+}
+
+.extend4{
+    flex:2;
+}
+
+.extend5{
+    display:flex;
+    flex-direction: column; 
+    justify-content: center;
+    background-color: white;
+    padding:10px;
+    margin:5px;
+}
+
+button{
+    margin:10px 0px 10px 0px;
+    padding:10px;
+    border-radius: 15px;
 }
 
 
@@ -99,6 +135,8 @@ h2{
 .error{
     background-color:red;
 }
+
+
 
 
 

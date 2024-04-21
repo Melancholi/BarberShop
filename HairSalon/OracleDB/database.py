@@ -2,9 +2,6 @@ import os
 import oracledb 
 from HairSalon.OracleDB.db_config import user, psw, host,sn
 
-
-
-
 class Database:
     def __init__(self, autocommit=True):
         self.__connection = self.__connect()
