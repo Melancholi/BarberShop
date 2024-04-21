@@ -68,10 +68,6 @@ h2{
     padding:10px;
 }
 
-
-
-
-
 .extend2{
     display:flex;
     flex-direction: column; 
@@ -79,7 +75,7 @@ h2{
     background-color: rgb(197, 176, 140);
     border-radius: 15px 0px;
     margin:40px 20px 20px 20px;
-    padding:30px;
+    padding:10px;
 }
 
 .extend3{
@@ -97,7 +93,6 @@ h2{
     flex-direction: column; 
     justify-content: center;
     background-color: white;
-    border-radius: 15px 0px;
     padding:10px;
     margin:5px;
 }
