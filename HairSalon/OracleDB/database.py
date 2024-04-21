@@ -88,6 +88,17 @@ class Database:
         except oracledb.Error as err:
             print(err)
 
+    def sort_table (self, table, condition):
+        '''Returns records from a table sorted by a specified condition'''
+        try:
+            with self.get_cursor() as cursor :
+                qry=f"SELECT * FROM {table} ORDER BY {condition}"
+                cursor.execute(qry)
+                results = cursor.fetchall()
+                return results   
+        except oracledb.Error as err:
+            print(err)
+
 # ----------------------                   
 # ----------------------------
 #  1.	Create two global variables:
