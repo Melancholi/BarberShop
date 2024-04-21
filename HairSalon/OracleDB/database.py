@@ -66,6 +66,28 @@ class Database:
             print('Invalid Path')
 # ----------------------------------
 
+    def get_all_from_table (self, table):
+        '''Returns all records from a provided table'''
+        try:
+            with self.get_cursor() as cursor :
+                qry=f"SELECT * FROM {table}"
+                cursor.execute(qry)
+                results = cursor.fetchall()
+                return results   
+        except oracledb.Error as err:
+            print(err)
+
+    def get_specific_from_table (self, table, condition):
+        '''Returns records which match a condition from the provided table'''
+        try:
+            with self.get_cursor() as cursor :
+                qry=f"SELECT * FROM {table} WHERE {condition}"
+                cursor.execute(qry)
+                results = cursor.fetchall()
+                return results   
+        except oracledb.Error as err:
+            print(err)
+
 # ----------------------                   
 # ----------------------------
 #  1.	Create two global variables:
