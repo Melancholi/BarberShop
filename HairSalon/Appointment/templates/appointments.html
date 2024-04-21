@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+    <section class="extend1">
+        <section class="extend3">
+            <section class="extend2">
+                <section class="extend5">
+                    <h2>Status</h2>
+                    <form class="form" class="{{status}}" action = "" method="post">
+                          <!-- to fill with the form  -->
+                    </form> 
+                </section>
+                <section class="extend5">
+                    <h2>Sort by</h2>
+                    <form class="form" class="{{status}}" action = "" method="post">
+                        <!-- to fill with the form  -->
+                    </form>
+                </section>
+                
+            </section>        
+        </section>
+
+
+        <section class="extend4">
+            <section class="extend2">
+                <section class="extend5">
+                    <h2>All appointments</h2>
+                    {% for i in appointments %}
+                        <section>
+                            <section class="center"> Appoint ID: {{i.get_appointment_id()}}  </section>
+                            <section class="center"> Customer: {{i.get_consumer_name()}}  </section>
+                            <section class="center"> Date: {{i.get_date_appoint()}}  </section>
+                            <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  show details </a></section>
+                        </section>
+                    {% endfor%}  
+                  
+                </section>     
+            </section>
+        </section>
+
+
+
+    </section>
+{% endblock content %}
