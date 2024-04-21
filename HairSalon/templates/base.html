@@ -8,15 +8,20 @@
 </head>
 <body>
     <header>
-        <h1>BARBER SHOP</h1>
+        <h1>[BARBER SHOP]</h1>
         <nav>
             <ul>
-                <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li>   
+                <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li>  
+                <li> <a href="{{url_for('Main_BP.home')}}"> List Appointments </a></li>  
+                <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li> 
+                <!-- <li> <a href="{{url_for('Main_BP.home')}}"> Admin Panel </a></li> 
+                <li> <a href="{{url_for('Main_BP.home')}}"> My Appointments </a></li>   -->
+                <li> <a class ="auth" href="{{url_for('Main_BP.home')}}"> Register </a></li> 
+                <li> <a class ="auth" href="{{url_for('Main_BP.home')}}"> Login </a></li> 
             </ul>
         </nav>
     </header>
     <section>
-        <!-- add a flash warning here !!! -->
         {% for msg in get_flashed_messages() %}
             <p class="{{ status }}"> {{msg}} </p>
         {% endfor %}
