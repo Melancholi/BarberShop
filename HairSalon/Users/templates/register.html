@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+    <section class="extend1">
+        <section class="extend2">
+            <section class="extend5">
+                <h2>Register</h2>
+                <form class="form {{ status }}" class="extend3" action="" method="post">
+                    {{ form.hidden_tag() }}
+                    <section>
+                        {{ form.user_id(class=status, placeholder='Enter User ID') }}
+                    </section>
+                    
+                    {{ form.is_active(class=status, placeholder='Enter Is Active') }}
+                    {{ form.user_type(class=status, placeholder='Enter User Type') }}
+                    {{ form.access_level(class=status, placeholder='Enter Access Level') }}
+                    {{ form.user_name(class=status, placeholder='Enter User Name') }}
+                    {{ form.email(class=status, placeholder='Enter Email') }}
+                    {{ form.user_image(class=status, placeholder='Enter User Image') }}
+                    {{ form.password(class=status, placeholder='Enter Password') }}
+                    {{ form.phone_number(class=status, placeholder='Enter Phone Number') }}
+                    {{ form.address(class=status, placeholder='Enter Address') }}
+                    {{ form.age(class=status, placeholder='Enter Age') }}
+                    {{ form.pay_rate(class=status, placeholder='Enter Pay Rate') }}
+                    {{ form.specialty(class=status, placeholder='Enter Specialty') }}
+                    {{form.submit(class='button')}} 
+                </form>                
+            </section>     
+        </section>
+    </section>
+{% endblock content %}
