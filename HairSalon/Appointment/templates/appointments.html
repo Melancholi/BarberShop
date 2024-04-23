@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
 {% block content %}
     <section class="extend1">
+
+        
         <section class="extend3">
             <section class="extend2">
                 <section class="extend5">
@@ -15,7 +17,6 @@
                         <!-- to fill with the form  -->
                     </form>
                 </section>
-                
             </section>        
         </section>
 
@@ -32,6 +33,7 @@
                             <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  show details </a></section>
                         </section>
                     {% endfor%}  
+
                 </section>     
             </section>
         </section>
