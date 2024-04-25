@@ -5,18 +5,18 @@
         
         <section class="extend3">
             <section class="extend2">
+            <form action="" method="post">
+                {{ form.hidden_tag() }}
                 <section class="extend5">
                     <h2>Status</h2>
-                    <form class="form" class="{{status}}" action = "" method="post">
-                          <!-- to fill with the form  -->
-                    </form> 
+                    {{form.filter (class='form-field') }}
                 </section>
                 <section class="extend5">
                     <h2>Sort by</h2>
-                    <form class="form" class="{{status}}" action = "" method="post">
-                        <!-- to fill with the form  -->
-                    </form>
+                    {{form.sort (class='form-field') }}
                 </section>
+                {{form.submit (class='button') }}
+            </form>
             </section>        
         </section>
 
