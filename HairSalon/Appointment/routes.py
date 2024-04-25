@@ -25,8 +25,11 @@ def appointments():
                 sortedAppointmentslist.append(Appointment(i))
             return render_template("appointments.html", form=form, appointments = sortedAppointmentslist)
         else:
-            #db.get_specific_from_table("salon_appointment")
-            pass
+            foundAppointmentsTuple = db.get_specific_from_table("salon_appointment", f"Status = '{form.filter.data}' ORDER BY {form.sort.data}")
+            filteredAppointmentslist = []
+            for i in foundAppointmentsTuple:
+                filteredAppointmentslist.append(Appointment(i))
+            return render_template("appointments.html", form=form, appointments = filteredAppointmentslist)
     return render_template("appointments.html", form=form, appointments = appointmentslist)
 
 @Appointment_BP.route("/appointment/<appointment_id>")
