@@ -18,3 +18,10 @@ class RegisterForm(FlaskForm):
     pay_rate = FloatField("Pay_Rate", validators=[NumberRange(min=0, max=99999.99)])  
     specialty = StringField("Specialty", validators=[Length(max=15)])
     submit = SubmitField("Register")
+
+
+class LoginForm(FlaskForm):
+    """Class representing the Register Form"""
+    user_name = StringField("User_Name", validators=[DataRequired(), Length(max=15)])
+    password = StringField("Password", validators=[DataRequired(), Length(max=80)])
+    submit = SubmitField("Register")
