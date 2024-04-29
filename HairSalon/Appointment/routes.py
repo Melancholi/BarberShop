@@ -44,6 +44,10 @@ def appointment(appointment_id):
     else:
         return render_template('specific_appointment.html', appointment= Appointment(appointmentTuple[0]))
 
+@Appointment_BP.route("/appointment/new", methods=['GET','POST'])
+def add_appointment():
+    
+
 @Appointment_BP.errorhandler(404)
 def page_not_found(e):
     """Function returning a custom404.html"""
