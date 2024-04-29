@@ -1,5 +1,6 @@
 from flask_wtf import FlaskForm
-from wtforms import SubmitField, RadioField
+from wtforms import SubmitField, RadioField, StringField,DateField
+from wtforms.validators import DataRequired, Length, EqualTo
 
 class FilterAppointmentForm(FlaskForm):
     """Class representing the Appointment Form"""
@@ -7,5 +8,13 @@ class FilterAppointmentForm(FlaskForm):
     sort = RadioField('Sort', choices=[("date_appoint DESC", "Date"), ("slot", "Slot"), ("consumer_name", "Client"), ("provider_name", "Professional")], default="date_appoint DESC")
     submit = SubmitField("Submit")
 
-class Appointment(FlaskForm):
+class AppointmentForm(FlaskForm):
+    """Class to add Appointment"""
+    status = RadioField('Status', choices=[('pending', 'Pending'), ('approved', 'Approved')], validators=[DataRequired()])
+    date_appoint = DateField('Appointment Date', validators=[DataRequired()])
+    slot = StringField('Slot', validators=[DataRequired(), Length(min=1, max=50)])
+    venue = StringField('Venue', validators=[DataRequired(), Length(min=1, max=100)])
+    consumer_name = StringField('Consumer Name', validators=[DataRequired(), Length(min=1, max=100)])
+    provider_name = StringField('Provider Name', validators=[DataRequired(), Length(min=1, max=100)])
+    submit = SubmitField('Add Appointment')
     

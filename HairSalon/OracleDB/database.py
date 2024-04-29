@@ -95,7 +95,16 @@ class Database:
                 return results   
         except oracledb.Error as err:
             print(err)
+    def add_specific_to_table(self,table,data):
+        try:
+            with self.get_cursor() as cursor:
+                columns = ', '.join(data.keys())
+                placeholder = ', '.join(':' + key for key in data.keys())
+                qry =f"INSERT INTO {table} ({columns}) VALUES ({placeholder})"
 
+                cursor.execute(qry, data)
+        except oracledb.Error as err:
+            print(err)
 # ----------------------                   
 # ----------------------------
 #  1.	Create two global variables:
