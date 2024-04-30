@@ -1,29 +1,35 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container">
-    <h2>Add New Appointment</h2>
-    <form method="POST" action="{{ url_for('Appointment_BP.add_appointment') }}">
-        {{ form.hidden_tag() }}
-        <div class="form-group">
-            {{ form.status.label }} {{ form.status }}
-        </div>
-        <div class="form-group">
-            {{ form.date_appoint.label }} {{ form.date_appoint }}
-        </div>
-        <div class="form-group">
-            {{ form.slot.label }} {{ form.slot }}
-        </div>
-        <div class="form-group">
-            {{ form.venue.label }} {{ form.venue }}
-        </div>
-        <div class="form-group">
-            {{ form.consumer_name.label }} {{ form.consumer_name }}
-        </div>
-        <div class="form-group">
-            {{ form.provider_name.label }} {{ form.provider_name }}
-        </div>
-        <button type="submit" class="btn btn-primary">Add Appointment</button>
-    </form>
-</div>
+<section class="extend1">
+    <section class="extend2">
+        <section class="extend5">
+            <h2>Add New Appointment</h2>
+            <form method="POST" action="{{ url_for('Appointment_BP.add_appointment') }}">
+                <section class="extend3">
+                    {{ form.hidden_tag() }}
+                    <div class="form-group">
+                        {{ form.status.label }} {{ form.status }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.date_appoint.label }} {{ form.date_appoint }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.slot.label }} {{ form.slot }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.venue.label }} {{ form.venue }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.consumer_name.label }} {{ form.consumer_name }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.provider_name.label }} {{ form.provider_name }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Appointment</button>
+                </section class="extend3">
+            </form>
+        </section>
+    </section>
+</section>
 {% endblock content %}

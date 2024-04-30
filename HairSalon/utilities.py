@@ -4,5 +4,17 @@ venues = {
     "room3":"room3",
 }
 services = {
-    "basic hair cut":[45,2,"basic hair cut with no extra service"]
+    "basic hair cut":[45,1,"basic hair cut with no extra service"],
+    "Beard cut":[30,1,"Basic beard cut"],
+    "Hair and Beard cut":[70,1,"beard and hair cut"],
+    "hair coloring":[40,1,"Hair coloring with color of your choice"]
 }
+
+def make_slots(start_hour=9,end_hour=17,slot_duration=1):
+    slots= []
+    current_hour = start_hour
+    while current_hour < end_hour:
+        slot_label = f"{current_hour}-{current_hour+slot_duration}"
+        slots.append(slot_label)
+        current_hour+=slot_duration
+    return slots

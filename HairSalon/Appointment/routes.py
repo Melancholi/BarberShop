@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, url_for, redirect, flash
 from HairSalon.Appointment.forms import *
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB import database
+from flask_login import current_user
 import pdb
 db = database.Database()
 
@@ -51,7 +52,7 @@ def add_appointment():
     if form.validate_on_submit():
         data = {
             'STATUS': form.status.data,
-            'APPROVED': 1,
+            'APPROVED': 0,
             'DATE_APPOINT': form.date_appoint.data,
             'SLOT': form.slot.data,
             'VENUE': form.venue.data,
@@ -62,10 +63,14 @@ def add_appointment():
         db.add_specific_to_table('SALON_APPOINTMENT', data)
         if db.get_specific_from_table("SALON_APPOINTMENT", f"CONSUMER_NAME={form.consumer_name.data}"):
             flash('Appointment added successfully!', 'success')
-        return redirect(url_for('Appoint_BP.appointments'))
+        return redirect(url_for('Appointment_BP.appointments'))
         
     return render_template("add_appointment.html",form=form)
 
+@Appointment_BP.route("/appointment/<current_user>", methods=[])
+def user_appointments(current_user):
+    appointments = db.get_specific_from_table("SALON_APPOINTMENT",f"USER_NAME='{current_user}'")
+    return render_template("appointments.html",appointments=appointments)
 @Appointment_BP.errorhandler(404)
 def page_not_found(e):
     """Function returning a custom404.html"""
