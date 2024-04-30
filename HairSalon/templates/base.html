@@ -14,10 +14,11 @@
                 {% if current_user.is_authenticated %}
                     <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li> 
                     <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li> 
-                    <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>  
-                    <!-- <li> <a href="{{url_for('Main_BP.home')}}"> Admin Panel </a></li> -->
-                    <li> <a href="{{url_for('Appointment_BP.user_appointments')}}"> My Appointments </a></li>
                     <li> <a href="{{url_for('Appointment_BP.add_appointment')}}"> Add Appointment </a></li>
+                    <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>
+                    <li> <a href="{{url_for('Appointment_BP.appointments')}}"> My Appointments </a></li> 
+                    <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li> 
+                    <!-- <li> <a href="{{url_for('Main_BP.home')}}"> Admin Panel </a></li>  -->
                     <li> <a class ="auth" href="{{url_for('User_BP.logout')}}"> Logout </a></li>  
                 {% else %}
                     <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li>  

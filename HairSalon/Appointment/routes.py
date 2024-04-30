@@ -3,7 +3,8 @@ from HairSalon.Appointment.forms import *
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB import database
 from HairSalon import current_user
-import pdb
+from flask_login import login_user, logout_user, current_user, login_required
+import pdbfrom 
 db = database.Database()
 
 Appointment_BP = Blueprint("Appointment_BP",__name__,url_prefix="/",template_folder="templates")
@@ -34,8 +35,10 @@ def appointments():
             return render_template("appointments.html", form=form, appointments = filteredAppointmentslist)
     return render_template("appointments.html", form=form, appointments = appointmentslist)
 
+
 @Appointment_BP.route("/appointment/<appointment_id>")
-# @login_required + add if currentuser.id == appointment_id ....
+@login_required 
+#+ add if currentuser.id == appointment_id ....
 def appointment(appointment_id):
     """Function returning a specific appointment details of a person"""
     form = FilterAppointmentForm()
@@ -74,19 +77,11 @@ def add_appointment():
 #     if form.validate_on_submit():
 #         appointment = db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={form.appointment_id}")
 #         if not appointment:
-#             return jsonify({"error": "Appointment not found"}), 404
+#             
 
 #         # Extracting update data from the request
 #         update_data = {
-#             'APPOINTMENT_ID' : data.
-#             'STATUS': data.get('status', appointment['STATUS']),  # Use existing value if not provided
-#             'APPROVED': data.get('approved', appointment['APPROVED']),  # Use existing value if not provided
-#             'DATE_APPOINT': data.get('date_appoint', appointment['DATE_APPOINT']),
-#             'SLOT': data.get('slot', appointment['SLOT']),
-#             'VENUE': data.get('venue', appointment['VENUE']),
-#             'CONSUMER_NAME': data.get('consumer_name', appointment['CONSUMER_NAME']),
-#             'PROVIDER_NAME': data.get('provider_name', appointment['PROVIDER_NAME']),
-#             'NBER_SERVICES': data.get('nber_services', appointment['NBER_SERVICES'])
+#             
 #         }
 
 #         # Updating the appointment
@@ -97,6 +92,14 @@ def add_appointment():
 #     appointments = db.get_specific_from_table("SALON_APPOINTMENT",f"USER_NAME='{current_user}'")
 #     return render_template("appointments.html",appointments=appointments)
 
+
+
+@Appointment_BP.route("/my-appointments")
+def myAppointments():
+    """Function returning home.html"""
+    form = FilterAppointmentForm()
+    
+    return render_template("appointments.html", form=form, appointments = appointmentslist)
 
 
 @Appointment_BP.errorhandler(404)

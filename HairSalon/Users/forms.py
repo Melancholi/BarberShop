@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField, IntegerField, FloatField
+from wtforms import StringField, SubmitField, IntegerField, FloatField, PasswordField
 from wtforms.validators import DataRequired, Length, Email, NumberRange, Optional
 import email_validator
 class RegisterForm(FlaskForm):
@@ -22,5 +22,5 @@ class RegisterForm(FlaskForm):
 class LoginForm(FlaskForm):
     """Class representing the Register Form"""
     user_name = StringField("User_Name", validators=[DataRequired(), Length(max=15)])
-    password = StringField("Password", validators=[DataRequired(), Length(max=80)])
+    password = PasswordField("Password", validators=[DataRequired(), Length(max=80)])
     submit = SubmitField("Login")
