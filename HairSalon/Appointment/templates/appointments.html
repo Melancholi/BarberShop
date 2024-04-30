@@ -30,7 +30,10 @@
                             <section class="center"> Appoint ID: {{i.get_appointment_id()}}  </section>
                             <section class="center"> Customer: {{i.get_consumer_name()}}  </section>
                             <section class="center"> Date: {{i.get_date_appoint()}}  </section>
-                            <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  show details </a></section>
+                            {% if current_user.is_authenticated %}
+                                <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  show details </a></section>
+                            {% endif %}
+                    
                         </section>
                     {% endfor%}  
 

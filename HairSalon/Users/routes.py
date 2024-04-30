@@ -23,7 +23,7 @@ def login():
             if user_exist:
                 user = User(form.user_name.data)
                 login_user(user)
-                flash('login success', 'success')
+                flash('login successful!', 'success')
                 form.user_name.data = ""
                 form.password.data = ""
                 return render_template("login.html", form=form, status="success")
@@ -34,8 +34,9 @@ def login():
 
 
 @User_BP.route("/logout", methods=['GET','POST'])
+@login_required
 def logout():
-    """Function returning register.html"""
+    """Function returning that logs out the current user"""
     logout_user()
     return redirect(url_for('User_BP.login'))
 
@@ -44,18 +45,3 @@ def logout():
 
 
 
-# if request.method == 'POST':
-#         if form.validate_on_submit():
-#             new_address = Address(name=form.name.data,street=form.street.data,city=form.city.data,province=form.province.data)
-#             for i in addresses:
-#                 if i.get_name() == new_address.get_name() and i.get_street() == new_address.get_street() and i.get_city() == new_address.get_city() and i.get_province() == new_address.get_province():
-#                     flash('that address already exists', 'error')
-#                     return render_template('addresses.html', addresses = addresses, form=form, status='error')
-#             for i in addresses:
-#                 if i.get_name() == new_address.get_name():
-#                     flash('added to the database', 'success')
-#                     addresses.append(new_address)
-#                     db.add_new_address(new_address.get_name(),new_address.get_street(),new_address.get_city(),new_address.get_province())
-#                     return render_template('addresses.html', addresses = addresses, form=form, status='success')
-#             flash('username does not exist', 'error')
-#             return render_template('addresses.html', addresses = addresses, form=form, status='error')

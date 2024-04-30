@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, url_for, redirect, flash
 from HairSalon.Appointment.forms import FilterAppointmentForm
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB import database
+from flask_login import login_user, logout_user, current_user, login_required
 
 db = database.Database()
 
@@ -18,8 +19,10 @@ def appointments():
     form = FilterAppointmentForm()
     return render_template("appointments.html", form=form, appointments = appointmentslist)
 
+
 @Appointment_BP.route("/appointment/<appointment_id>")
-# @login_required + add if currentuser.id == appointment_id ....
+@login_required 
+#+ add if currentuser.id == appointment_id ....
 def appointment(appointment_id):
     """Function returning a specific appointment details of a person"""
     form = FilterAppointmentForm()
@@ -29,6 +32,14 @@ def appointment(appointment_id):
         return render_template("appointments.html", form=form, appointments = appointmentslist, status="error")
     else:
         return render_template('specific_appointment.html', appointment= Appointment(appointmentTuple[0]))
+
+@Appointment_BP.route("/my-appointments")
+def myAppointments():
+    """Function returning home.html"""
+    form = FilterAppointmentForm()
+    
+    return render_template("appointments.html", form=form, appointments = appointmentslist)
+
 
 @Appointment_BP.errorhandler(404)
 def page_not_found(e):
