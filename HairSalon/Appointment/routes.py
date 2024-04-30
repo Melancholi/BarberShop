@@ -1,13 +1,14 @@
 from flask import Blueprint, render_template, url_for, redirect, flash 
-from HairSalon.Appointment.forms import FilterAppointmentForm
+from HairSalon.Appointment.forms import *
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB import database
 from flask_login import login_user, logout_user, current_user, login_required
-
+import pdb
 db = database.Database()
 
 Appointment_BP = Blueprint("Appointment_BP",__name__,url_prefix="/",template_folder="templates")
 
+# pdb.set_trace()
 appointmentsTuple = db.get_all_from_table("salon_appointment")
 appointmentslist = []
 for i in appointmentsTuple:
@@ -46,6 +47,51 @@ def appointment(appointment_id):
         return render_template("appointments.html", form=form, appointments = appointmentslist, status="error")
     else:
         return render_template('specific_appointment.html', appointment= Appointment(appointmentTuple[0]))
+
+@Appointment_BP.route("/appointment/new", methods=['GET','POST'])
+def add_appointment():
+    form = AppointmentForm()
+    if form.validate_on_submit():
+        data = {
+            'STATUS': form.status.data,
+            'APPROVED': 0,
+            'DATE_APPOINT': form.date_appoint.data,
+            'SLOT': form.slot.data,
+            'VENUE': form.venue.data,
+            'CONSUMER_NAME': form.consumer_name.data,
+            'PROVIDER_NAME': form.consumer_name.data,
+            'NBER_SERVICES': 1
+        }
+        db.add_specific_to_table('SALON_APPOINTMENT', data)
+        if db.get_specific_from_table("SALON_APPOINTMENT", f"CONSUMER_NAME={form.consumer_name.data}"):
+            flash('Appointment added successfully!', 'success')
+        return redirect(url_for('Appointment_BP.appointments'))
+        
+    return render_template("add_appointment.html",form=form)
+
+# @Appointment_BP.route("/appointment/update")
+# def update_appointment():
+#     form = UpdateForm()
+    
+#     if form.validate_on_submit():
+#         appointment = db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={form.appointment_id}")
+#         if not appointment:
+#             
+
+#         # Extracting update data from the request
+#         update_data = {
+#             
+#         }
+
+#         # Updating the appointment
+#         db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={appointment_id}")
+        
+# @Appointment_BP.route("/appointment/")
+# def user_appointments():
+#     appointments = db.get_specific_from_table("SALON_APPOINTMENT",f"USER_NAME='{current_user}'")
+#     return render_template("appointments.html",appointments=appointments)
+
+
 
 @Appointment_BP.route("/my-appointments")
 def myAppointments():
