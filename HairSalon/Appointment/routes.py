@@ -8,14 +8,16 @@ db = database.Database()
 
 Appointment_BP = Blueprint("Appointment_BP",__name__,url_prefix="/",template_folder="templates")
 
-appointmentsTuple = db.get_all_from_table("salon_appointment")
-appointmentslist = []
-for i in appointmentsTuple:
-    appointmentslist.append(Appointment(i))
 
 @Appointment_BP.route("/appointments", methods=['GET', 'POST'])
 def appointments():
     """Function returning home.html"""
+    #gets all appointments
+    appointmentsTuple = db.get_all_from_table("salon_appointment")
+    appointmentslist = []
+    for i in appointmentsTuple:
+        appointmentslist.append(Appointment(i))
+
     form = FilterAppointmentForm()
     if form.validate_on_submit():
         # If the user selects all data (no filter) then sorts the whole appointment table
@@ -39,6 +41,12 @@ def appointments():
 #+ add if currentuser.id == appointment_id ....
 def appointment(appointment_id):
     """Function returning a specific appointment details of a person"""
+    #gets all appointments
+    appointmentsTuple = db.get_all_from_table("salon_appointment")
+    appointmentslist = []
+    for i in appointmentsTuple:
+        appointmentslist.append(Appointment(i))
+
     form = FilterAppointmentForm()
     appointmentTuple = db.get_specific_from_table("salon_appointment", f"appointment_id ={appointment_id}")
     if appointmentTuple == None:
@@ -50,9 +58,20 @@ def appointment(appointment_id):
 @Appointment_BP.route("/my-appointments")
 def myAppointments():
     """Function returning home.html"""
-    form = FilterAppointmentForm()
+    #gets all appointments
+    appointmentsTuple = db.get_all_from_table("salon_appointment")
+    appointmentslist = []
+    for i in appointmentsTuple:
+        appointmentslist.append(Appointment(i))
     
-    return render_template("appointments.html", form=form, appointments = appointmentslist)
+    form = FilterAppointmentForm()
+
+    myappointmentslist = []
+    for i in appointmentslist: 
+        if i.get_consumer_name() == current_user.get_user_name():
+            myappointmentslist.append(i)
+    print(myappointmentslist)
+    return render_template("appointments.html", form=form, appointments = myappointmentslist)
 
 
 @Appointment_BP.errorhandler(404)
