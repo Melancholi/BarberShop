@@ -1,11 +1,11 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField, IntegerField, FloatField, PasswordField
+from wtforms import SelectField, StringField, SubmitField, IntegerField, FloatField, PasswordField
 from wtforms.validators import DataRequired, Length, Email, NumberRange, Optional
 import email_validator
 class RegisterForm(FlaskForm):
     """Class representing the Register Form"""
+    user_type = SelectField("User_Type", choices=[('client', 'Client'), ('professional', 'Professional')])
     is_active = IntegerField("Is_Active", validators=[DataRequired(), NumberRange(min=0, max=1)])
-    user_type = StringField("User_Type", validators=[DataRequired(), Length(max=16)])
     access_level = IntegerField("Access_Level", validators=[DataRequired(), NumberRange(min=1, max=3)])
     user_name = StringField("User_Name", validators=[DataRequired(), Length(max=15)])
     email = StringField("Email", validators=[DataRequired(), Email(), Length(max=120)])
