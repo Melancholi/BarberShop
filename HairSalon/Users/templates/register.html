@@ -4,11 +4,10 @@
         <section class="extend2">
             <section class="extend5">
                 <h2>Register</h2>
-                <form class="form {{ status }}" action="" method="post">
+                <form class="form {{ status }}" action="{{ url_for('User_BP.register') }}" method="post">
                     
                     <section class="extend3">
                     {{ form.hidden_tag() }}
-                    {{ form.user_id(class=status, placeholder='Enter User ID') }}
                     {{ form.is_active(class=status, placeholder='Enter Is Active') }}
                     {{ form.user_type(class=status, placeholder='Enter User Type') }}
                     {{ form.access_level(class=status, placeholder='Enter Access Level') }}
