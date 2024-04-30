@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
-from wtforms import SubmitField, RadioField, StringField,DateField,SelectField
-from wtforms.validators import DataRequired, Length, EqualTo
+from wtforms import SubmitField, RadioField, StringField,DateField,SelectField,HiddenField
+from wtforms.validators import DataRequired, Length, EqualTo,Optional
 from ..utilities import *
 class FilterAppointmentForm(FlaskForm):
     """Class representing the Appointment Form"""
@@ -17,4 +17,14 @@ class AppointmentForm(FlaskForm):
     consumer_name = StringField('Consumer Name', validators=[DataRequired(), Length(min=1, max=100)])
     provider_name = StringField('Provider Name', validators=[DataRequired(), Length(min=1, max=100)])
     submit = SubmitField('Add Appointment')
-    
+   
+class UpdateForm(FlaskForm):
+    """Class to update Appointment"""
+    appointment_id = HiddenField('Appointment ID', validators=[DataRequired()])
+    status = SelectField('Status', choices=[('cancelled', 'Cancelled'), ('scheduled', 'Scheduled'), ('completed', 'Completed')], validators=[Optional()])
+    date_appoint = DateField('Appointment Date', validators=[Optional()])
+    slot = SelectField('Slot', choices=make_slots(), validators=[Optional()])
+    venue = SelectField('Venue', choices=[(venue) for venue in venues], validators=[Optional()])
+    consumer_name = StringField('Consumer Name', validators=[Optional(), Length(min=1, max=100)])
+    provider_name = StringField('Provider Name', validators=[Optional(), Length(min=1, max=100)])
+    submit = SubmitField('Update Appointment')

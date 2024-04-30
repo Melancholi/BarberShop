@@ -12,7 +12,6 @@ User_BP = Blueprint("User_BP",__name__,url_prefix="/",template_folder="templates
 def register():
     """Function returning register.html"""
     form = RegisterForm()
-    pdb.set_trace()
     if form.validate_on_submit():
         existing_user = db.get_specific_from_table("SALON_CLIENT",f"USER_NAME={form.user_name.data}")
         if existing_user:

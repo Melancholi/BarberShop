@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, url_for, redirect, flash
 from HairSalon.Appointment.forms import *
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB import database
-from flask_login import current_user
+from HairSalon import current_user
 import pdb
 db = database.Database()
 
@@ -67,10 +67,38 @@ def add_appointment():
         
     return render_template("add_appointment.html",form=form)
 
-@Appointment_BP.route("/appointment/<current_user>", methods=[])
-def user_appointments(current_user):
-    appointments = db.get_specific_from_table("SALON_APPOINTMENT",f"USER_NAME='{current_user}'")
-    return render_template("appointments.html",appointments=appointments)
+# @Appointment_BP.route("/appointment/update")
+# def update_appointment():
+#     form = UpdateForm()
+    
+#     if form.validate_on_submit():
+#         appointment = db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={form.appointment_id}")
+#         if not appointment:
+#             return jsonify({"error": "Appointment not found"}), 404
+
+#         # Extracting update data from the request
+#         update_data = {
+#             'APPOINTMENT_ID' : data.
+#             'STATUS': data.get('status', appointment['STATUS']),  # Use existing value if not provided
+#             'APPROVED': data.get('approved', appointment['APPROVED']),  # Use existing value if not provided
+#             'DATE_APPOINT': data.get('date_appoint', appointment['DATE_APPOINT']),
+#             'SLOT': data.get('slot', appointment['SLOT']),
+#             'VENUE': data.get('venue', appointment['VENUE']),
+#             'CONSUMER_NAME': data.get('consumer_name', appointment['CONSUMER_NAME']),
+#             'PROVIDER_NAME': data.get('provider_name', appointment['PROVIDER_NAME']),
+#             'NBER_SERVICES': data.get('nber_services', appointment['NBER_SERVICES'])
+#         }
+
+#         # Updating the appointment
+#         db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={appointment_id}")
+        
+# @Appointment_BP.route("/appointment/")
+# def user_appointments():
+#     appointments = db.get_specific_from_table("SALON_APPOINTMENT",f"USER_NAME='{current_user}'")
+#     return render_template("appointments.html",appointments=appointments)
+
+
+
 @Appointment_BP.errorhandler(404)
 def page_not_found(e):
     """Function returning a custom404.html"""
