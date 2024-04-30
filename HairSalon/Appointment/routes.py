@@ -2,9 +2,8 @@ from flask import Blueprint, render_template, url_for, redirect, flash
 from HairSalon.Appointment.forms import *
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB import database
-from HairSalon import current_user
 from flask_login import login_user, logout_user, current_user, login_required
-import pdbfrom 
+import pdb
 db = database.Database()
 
 Appointment_BP = Blueprint("Appointment_BP",__name__,url_prefix="/",template_folder="templates")
