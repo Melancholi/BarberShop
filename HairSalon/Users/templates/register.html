@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block javascript %}
-            <script src="{{url_for('static', filename='js/register.js')}}"></script>
+            <script src="{{url_for('static', filename='js/register.js')}}" ></script>
 {% endblock javascript %}
 {% block content %}
     <section class="extend1">
@@ -15,8 +15,12 @@
                     {{ form.user_name(class=status, placeholder='Enter User Name') }}
                     {{ form.email(class=status, placeholder='Enter Email') }}
                     {{ form.password(class=status, placeholder='Enter Password') }}
+                    {{ form.confirm_password(class=status, placeholder='Confirm password') }}
                     {{ form.phone_number(class=status, placeholder='Enter Phone Number') }}
                     {{ form.address(class=status, placeholder='Enter Address') }}
+                    {{ form.age(class=status, placeholder='Enter Age') }}
+                    {{ form.pay_rate(class=status, placeholder='Enter Pay Rate') }}
+                    {{ form.specialty(class=status, placeholder='Enter Specialty') }}
                     {{form.submit(class='button')}} 
                     </section>
                     

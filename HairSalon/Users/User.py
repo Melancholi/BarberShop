@@ -70,7 +70,7 @@ class User(UserMixin):
         return False
     
     def get_id(self):
-        return str(self.__user_name)
+        return self.__user_name
 
     def __str__(self):
         return f"User ID: {self.__user_id}, IsActive: {self.__is_active}, UserType: {self.__user_type}, AccessLevel: {self.__access_level}, UserName: {self.__user_name}, Email: {self.__email}, UserImage: {self.__user_image}, Password: {self.__password}, PhoneNumber: {self.__phone_number}, Address: {self.__address}, Age: {self.__age}, PayRate: {self.__pay_rate}, Specialty: {self.__specialty}"
