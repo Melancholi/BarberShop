@@ -1,17 +1,18 @@
 {% extends 'base.html' %}
+{% block javascript %}
+            <script src="{{url_for('static', filename='js/register.js')}}"></script>
+{% endblock javascript %}
 {% block content %}
     <section class="extend1">
         <section class="extend2">
             <section class="extend5">
                 <h2>Register</h2>
-                <form class="form {{ status }}" class="extend3" action="" method="post">
-                    {{ form.hidden_tag() }}
-                    <section>
-                        {{ form.user_id(class=status, placeholder='Enter User ID') }}
-                    </section>
+                <form class="form {{ status }}" action="{{ url_for('User_BP.register') }}" method="post">
                     
-                    {{ form.is_active(class=status, placeholder='Enter Is Active') }}
+                    <section class="extend3">
+                    {{ form.hidden_tag() }}
                     {{ form.user_type(class=status, placeholder='Enter User Type') }}
+                    {{ form.is_active(class=status, placeholder='Enter Is Active') }}
                     {{ form.access_level(class=status, placeholder='Enter Access Level') }}
                     {{ form.user_name(class=status, placeholder='Enter User Name') }}
                     {{ form.email(class=status, placeholder='Enter Email') }}
@@ -23,6 +24,8 @@
                     {{ form.pay_rate(class=status, placeholder='Enter Pay Rate') }}
                     {{ form.specialty(class=status, placeholder='Enter Specialty') }}
                     {{form.submit(class='button')}} 
+                    </section>
+                    
                 </form>                
             </section>     
         </section>

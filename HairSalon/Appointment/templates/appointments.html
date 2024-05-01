@@ -5,18 +5,17 @@
         
         <section class="extend3">
             <section class="extend2">
+            <form action="" method="post">
+                {{ form.hidden_tag() }}
                 <section class="extend5">
                     <h2>Status</h2>
-                    <form class="form" class="{{status}}" action = "" method="post">
-                          <!-- to fill with the form  -->
-                    </form> 
-                </section>
-                <section class="extend5">
+                    {{form.filter (class='form-field') }}
                     <h2>Sort by</h2>
-                    <form class="form" class="{{status}}" action = "" method="post">
-                        <!-- to fill with the form  -->
-                    </form>
+                    {{form.sort (class='form-field') }}
+                    {{form.submit (class='button') }}
                 </section>
+                
+            </form>
             </section>        
         </section>
 
@@ -30,7 +29,15 @@
                             <section class="center"> Appoint ID: {{i.get_appointment_id()}}  </section>
                             <section class="center"> Customer: {{i.get_consumer_name()}}  </section>
                             <section class="center"> Date: {{i.get_date_appoint()}}  </section>
-                            <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  show details </a></section>
+                            {% if current_user.is_authenticated %}
+                                <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  show details </a></section>
+                            {% endif %}
+                            {% if current_user.is_authenticated %}
+                                {% if i.get_consumer_name() == current_user.get_user_name() and current_user.is_authenticated %}
+                                    <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  Add a report </a></section>
+                                {% endif %}
+                            {% endif %}
+                            
                         </section>
                     {% endfor%}  
 

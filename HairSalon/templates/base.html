@@ -5,26 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+    {% block javascript %}
+    {% endblock javascript %}
 </head>
 <body>
     <header>
         <h1>[BARBER SHOP]</h1>
         <nav>
             <ul>
-                <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li>  
-                <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>  
-                <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li> 
-                <!-- <li> <a href="{{url_for('Main_BP.home')}}"> Admin Panel </a></li> 
-                <li> <a href="{{url_for('Main_BP.home')}}"> My Appointments </a></li>   -->
-                <li> <a class ="auth" href="{{url_for('User_BP.register')}}"> Register </a></li> 
-                <li> <a class ="auth" href="{{url_for('Main_BP.home')}}"> Login </a></li> 
+                {% if current_user.is_authenticated %}
+                    <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li> 
+                    <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li> 
+                    <li> <a href="{{url_for('Appointment_BP.add_appointment')}}"> Add Appointment </a></li>
+                    <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>
+                    <li> <a href="{{url_for('Appointment_BP.myAppointments')}}"> My Appointments </a></li> 
+                    <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li> 
+                    <!-- <li> <a href="{{url_for('Main_BP.home')}}"> Admin Panel </a></li>  -->
+                    <li> <a class ="auth" href="{{url_for('User_BP.logout')}}"> Logout </a></li>  
+                {% else %}
+                    <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li>  
+                    <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>  
+                    <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li> 
+                    <!-- <li> <a href="{{url_for('Main_BP.home')}}"> Admin Panel </a></li> 
+                    <li> <a href="{{url_for('Main_BP.home')}}"> My Appointments </a></li>   -->
+                    <li> <a class ="auth" href="{{url_for('User_BP.register')}}"> Register </a></li> 
+                    <li> <a class ="auth" href="{{url_for('User_BP.login')}}"> Login </a></li>
+                        
+                {% endif %}
+                
             </ul>
         </nav>
     </header>
     <section>
-        {% for msg in get_flashed_messages() %}
-            <p class="{{ status }}"> {{msg}} </p>
-        {% endfor %}
+        {% with messages = get_flashed_messages(with_categories=true)%}
+            {% if messages %}
+                {% for msg in get_flashed_messages() %}
+                    <p class="{{ status }}"> {{msg}} </p>
+                {% endfor %}
+            {% endif%}
+        {% endwith%}
     </section>
     <section>
         {% block content %}

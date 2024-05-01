@@ -101,11 +101,22 @@ h2{
     margin:5px;
 }
 
-button{
-    margin:10px 0px 10px 0px;
+.button{
+    color:white;
+    display:flex;
+    justify-content: center;
+    background-color:rgba(40, 24, 0, 0.825);
+    margin:10px;
     padding:10px;
     border-radius: 15px;
+    font-size: 1.2em;
 }
+
+.button:hover{
+    background-color: rgb(134, 134, 134);
+}
+
+
 
 
 
@@ -132,6 +143,10 @@ button{
     flex-wrap: wrap;
 }
 
+.form-field{
+    padding:10px;
+}
+
 .success{
     color:black;
     display:flex;
@@ -140,6 +155,7 @@ button{
     margin:30px;
     padding:10px;
     border-radius: 15px;
+    font-size: 1.2em;
 }
 
 .error{
@@ -148,6 +164,15 @@ button{
     justify-content: center;
     background-color:rgba(255, 0, 0, 0.825);
     margin:30px;
+    padding:10px;
+    border-radius: 15px;
+    font-size: 1.2em;
+}
+
+.normal{
+    display:flex;
+    justify-content: center;
+    margin:10px;
     padding:10px;
     border-radius: 15px;
     font-size: 1.2em;

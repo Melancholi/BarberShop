@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+    <section class="extend1">
+        <section class="extend2">
+            <section class="extend5">
+                <h2>Login</h2>
+                <form action="" method="post">
+                    <section class="extend3">
+                        {% if current_user.is_authenticated %}
+                            <p class="normal">Hi {{ current_user.get_user_name() }}!</p>
+                        {% else %}
+                            {{ form.hidden_tag() }}
+                            {{ form.user_name(class=status, placeholder='Enter UserName') }}
+                            {{ form.password(class=status, placeholder='Enter Password') }}
+                            {{form.submit(class='button')}} 
+                        {% endif %}
+                    </section>
+                </form>                
+            </section>     
+        </section>
+    </section>
+{% endblock content %}
