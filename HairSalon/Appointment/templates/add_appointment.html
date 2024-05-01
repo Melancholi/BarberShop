@@ -8,25 +8,22 @@
             <form method="POST" action="{{ url_for('Appointment_BP.add_appointment') }}">
                 <section class="extend3">
                     {{ form.hidden_tag() }}
-                    <div class="form-group">
+                    <div class={{status}}>
                         {{ form.status.label }} {{ form.status }}
                     </div>
-                    <div class="form-group">
+                    <div class={{status}}>
                         {{ form.date_appoint.label }} {{ form.date_appoint }}
                     </div>
-                    <div class="form-group">
+                    <div class={{status}}>
                         {{ form.slot.label }} {{ form.slot }}
                     </div>
-                    <div class="form-group">
+                    <div class={{status}}>
                         {{ form.venue.label }} {{ form.venue }}
                     </div>
-                    <div class="form-group">
-                        {{ form.consumer_name.label }} {{ form.consumer_name }}
-                    </div>
-                    <div class="form-group">
+                    <div class={{status}}>
                         {{ form.provider_name.label }} {{ form.provider_name }}
                     </div>
-                    <button type="submit" class="btn btn-primary">Add Appointment</button>
+                    <button type="submit" class={{status}}>Add Appointment</button>
                 </section class="extend3">
             </form>
         </section>

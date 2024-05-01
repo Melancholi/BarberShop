@@ -14,8 +14,10 @@ class AppointmentForm(FlaskForm):
     date_appoint = DateField('Appointment Date', validators=[DataRequired()])
     slot = SelectField('Slot', choices=make_slots(), validators=[DataRequired()])
     venue = SelectField('Venue', choices=[venue for venue in venues], validators=[DataRequired()])
-    consumer_name = StringField('Consumer Name', validators=[DataRequired(), Length(min=1, max=100)])
-    provider_name = StringField('Provider Name', validators=[DataRequired(), Length(min=1, max=100)])
+    provider_name = SelectField('Provider Name',choices=[provider.get_user_name() for provider in get_all_providers()], validators=[DataRequired(), Length(min=1, max=100)])
+    service_name
+    service_price
+    service_time
     submit = SubmitField('Add Appointment')
    
 class UpdateForm(FlaskForm):
