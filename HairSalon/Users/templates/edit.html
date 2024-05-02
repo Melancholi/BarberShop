@@ -20,9 +20,16 @@
                         {{form.submit(class='button')}} 
                     </section>
                 </form>
-                
-                <h2>Edit password</h2>
-                                         
+                <h2>Edit Password</h2>
+                <form action="" method="post">
+                <section class="extend3">
+                    {{ form.hidden_tag() }}
+                    {{ pass_form.password(class=status, placeholder='Enter Current Password') }}
+                    {{ pass_form.new_password(class=status, placeholder='Enter New Password') }}
+                    {{ pass_form.confirm_new_password(class=status, placeholder='Confirm New Password') }}
+                    {{pass_form.submit(class='button')}}
+                </section>     
+                </form>                    
             </section>     
         </section>
     </section>
