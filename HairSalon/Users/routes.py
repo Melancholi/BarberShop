@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, url_for, redirect, flash, request
-from HairSalon.Users.forms import LoginForm, RegisterForm
+from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm
 from HairSalon.OracleDB import database
 from flask_login import login_user, logout_user, current_user, login_required
 from HairSalon.Users.User import User
@@ -77,6 +77,24 @@ def logout():
     """Function returning that logs out the current user"""
     logout_user()
     return redirect(url_for('User_BP.login'))
+
+
+
+@User_BP.route("/edit", methods=['GET','POST'])
+def edit():
+
+    """Function returning login.html"""
+    form = EditForm()
+    form.user_name.data = current_user.get_user_name()
+    form.email.data = current_user.get_email()
+    form.phone_number.data = current_user.get_phone_number()
+    form.address.data = current_user.get_address()
+    form.age.data = current_user.get_age()
+    
+    return render_template("edit.html", form=form, status="normal")
+
+
+
 
    
     

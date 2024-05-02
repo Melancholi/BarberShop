@@ -28,13 +28,17 @@
                         <section>
                             <section class="center"> Appoint ID: {{i.get_appointment_id()}}  </section>
                             <section class="center"> Customer: {{i.get_consumer_name()}}  </section>
+                            <section class="center"> Profetional: {{i.get_provider_name()}}  </section>
                             <section class="center"> Date: {{i.get_date_appoint()}}  </section>
                             {% if current_user.is_authenticated %}
                                 <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  show details </a></section>
                             {% endif %}
                             {% if current_user.is_authenticated %}
                                 {% if i.get_consumer_name() == current_user.get_user_name() and current_user.is_authenticated %}
-                                    <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  Add a report </a></section>
+                                    <section class="center"><a class='details'href='{{ url_for("Report_BP.AddReport", appointment_id=i.get_appointment_id()) }}'>  Add a report </a></section>
+                                {% endif %}
+                                {% if i.get_provider_name() == current_user.get_user_name() and current_user.is_authenticated %}
+                                    <section class="center"><a class='details'href='{{ url_for("Report_BP.ReplyReports", appointment_id=i.get_appointment_id()) }}'>  Reply to reports </a></section>
                                 {% endif %}
                             {% endif %}
                             
