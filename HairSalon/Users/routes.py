@@ -60,7 +60,7 @@ def login():
             if user_exist:
                 user = User(form.user_name.data)
                 if check_password(user.get_password(),form.password.data):
-                    login_user(user,form.remember.data)
+                    login_user(user)
                     flash('login successful!', 'success')
                     return redirect(url_for("Main_BP.home"))
             flash('login failed', 'error')
