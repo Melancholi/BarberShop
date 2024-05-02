@@ -22,3 +22,13 @@ class LoginForm(FlaskForm):
     user_name = StringField("User_Name", validators=[DataRequired(), Length(max=15)])
     password = PasswordField("Password", validators=[DataRequired(), Length(max=80)])
     submit = SubmitField("Login")
+
+
+class EditForm(FlaskForm):
+    """Class representing the Register Form"""
+    user_name = StringField("User_Name", validators=[DataRequired(), Length(max=15)])
+    email = StringField("Email", validators=[DataRequired(), Email(), Length(max=120)])
+    phone_number = StringField("Phone_Number", validators=[Optional(),Length(max=15)])
+    address = StringField("Address", validators=[DataRequired(), Length(max=15)])
+    age = IntegerField("Age", validators=[Optional(),NumberRange(min=0, max=150)])
+    submit = SubmitField("Confirm Edit")

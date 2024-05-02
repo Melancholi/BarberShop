@@ -105,7 +105,7 @@ def ReplyReport(report_id):
             }
             db.update_specific_to_table("salon_report", data, f"report_id = {report_id}")
             flash('Report added successfully!','success')
-            return redirect(url_for('Appointment_BP.appointments'))
+            return redirect(url_for('Appointment_BP.myAppointments'))
     return render_template('respondreport.html', form = form, report_id = report_id)
 
 
