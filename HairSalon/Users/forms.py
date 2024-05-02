@@ -21,5 +21,4 @@ class LoginForm(FlaskForm):
     """Class representing the Register Form"""
     user_name = StringField("User_Name", validators=[DataRequired(), Length(max=15)])
     password = PasswordField("Password", validators=[DataRequired(), Length(max=80)])
-    remember = BooleanField("Remember_Me", validators=[Optional()])
     submit = SubmitField("Login")
