@@ -5,7 +5,7 @@ db = Database()
 class User(UserMixin):
     """Class representing an Author"""
     def __init__(self, username):
-        user = db.get_specific_from_table("SALON_CLIENT",f"USER_NAME='{username}'" )
+        user = db.get_specific_from_table("SALON_USER",f"USER_NAME='{username}'" )
         self.__user_id = user[0][0]
         self.__is_active = user[0][1]
         self.__user_type = user[0][2]

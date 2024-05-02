@@ -14,7 +14,7 @@ def register():
     form = RegisterForm()
     if request.method=="POST":
         if form.validate_on_submit():
-            existing_user = db.get_specific_from_table("SALON_CLIENT",f"USER_NAME={form.user_name.data}")
+            existing_user = db.get_specific_from_table("SALON_USER",f"USER_NAME='{form.user_name.data}'")
             if existing_user:
                 flash('Username already exists. Please choose a different one.', 'error')
                 return redirect(url_for('User_BP.register'))
@@ -32,12 +32,14 @@ def register():
                 'SPECIALTY': form.specialty.data
             }
             
-            db.add_specific_to_table("SALON_CLIENT", data)
-            if db.get_specific_from_table("SALON_CLIENT", f"USER_NAME='{form.user_name.data}'"):
+            db.add_specific_to_table("SALON_USER", data)
+            pdb.set_trace()
+            if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
                 flash('User registered successfully!', 'success')
                 return redirect(url_for("User_BP.register"))
-            flash('Registration failed!', 'error')
-            return redirect(url_for('User_BP.register'))
+            else:
+                flash('Registration failed!', 'error')
+                return redirect(url_for('User_BP.register'))
         flash('Registration failed! INVALID FIELD', 'error')
 
     return render_template("register.html", form=form, status="normal")
@@ -53,7 +55,7 @@ def login():
     form = LoginForm()
     if request.method == 'POST':
         if form.validate_on_submit():
-            user_exist = db.get_specific_from_table("SALON_CLIENT",f"USER_NAME='{form.user_name.data}'" )
+            user_exist = db.get_specific_from_table("SALON_USER",f"USER_NAME='{form.user_name.data}'" )
             if user_exist:
                 user = User(form.user_name.data)
                 if check_password(user.get_password(),form.password.data):
