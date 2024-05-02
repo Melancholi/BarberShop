@@ -123,4 +123,3 @@ if __name__ == '__main__':
     db = Database()
     db.run_sql_script("database.sql")
     db.close()
-    pass

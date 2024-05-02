@@ -12,34 +12,36 @@ User_BP = Blueprint("User_BP",__name__,url_prefix="/",template_folder="templates
 def register():
     """Function returning register.html"""
     form = RegisterForm()
-    if form.validate_on_submit():
-        existing_user = db.get_specific_from_table("SALON_USER",f"USER_NAME={form.user_name.data}")
-        if existing_user:
-            flash('Username already exists. Please choose a different one.', 'error')
-            return redirect(url_for('User_BP.register'))
+    if request.method=="POST":
+        if form.validate_on_submit():
+            existing_user = db.get_specific_from_table("SALON_USER",f"USER_NAME='{form.user_name.data}'")
+            if existing_user:
+                flash('Username already exists. Please choose a different one.', 'error')
+                return redirect(url_for('User_BP.register'))
 
-        hashed_password = _hash_password(form.password.data)
-        data = {
-            'IS_ACTIVE': form.is_active.data,
-            'USER_TYPE': form.user_type.data,
-            'ACCESS_LEVEL': form.access_level.data,
-            'USER_NAME': form.user_name.data,
-            'EMAIL': form.email.data,
-            'USER_IMAGE': form.user_image.data,
-            'PASSWORD': hashed_password,
-            'PHONE_NUMBER': form.phone_number.data,
-            'ADDRESS': form.address.data,
-            'AGE': form.age.data,
-            'PAY_RATE': form.pay_rate.data,
-            'SPECIALTY': form.specialty.data
-        }
-        
-        db.add_specific_to_table("SALON_USER", data)
-        if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
-            flash('User registered successfully!', 'success')
-        
-        flash('Registration failed!', 'error')
-        return redirect(url_for('User_BP.register'))
+            hashed_password = _hash_password(form.password.data)
+            data = {
+                'USER_TYPE': form.user_type.data,
+                'USER_NAME': form.user_name.data,
+                'EMAIL': form.email.data,
+                'PASSWORD': hashed_password,
+                'PHONE_NUMBER': form.phone_number.data,
+                'ADDRESS': form.address.data,
+                'AGE': form.age.data,
+                'PAY_RATE': form.pay_rate.data,
+                'SPECIALTY': form.specialty.data
+            }
+            
+            db.add_specific_to_table("SALON_USER", data)
+            #pdb.set_trace()
+            if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
+                print(f"Successfully added {form.user_name.data}")
+                flash('User registered successfully!', 'success')
+                return redirect(url_for("User_BP.register"))
+            else:
+                flash('Registration failed!', 'error')
+                return redirect(url_for('User_BP.register'))
+        flash('Registration failed! INVALID FIELD', 'error')
 
     return render_template("register.html", form=form, status="normal")
 
@@ -58,14 +60,11 @@ def login():
             if user_exist:
                 user = User(form.user_name.data)
                 if check_password(user.get_password(),form.password.data):
-                    login_user(user)
+                    login_user(user,form.remember.data)
                     flash('login successful!', 'success')
-                    form.user_name.data = ""
-                    form.password.data = ""
-                    return render_template("login.html", form=form, status="success")
-            else:
-                flash('login failed', 'error')
-                return render_template("login.html", form=form, status="error")
+                    return redirect(url_for("Main_BP.home"))
+            flash('login failed', 'error')
+            return redirect(url_for("User_BP.login"))
     return render_template("login.html", form=form, status="normal")
 
 def check_password(hash,password):
