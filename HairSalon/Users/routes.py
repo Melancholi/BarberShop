@@ -33,7 +33,6 @@ def register():
             }
             
             db.add_specific_to_table("SALON_USER", data)
-            pdb.set_trace()
             if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
                 flash('User registered successfully!', 'success')
                 return redirect(url_for("User_BP.register"))

@@ -25,7 +25,7 @@ def get_all_providers():
     providers = []
     # import pdb
     # pdb.set_trace()
-    data = db.get_specific_from_table("SALON_CLIENT","User_Type='professional'")
+    data = db.get_specific_from_table("SALON_USER","User_Type='professional'")
     for provider in data:
         providers.append(User(provider[4]))
     return providers

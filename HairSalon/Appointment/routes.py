@@ -71,7 +71,8 @@ def appointment(appointment_id):
 @Appointment_BP.route("/appointment/new", methods=['GET', 'POST'])
 @login_required
 def add_appointment():
-    user_appointments = get_user_appointments(current_user.get_user_name())
+    username =current_user.get_user_name()
+    user_appointments = get_user_appointments(username)
     appointment_form = AppointmentForm()
     if appointment_form.validate_on_submit():
         data_appointment = {
@@ -80,7 +81,9 @@ def add_appointment():
             'DATE_APPOINT': appointment_form.date_appoint.data,
             'SLOT': appointment_form.slot.data,
             'VENUE': appointment_form.venue.data,
-            'CONSUMER_NAME': current_user.get_user_name(),
+            'CONSUMER_ID': db.get_specific_field_from_table("USER_ID","SALON_USER",f"USER_NAME='{username}'")[0],
+            'PROVIDER_ID': db.get_specific_field_from_table("USER_ID","SALON_USER",f"USER_NAME='{appointment_form.provider_name.data}'")[0],
+            'CONSUMER_NAME': username,
             'PROVIDER_NAME': appointment_form.provider_name.data,
             'NBER_SERVICES': 1
         }
@@ -94,9 +97,9 @@ def add_appointment():
             'SERVICE_MATERIALS': appointment_form.service_materials.data
         }
         db.add_specific_to_table("SALON_SERVICE",data_service)
-        if get_user_appointments(current_user.get_user_name()) and db.get_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={data_service['APPOINTMENT_ID']}"):
+        if get_user_appointments(username) and db.get_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={data_service['APPOINTMENT_ID']}"):
             flash('Appointment created!', 'success')
-            return redirect(url_for('Appointment_BP.appointments'))
+            return redirect(url_for('Appointment_BP.my_appointments'))
         flash('Adding appointment failed!', 'error')
         return redirect(url_for('Appointment_BP.add_appointment'))
     return render_template("add_appointment.html", appointment_form=appointment_form, user_appointments=user_appointments)
@@ -136,7 +139,6 @@ def my_appointments():
     form = FilterAppointmentForm()
 
     myappointmentslist = []
-    pdb.set_trace()
     for i in appointmentslist:
         if i.get_consumer_name() == current_user.get_user_name():
             myappointmentslist.append(i)

@@ -85,7 +85,7 @@ class Database:
         except oracledb.Error as err:
             print(err)
     def get_specific_field_from_table(self,field,table,condition):
-        '''Returns records which match a condition from the provided table'''
+        '''Returns fields which match a condition from the provided table'''
         try:
             with self.get_cursor() as cursor :
                 qry=f"SELECT {field} FROM {table} WHERE {condition}"
