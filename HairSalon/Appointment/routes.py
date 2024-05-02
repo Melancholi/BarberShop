@@ -10,7 +10,12 @@ db = database.Database()
 Appointment_BP = Blueprint("Appointment_BP", __name__,
                            url_prefix="/", template_folder="templates")
 
-
+def get_user_appointments(username):
+    user_appointments =[]
+    for i in db.get_specific_from_table("SALON_APPOINTMENT",f"CONSUMER_NAME='{username}'"):
+        user_appointments.append(Appointment(i))
+    
+    return user_appointments
 
 
 @Appointment_BP.route("/appointments", methods=['GET', 'POST'])
@@ -66,6 +71,7 @@ def appointment(appointment_id):
 @Appointment_BP.route("/appointment/new", methods=['GET', 'POST'])
 @login_required
 def add_appointment():
+    user_appointments = get_user_appointments(current_user.get_user_name())
     appointment_form = AppointmentForm()
     if appointment_form.validate_on_submit():
         data_appointment = {
@@ -88,12 +94,12 @@ def add_appointment():
             'SERVICE_MATERIALS': appointment_form.service_materials.data
         }
         db.add_specific_to_table("SALON_SERVICE",data_service)
-        if db.get_specific_from_table("SALON_APPOINTMENT", f"CONSUMER_NAME='{current_user.get_user_name()}'") and db.get_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={data_service['APPOINTMENT_ID']}"):
+        if get_user_appointments(current_user.get_user_name()) and db.get_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={data_service['APPOINTMENT_ID']}"):
             flash('Appointment created!', 'success')
             return redirect(url_for('Appointment_BP.appointments'))
         flash('Adding appointment failed!', 'error')
         return redirect(url_for('Appointment_BP.add_appointment'))
-    return render_template("add_appointment.html", appointment_form=appointment_form, appointments=myAppointments)
+    return render_template("add_appointment.html", appointment_form=appointment_form, user_appointments=user_appointments)
 
 # @Appointment_BP.route("/appointment/update")
 # def update_appointment():
@@ -119,7 +125,7 @@ def add_appointment():
 
 
 @Appointment_BP.route("/my-appointments")
-def myAppointments():
+def my_appointments():
     """Function returning home.html"""
     # gets all appointments
     appointmentsTuple = db.get_all_from_table("salon_appointment")
@@ -130,10 +136,12 @@ def myAppointments():
     form = FilterAppointmentForm()
 
     myappointmentslist = []
+    pdb.set_trace()
     for i in appointmentslist:
         if i.get_consumer_name() == current_user.get_user_name():
             myappointmentslist.append(i)
     # print(myappointmentslist)
+    
     return render_template("appointments.html", form=form, appointments=myappointmentslist)
 
 
@@ -141,3 +149,4 @@ def myAppointments():
 def page_not_found(e):
     """Function returning a custom404.html"""
     return render_template('custom404.html'), 404
+    

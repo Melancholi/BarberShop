@@ -6,6 +6,25 @@
 <section class="extend1">
     <section class="extend2">
         <section class="extend5">
+            <h2>Your Appointments</h2>
+            {% if user_appointments %}
+                <ul>
+                    {% for appointment in user_appointments %}
+                        <li>
+                            <b>Appointment ID:</b> {{ appointment.get_appointment_id() }}<br>
+                            <b>Customer:</b> {{ appointment.get_consumer_name() }}<br>
+                            <b>Date:</b> {{ appointment.get_date_appoint() }}<br>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No appointments found.</p>
+            {% endif %}
+        </section>
+    </section>
+
+    <section class="extend2">
+        <section class="extend5">
             <h2>Create Appointment</h2>
             <form method="POST" action="{{ url_for('Appointment_BP.add_appointment') }}">
                 <section class="extend3">
@@ -29,7 +48,7 @@
             <h2> Service </h2>
                 <section class="extend3">
                     <div class="normal">
-                        {{ appointment_form.service_name.label }} {{ appointment_form.service_name }}
+                        {{ appointment_form.service_name.label}} {{ appointment_form.service_name }}
                         
                     </div>
                     <div class="normal">
@@ -45,5 +64,6 @@
             </form>
         </section>
     </section>
+    
 </section>
 {% endblock content %}

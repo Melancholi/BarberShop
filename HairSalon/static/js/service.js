@@ -14,8 +14,6 @@ function setup(){
             const [price, materials] = services[serviceName];
             document.getElementById('service_price').value = price;
             document.getElementById('service_materials').value = materials;
-            document.getElementById('service_price').innerText =price;
-            document.getElementById('service_materials').innerText = materials;
         }
 
         // Add event listener to the select element

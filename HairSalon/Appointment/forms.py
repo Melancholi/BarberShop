@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import SubmitField, RadioField, StringField,DateField,SelectField,DecimalField
+from wtforms import SubmitField, RadioField, StringField,DateField,SelectField,DecimalField,HiddenField
 from wtforms.validators import DataRequired, Length, EqualTo,Optional,NumberRange
 from ..utilities import *
 class FilterAppointmentForm(FlaskForm):
