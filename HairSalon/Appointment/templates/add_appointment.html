@@ -1,30 +1,47 @@
 {% extends "base.html" %}
-
+{% block javascript%}
+<script src="{{url_for('static', filename='js/service.js')}}" ></script>
+{% endblock javascript%}
 {% block content %}
 <section class="extend1">
     <section class="extend2">
         <section class="extend5">
-            <h2>Add New Appointment</h2>
+            <h2>Create Appointment</h2>
             <form method="POST" action="{{ url_for('Appointment_BP.add_appointment') }}">
                 <section class="extend3">
-                    {{ form.hidden_tag() }}
-                    <div class={{status}}>
-                        {{ form.status.label }} {{ form.status }}
+                    {{ appointment_form.hidden_tag() }}
+                    <div class=normal>
+                        {{ appointment_form.status.label }} {{ appointment_form.status }}
                     </div>
-                    <div class={{status}}>
-                        {{ form.date_appoint.label }} {{ form.date_appoint }}
+                    <div class=normal>
+                        {{ appointment_form.date_appoint.label }} {{ appointment_form.date_appoint }}
                     </div>
-                    <div class={{status}}>
-                        {{ form.slot.label }} {{ form.slot }}
+                    <div class=normal>
+                        {{ appointment_form.slot.label }} {{ appointment_form.slot }}
                     </div>
-                    <div class={{status}}>
-                        {{ form.venue.label }} {{ form.venue }}
+                    <div class=normal>
+                        {{ appointment_form.venue.label }} {{ appointment_form.venue }}
                     </div>
-                    <div class={{status}}>
-                        {{ form.provider_name.label }} {{ form.provider_name }}
+                    <div class=normal>
+                        {{ appointment_form.provider_name.label }} {{ appointment_form.provider_name }}
                     </div>
-                    <button type="submit" class={{status}}>Add Appointment</button>
                 </section class="extend3">
+            <h2> Service </h2>
+                <section class="extend3">
+                    <div class="normal">
+                        {{ appointment_form.service_name.label }} {{ appointment_form.service_name }}
+                        
+                    </div>
+                    <div class="normal">
+                        {{ appointment_form.service_price.label }} {{ appointment_form.service_price }}
+                        
+                    </div>
+                    <div class="normal">
+                        {{ appointment_form.service_materials.label }} {{ appointment_form.service_materials}}
+                        
+                    </div>
+                </section>
+                <button type="submit" class=normal>Add Appointment</button>
             </form>
         </section>
     </section>
