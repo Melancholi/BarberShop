@@ -32,3 +32,10 @@ class EditForm(FlaskForm):
     address = StringField("Address", validators=[DataRequired(), Length(max=15)])
     age = IntegerField("Age", validators=[Optional(),NumberRange(min=0, max=150)])
     submit = SubmitField("Confirm Edit")
+
+class UpdatePasswordForm(FlaskForm):
+    """Class representing the Register Form"""
+    password = PasswordField("Current_Password", validators=[DataRequired(), Length(max=80)])
+    new_password = PasswordField("New_Password", validators=[DataRequired(), Length(max=80)])
+    confirm_new_password = PasswordField("Confirm_New_Password", validators=[DataRequired(),EqualTo("new_password")])
+    submit = SubmitField("Update Password")

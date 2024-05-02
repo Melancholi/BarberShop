@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, url_for, redirect, flash, request
-from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm
+from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm, UpdatePasswordForm
 from HairSalon.OracleDB import database
 from flask_login import login_user, logout_user, current_user, login_required
 from HairSalon.Users.User import User
@@ -82,7 +82,6 @@ def logout():
 
 @User_BP.route("/edit", methods=['GET','POST'])
 def edit():
-
     """Function returning login.html"""
     form = EditForm()
     form.user_name.data = current_user.get_user_name()
@@ -90,8 +89,24 @@ def edit():
     form.phone_number.data = current_user.get_phone_number()
     form.address.data = current_user.get_address()
     form.age.data = current_user.get_age()
-    
-    return render_template("edit.html", form=form, status="normal")
+
+    pass_form = UpdatePasswordForm()
+    if request.method=="POST":
+        if pass_form.validate_on_submit():
+            if check_password(current_user.get_password(),pass_form.password.data):
+                hashed_password = _hash_password(pass_form.new_password.data)
+                data = {
+                    'PASSWORD': hashed_password,
+                }
+                db.update_specific_to_table('SALON_USER', data, f"USER_ID = {current_user.get_user_id()}")
+                flash('Updated Password successfully!', 'success')
+                return redirect(url_for('User_BP.edit'))
+            else: 
+                flash('Invalid Current Password!', 'error')
+                return redirect(url_for('User_BP.edit'))
+        flash('Update Password failed! INVALID FIELD', 'error')
+        
+    return render_template("edit.html", form=form, pass_form=pass_form, status="normal")
 
 
 
