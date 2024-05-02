@@ -33,7 +33,6 @@ def register():
             }
             
             db.add_specific_to_table("SALON_CLIENT", data)
-            pdb.set_trace()
             if db.get_specific_from_table("SALON_CLIENT", f"USER_NAME='{form.user_name.data}'"):
                 flash('User registered successfully!', 'success')
                 return redirect(url_for("User_BP.register"))
@@ -58,7 +57,7 @@ def login():
             if user_exist:
                 user = User(form.user_name.data)
                 if check_password(user.get_password(),form.password.data):
-                    login_user(user,form.remember.data)
+                    login_user(user)
                     flash('login successful!', 'success')
                     return redirect(url_for("Main_BP.home"))
             flash('login failed', 'error')
