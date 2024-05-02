@@ -37,21 +37,35 @@ def AddReport(appointment_id):
 #+ add if currentuser.id == appointment_id ....
 def MyReport():
     """Function that adds a report to a perticular appointment"""
-    #gets all appointments
-    
-    appointmentsFromUserTuple = db.get_specific_from_table("salon_appointment", f"provider_id = {current_user.get_user_id()}")
-    appointmentsFromUserList = []
-    for j in appointmentsFromUserTuple:
-        appointmentsFromUserList.append(Appointment(j))
+    if current_user.get_user_type() == "professional":
+        appointmentsFromUserTuple = db.get_specific_from_table("salon_appointment", f"provider_id = {current_user.get_user_id()}")
+        appointmentsFromUserList = []
+        for j in appointmentsFromUserTuple:
+            appointmentsFromUserList.append(Appointment(j))
 
-    reportsTuple = db.get_all_from_table("salon_report")
-    reportlist = []
-    for i in reportsTuple: 
-        report = Report(i)
-        for k in appointmentsFromUserList:
-            if report.get_appointment_id() == k.get_appointment_id() and report.get_feedback_professional() is not None:
-                reportlist.append(report)
-    return render_template('myreports.html', reports = reportlist)
+        reportsTuple = db.get_all_from_table("salon_report")
+        reportlist = []
+        for i in reportsTuple: 
+            report = Report(i)
+            for k in appointmentsFromUserList:
+                if report.get_appointment_id() == k.get_appointment_id() and report.get_feedback_professional() is not None:
+                    reportlist.append(report)
+        return render_template('myreports.html', reports = reportlist)
+    else:
+        #gets all appointments
+        appointmentsFromUserTuple = db.get_specific_from_table("salon_appointment", f"consumer_id = {current_user.get_user_id()}")
+        appointmentsFromUserList = []
+        for j in appointmentsFromUserTuple:
+            appointmentsFromUserList.append(Appointment(j))
+
+        reportsTuple = db.get_all_from_table("salon_report")
+        reportlist = []
+        for i in reportsTuple: 
+            report = Report(i)
+            for k in appointmentsFromUserList:
+                if report.get_appointment_id() == k.get_appointment_id():
+                    reportlist.append(report)
+        return render_template('myreports.html', reports = reportlist)
 
 
 
