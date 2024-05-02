@@ -10,11 +10,7 @@ db = database.Database()
 Appointment_BP = Blueprint("Appointment_BP", __name__,
                            url_prefix="/", template_folder="templates")
 
-# pdb.set_trace()
-appointmentsTuple = db.get_all_from_table("salon_appointment")
-appointmentslist = []
-for i in appointmentsTuple:
-    appointmentslist.append(Appointment(i))
+
 
 
 @Appointment_BP.route("/appointments", methods=['GET', 'POST'])

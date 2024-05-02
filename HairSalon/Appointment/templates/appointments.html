@@ -32,8 +32,10 @@
                             {% if current_user.is_authenticated %}
                                 <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  show details </a></section>
                             {% endif %}
-                            {% if i.get_consumer_name() == current_user.get_user_name() and current_user.is_authenticated %}
-                                <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  Add a report </a></section>
+                            {% if current_user.is_authenticated %}
+                                {% if i.get_consumer_name() == current_user.get_user_name() and current_user.is_authenticated %}
+                                    <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  Add a report </a></section>
+                                {% endif %}
                             {% endif %}
                             
                         </section>
