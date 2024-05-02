@@ -81,15 +81,37 @@ def logout():
 
 
 @User_BP.route("/edit", methods=['GET','POST'])
+@login_required
 def edit():
-
     """Function returning login.html"""
     form = EditForm()
-    form.user_name.data = current_user.get_user_name()
-    form.email.data = current_user.get_email()
-    form.phone_number.data = current_user.get_phone_number()
-    form.address.data = current_user.get_address()
-    form.age.data = current_user.get_age()
+
+    if request.method == 'POST':
+        if form.validate_on_submit():
+            data = {
+                'USER_NAME': form.user_name.data,
+                'EMAIL': form.email.data,
+                'PHONE_NUMBER': form.phone_number.data,
+                'ADDRESS': form.address.data,
+                'AGE': form.age.data
+            }
+            print(data)
+            db.update_specific_to_table("salon_user", data, f"USER_ID='{current_user.get_user_id()}'")
+            flash('User edited successfully!', 'success')
+            return redirect(url_for("Main_BP.home"))
+    
+    username = current_user.get_user_name()
+    email = current_user.get_email()
+    phone_number = current_user.get_phone_number()
+    address = current_user.get_address()
+    age = current_user.get_age()
+
+    form.user_name.data = username
+    form.email.data = email
+    form.phone_number.data = phone_number
+    form.address.data = address
+    form.age.data = age
+
     
     return render_template("edit.html", form=form, status="normal")
 
