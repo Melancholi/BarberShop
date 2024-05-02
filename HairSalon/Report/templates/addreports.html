@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <section class="extend1">
+        <section class="extend4">
+            <section class="extend2">
+                <section class="extend5">
+                    <h2>Add report</h2>
+                    
+                       
+                    <form class="form {{ status }}" action="{{ url_for('Report_BP.AddReport', appointment_id=id) }}" method="post">
+                        <section class="extend3">
+                            {{ form.hidden_tag() }}
+                            {{ form.status(class=status, placeholder='Status') }}
+                            {{ form.date_report(class=status, placeholder='Report Date') }}
+                            {{ form.feedback_client(class=status, placeholder='Client Feedback') }}
+                            {{ form.submit(class='button')}}
+                        </section>
+                    </form>
+                            
+                        
+  
+                    
+                </section>     
+            </section>
+        </section>
+    </section>
+    
+{% endblock content %}
