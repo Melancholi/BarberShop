@@ -11,7 +11,7 @@ class FilterAppointmentForm(FlaskForm):
 class AppointmentForm(FlaskForm):
     """Class to add Appointment"""
     status = SelectField('Status', choices=[("Cancelled", "Cancelled"), ("Scheduled", "Scheduled"), ("Completed", "Completed")], validators=[DataRequired()])
-    date_appoint = DateField('Appointment Date',format='%Y-%m-%d', validators=[DataRequired()])
+    date_appoint = DateField('Appointment Date', validators=[DataRequired()])
     slot = SelectField('Slot', choices=make_slots(), validators=[DataRequired()])
     venue = SelectField('Venue', choices=[venue for venue in venues], validators=[DataRequired()])
     provider_name = SelectField('Provider Name',choices=[provider.get_user_name() for provider in get_all_providers()], validators=[DataRequired(), Length(min=1, max=100)])
