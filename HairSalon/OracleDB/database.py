@@ -117,10 +117,17 @@ class Database:
     def update_specific_to_table(self,table,update_data,condition):
         try:
             with self.get_cursor() as cursor:
-                columns = ', '.join([f"{key} = :{key}" for key in update.keys()])
+                columns = ', '.join([f"{key} = :{key}" for key in update_data.keys()])
                 qry =f"""UPDATE {table} 
-                {columns} WHERE {condition}"""
+                SET {columns} WHERE {condition}"""
                 cursor.execute(qry, update_data)
+        except oracledb.Error as err:
+            print(err)
+    def delete_specific_from_table(self,table,condition):
+        try:
+            with self.get_cursor() as cursor:
+                qry =f"DELETE FROM {table} WHERE {condition}"
+                cursor.execute(qry)
         except oracledb.Error as err:
             print(err)
 # ----------------------                   
