@@ -1,4 +1,3 @@
-from datetime import datetime
 class Appointment:
     """Class representing a salon appointment"""
     def __init__(self, data):
