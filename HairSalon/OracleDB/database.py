@@ -119,9 +119,7 @@ class Database:
         try:
             with self.get_cursor() as cursor:
                 columns = ', '.join([f"{key} = :{key}" for key in update_data.keys()])
-                qry = f"""UPDATE {table} 
-                        SET SET {columns} 
-                        WHERE {condition}"""
+                qry = f"""UPDATE {table} SET {columns} WHERE {condition}"""
                 cursor.execute(qry, update_data)
         except oracledb.Error as err:
             print(err)

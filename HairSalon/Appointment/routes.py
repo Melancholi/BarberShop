@@ -149,7 +149,9 @@ def delete_appointment(appointment_id):
         return abort(404)
     if appointment.get_consumer_name() != current_user.get_user_name():
         return abort(403)
+    #Deletes child rows before deleting parent data
     db.delete_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={appointment_id}")
+    db.delete_specific_from_table("SALON_REPORT",f"APPOINTMENT_ID={appointment_id}")
     db.delete_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}") == []:
         flash("Appointment deleted!","success")
