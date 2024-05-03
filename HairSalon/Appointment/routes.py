@@ -170,11 +170,15 @@ def my_appointments():
     form = FilterAppointmentForm()
 
     myappointmentslist = []
-    for i in appointmentslist:
-        if i.get_consumer_name() == current_user.get_user_name():
-            myappointmentslist.append(i)
-    
-    return render_template("appointments.html", form=form, appointments=myappointmentslist)
+    if current_user.get_user_type() == "client":
+        for i in appointmentslist: 
+            if i.get_consumer_name() == current_user.get_user_name():
+                myappointmentslist.append(i)
+    if current_user.get_user_type() == "professional":
+        for i in appointmentslist: 
+            if i.get_provider_id() == current_user.get_user_id():
+                myappointmentslist.append(i)
+    return render_template("appointments.html", form=form, appointments = myappointmentslist)
 
 
 @Appointment_BP.errorhandler(404)

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+    <section class="extend1">
+        <section class="extend2">
+            <section class="extend5">
+                <h2>Edit General Profile</h2>
+                <section class="extend3">
+                    {{ form.hidden_tag() }}
+                    {{ form.user_name(class=status, placeholder='Edit User Name') }}
+                    {{ form.email(class=status, placeholder='Edit Email') }}
+                    {{ form.phone_number(class=status, placeholder='Enter Phone Number') }}
+                    {{ form.address(class=status, placeholder='Edit Address') }}
+                    {{ form.age(class=status, placeholder='Edit Age') }}
+                    {{form.submit(class='button')}} 
+                </section>
+                <h2>Edit Password</h2>
+                <form action="" method="post">
+                <section class="extend3">
+                    {{ form.hidden_tag() }}
+                    {{ pass_form.password(class=status, placeholder='Enter Current Password') }}
+                    {{ pass_form.new_password(class=status, placeholder='Enter New Password') }}
+                    {{ pass_form.confirm_new_password(class=status, placeholder='Confirm New Password') }}
+                    {{pass_form.submit(class='button')}}
+                </section>     
+                </form>                    
+            </section>     
+        </section>
+    </section>
+{% endblock content %}

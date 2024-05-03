@@ -114,12 +114,14 @@ class Database:
                 cursor.execute(qry, data)
         except oracledb.Error as err:
             print(err)
-    def update_specific_to_table(self,table,update_data,condition):
+            
+    def update_specific_to_table(self, table, update_data, condition):
         try:
             with self.get_cursor() as cursor:
                 columns = ', '.join([f"{key} = :{key}" for key in update_data.keys()])
-                qry =f"""UPDATE {table} 
-                SET {columns} WHERE {condition}"""
+                qry = f"""UPDATE {table} 
+                        SET SET {columns} 
+                        WHERE {condition}"""
                 cursor.execute(qry, update_data)
         except oracledb.Error as err:
             print(err)
