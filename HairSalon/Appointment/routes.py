@@ -1,5 +1,5 @@
 import pdb
-from flask import Blueprint, render_template, url_for, redirect, flash
+from flask import Blueprint, render_template, url_for, redirect, flash,abort
 from HairSalon.Appointment.forms import *
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB import database
@@ -47,7 +47,7 @@ def appointments():
     return render_template("appointments.html", form=form, appointments=appointmentslist)
 
 
-@Appointment_BP.route("/appointment/<appointment_id>")
+@Appointment_BP.route("/appointment/<int:appointment_id>")
 @login_required
 # + add if currentuser.id == appointment_id ....
 def appointment(appointment_id):
@@ -71,6 +71,7 @@ def appointment(appointment_id):
 @Appointment_BP.route("/appointment/new", methods=['GET', 'POST'])
 @login_required
 def add_appointment():
+    '''Creates a new appointment'''
     username =current_user.get_user_name()
     user_appointments = get_user_appointments(username)
     appointment_form = AppointmentForm()
@@ -104,28 +105,58 @@ def add_appointment():
         return redirect(url_for('Appointment_BP.add_appointment'))
     return render_template("add_appointment.html", appointment_form=appointment_form, user_appointments=user_appointments)
 
-# @Appointment_BP.route("/appointment/update")
-# def update_appointment():
-#     form = UpdateForm()
+@Appointment_BP.route("/appointment/<int:appointment_id>/update",methods=['GET','POST'])
+@login_required
+def update_appointment(appointment_id):
+    '''Updates the appointment'''
+    form = UpdateForm()
+    
+    if form.validate_on_submit():
+        appointment = db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={appointment_id}")
+        
+        update_data = {
+            "STATUS": form.status.data,
+            "DATE_APPOINT": form.date_appoint.data,
+            "SLOT": form.slot.data,
+            "VENUE": form.venue.data,
+            "CONSUMER_NAME": form.consumer_name.data,
+            "PROVIDER_NAME": form.provider_name.data
+        }
 
-#     if form.validate_on_submit():
-#         appointment = db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={form.appointment_id}")
-#         if not appointment:
-#
+        db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={appointment_id}")
 
-#         # Extracting update data from the request
-#         update_data = {
-#
-#         }
+        flash('Appointment updated successfully', 'success')
+        return redirect(url_for('Appointment_BP.appointment', appointment_id=appointment_id))
+    else:
+        appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={appointment_id}")[0])
+        if appointment:
+            form.appointment_id.data = appointment.get_appointment_id()
+            form.status.data = appointment.get_status()
+            form.date_appoint.data = appointment.get_date_appoint()
+            form.slot.data = appointment.get_slot()
+            form.venue.data = appointment.get_venue()
+            form.consumer_name.data = appointment.get_consumer_name()
+            form.provider_name.data = appointment.get_provider_name()
+            
+    return render_template('update_appointment.html', form=form)
 
-#         # Updating the appointment
-#         db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={appointment_id}")
-
-# @Appointment_BP.route("/appointment/")
-# def user_appointments():
-#     appointments = db.get_specific_from_table("SALON_APPOINTMENT",f"USER_NAME='{current_user}'")
-#     return render_template("appointments.html",appointments=appointments)
-
+@Appointment_BP.route("/appointment/<int:appointment_id>/delete")
+@login_required
+def delete_appointment(appointment_id):
+    '''After verification , deletes the appointment and related data'''
+    appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")[0])
+    if appointment==None:
+        return abort(404)
+    if appointment.get_consumer_name() != current_user.get_user_name():
+        return abort(403)
+    db.delete_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={appointment_id}")
+    db.delete_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")
+    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}") == []:
+        flash("Appointment deleted!","success")
+        return redirect(url_for("Appointment_BP.my_appointments"))
+    else:
+        flash("Appointment failed to delete!", "error")
+        return redirect(url_for("Appointment_BP.appointment",appointment_id=appointment_id))
 
 @Appointment_BP.route("/my-appointments")
 def my_appointments():
@@ -142,7 +173,6 @@ def my_appointments():
     for i in appointmentslist:
         if i.get_consumer_name() == current_user.get_user_name():
             myappointmentslist.append(i)
-    # print(myappointmentslist)
     
     return render_template("appointments.html", form=form, appointments=myappointmentslist)
 
@@ -151,4 +181,8 @@ def my_appointments():
 def page_not_found(e):
     """Function returning a custom404.html"""
     return render_template('custom404.html'), 404
+@Appointment_BP.errorhandler(403)
+def page_not_found(e):
+    """Function returning a custom403.html"""
+    return render_template('custom403.html'), 403
     
