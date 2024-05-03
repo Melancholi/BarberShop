@@ -1,3 +1,4 @@
+from datetime import datetime
 class Appointment:
     """Class representing a salon appointment"""
     def __init__(self, data):
@@ -13,6 +14,9 @@ class Appointment:
         self.__provider_name = data[9]
         self.__nber_services = data[10]
     
+    def get_date_only(self):
+        '''Returns the date part of the date and time given '''
+        return str(self.__date_appoint).split(' ')[0]
     def get_appointment_id(self):
         """Function returning the appointment ID (getter method)"""
         return self.__appointment_id
@@ -58,4 +62,4 @@ class Appointment:
         return self.__nber_services
     
     def __str__(self):
-        return f"Appointment ID: {self.__appointment_id}, Status: {self.__status}, Approved: {self.__approved}, Date: {self.__date_appoint}, Slot: {self.__slot}, Venue: {self.__venue}, Consumer ID: {self.__consumer_id}, Provider ID: {self.__provider_id}, Consumer Name: {self.__consumer_name}, Provider Name: {self.__provider_name}, Number of Services: {self.__nber_services}"
+        return f"Appointment ID: {self.__appointment_id}, Status: {self.__status}, Approved: {self.__approved}, Date: {self.get_date_only()}, Slot: {self.__slot}, Venue: {self.__venue}, Consumer ID: {self.__consumer_id}, Provider ID: {self.__provider_id}, Consumer Name: {self.__consumer_name}, Provider Name: {self.__provider_name}, Number of Services: {self.__nber_services}"
