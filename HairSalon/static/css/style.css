@@ -115,7 +115,19 @@ h2{
 .button:hover{
     background-color: rgb(134, 134, 134);
 }
-
+.appointment_container
+{
+    overflow: auto;
+    height: 600px;
+    
+}
+.appointment_container ul{
+    display:flex ;
+    flex-direction: column;
+}
+#user_appointments{
+    height:100%;
+}
 
 
 
