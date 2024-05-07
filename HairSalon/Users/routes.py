@@ -113,18 +113,6 @@ def edit():
             flash('User edited successfully!', 'success')
             return redirect(url_for("Main_BP.home"))
     
-    username = current_user.get_user_name()
-    email = current_user.get_email()
-    phone_number = current_user.get_phone_number()
-    address = current_user.get_address()
-    age = current_user.get_age()
-
-    form.user_name.data = username
-    form.email.data = email
-    form.phone_number.data = phone_number
-    form.address.data = address
-    form.age.data = age
-
     
     form.user_name.data = current_user.get_user_name()
     form.email.data = current_user.get_email()
@@ -152,9 +140,20 @@ def edit():
 
 
 
+@User_BP.route("/admin_user", methods=['GET','POST'])
+@login_required
+def admin_user():
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    
+    return render_template("edit.html", form=form, pass_form=pass_form, status="normal")
+
+
 
    
-    
+@User_BP.errorhandler(404)
+def page_not_found(e):
+    """Function returning a custom404.html"""
+    return render_template('custom404.html'), 404
 
 
 
