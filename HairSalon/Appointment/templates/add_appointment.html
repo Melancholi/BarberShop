@@ -1,35 +1,73 @@
 {% extends "base.html" %}
-
+{% block javascript%}
+<script src="{{url_for('static', filename='js/service.js')}}" ></script>
+{% endblock javascript%}
 {% block content %}
 <section class="extend1">
-    <section class="extend2">
-        <section class="extend5">
-            <h2>Add New Appointment</h2>
+    <section class="extend2" id="user_appointments">
+        <section class="extend5" >
+            <h2>Your Appointments</h2>
+            <section class="appointment_container">
+                {% if user_appointments %}
+                    <ul>
+                        {% for appointment in user_appointments %}
+                            <li>
+                                <b>Appointment ID:</b> {{ appointment.get_appointment_id() }}<br>
+                                <b>Customer:</b> {{ appointment.get_consumer_name() }}<br>
+                                <b>Date:</b> {{ appointment.get_date_only() }}<br>
+                            </br>
+                                <a class="details" href="{{url_for('Appointment_BP.appointment', appointment_id=appointment.get_appointment_id())}}">See Details</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No appointments found.</p>
+                {% endif %}
+            </section>
+        </section>
+    </section>
+
+    <section class="extend3">
+        <section class="extend2">
+            <h2>Create Appointment</h2>
             <form method="POST" action="{{ url_for('Appointment_BP.add_appointment') }}">
-                <section class="extend3">
-                    {{ form.hidden_tag() }}
-                    <div class="form-group">
-                        {{ form.status.label }} {{ form.status }}
+                <section class="extend5">
+                    {{ appointment_form.hidden_tag() }}
+                    <div class=normal>
+                        {{ appointment_form.status.label }} {{ appointment_form.status }}
                     </div>
-                    <div class="form-group">
-                        {{ form.date_appoint.label }} {{ form.date_appoint }}
+                    <div class=normal>
+                        {{ appointment_form.date_appoint.label }} {{ appointment_form.date_appoint }}
                     </div>
-                    <div class="form-group">
-                        {{ form.slot.label }} {{ form.slot }}
+                    <div class=normal>
+                        {{ appointment_form.slot.label }} {{ appointment_form.slot }}
                     </div>
-                    <div class="form-group">
-                        {{ form.venue.label }} {{ form.venue }}
+                    <div class=normal>
+                        {{ appointment_form.venue.label }} {{ appointment_form.venue }}
                     </div>
-                    <div class="form-group">
-                        {{ form.consumer_name.label }} {{ form.consumer_name }}
+                    <div class=normal>
+                        {{ appointment_form.provider_name.label }} {{ appointment_form.provider_name }}
                     </div>
-                    <div class="form-group">
-                        {{ form.provider_name.label }} {{ form.provider_name }}
+                </section>
+            <h2> Service </h2>
+                <section class="extend5">
+                    <div class="normal">
+                        {{ appointment_form.service_name.label(class="normal")}} {{ appointment_form.service_name(class="normal") }}
+                        
                     </div>
-                    <button type="submit" class="btn btn-primary">Add Appointment</button>
-                </section class="extend3">
+                    <div class="normal">
+                        {{ appointment_form.service_price.label(class="normal") }} {{ appointment_form.service_price(class="normal",readonly=true) }}
+                        
+                    </div>
+                    <div class="normal">
+                        {{ appointment_form.service_materials.label(class="normal")  }} {{ appointment_form.service_materials(class="normal",readonly=true)}}
+                        
+                    </div>
+                    <button type="submit" class=normal>Add Appointment</button>
+                </section>
             </form>
         </section>
     </section>
+    
 </section>
 {% endblock content %}

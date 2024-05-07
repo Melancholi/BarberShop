@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="extend1">
+    <section class="extend2">
+        <section class="extend5">
+            <h2>Update Appointment</h2>
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="normal">
+                    {{ form.appointment_id.label(class="normal") }} {{ form.appointment_id(class="normal",readonly=true) }}
+                </div>
+                <div class="normal">
+                    {{ form.status.label(class="normal") }} {{ form.status(class="normal") }}
+                </div>
+                <div class="normal">
+                    {{ form.date_appoint.label(class="normal") }} {{ form.date_appoint(class="normal") }}
+                </div>
+                <div class="normal">
+                    {{ form.slot.label(class="normal") }} {{ form.slot(class="normal") }}
+                </div>
+                <div class="normal">
+                    {{ form.venue.label(class="normal") }} {{ form.venue(class="normal") }}
+                </div>
+                <div class="normal">
+                    {{ form.consumer_name.label(class="normal") }} {{ form.consumer_name(class="normal",readonly=true) }}
+                </div>
+                <div class="normal">
+                    {{ form.provider_name.label(class="normal") }} {{ form.provider_name(class="normal") }}
+                </div>
+                <section class="extend2">
+                    <button type="submit" class="button">Update Appointment</button>
+                </section>
+            </form>
+        </section>
+    </section>
+</section>
+{% endblock content %}
