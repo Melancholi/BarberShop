@@ -187,6 +187,7 @@ def my_appointments():
 def page_not_found(e):
     """Function returning a custom404.html"""
     return render_template('custom404.html'), 404
+
 @Appointment_BP.errorhandler(403)
 def page_not_found(e):
     """Function returning a custom403.html"""

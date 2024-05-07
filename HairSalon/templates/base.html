@@ -21,10 +21,13 @@
                     <li> <a href="{{url_for('Appointment_BP.my_appointments')}}"> My Appointments </a></li> 
                     <li> <a href="{{url_for('Report_BP.MyReport')}}"> My Reports </a></li>
                     <li> <a href="{{url_for('User_BP.edit')}}"> Edit Profile </a></li>
-                    <!-- <li> <a href="{{url_for('Main_BP.home')}}"> Admin Panel </a></li>  -->
+                    {% if current_user.get_user_type() == "admin_user" %}
+                        <li> <a href="{{ url_for('User_BP.admin_user', user_id=current_user.get_user_id()) }}"> Admin Panel </a></li>
+                    {% endif %}
                     <li> <a class ="auth" href="{{url_for('User_BP.logout')}}"> Logout </a></li> 
-                    <img class ="profile" src="static/images/user-pics/{{current_user.get_user_image()}}">
+                    <img class ="profile" src="/static/images/user-pics/{{current_user.get_user_image()}}">
                     
+
                 {% else %}
                     <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li>  
                     <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>  

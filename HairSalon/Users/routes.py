@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, url_for, redirect, flash, request
+from flask import Blueprint, render_template, url_for, redirect, flash, request, abort
 from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm, UpdatePasswordForm
 from HairSalon.OracleDB import database
 from flask_login import login_user, logout_user, current_user, login_required
@@ -36,8 +36,12 @@ def register():
             
             db.add_specific_to_table("SALON_USER", data)
             if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
-                flash('User registered successfully!', 'success')
-                return redirect(url_for("User_BP.register"))
+                if current_user.get_user_type() == "admin_user":
+                    flash('User registered successfully!', 'success')
+                    return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
+                else:
+                    flash('User registered successfully!', 'success')
+                    return redirect(url_for("User_BP.register"))
             else:
                 flash('Registration failed!', 'error')
                 return redirect(url_for('User_BP.register'))
@@ -138,13 +142,66 @@ def edit():
 
 
 
-@User_BP.route("/admin_user", methods=['GET','POST'])
+@User_BP.route("/admin_user/<int:user_id>", methods=['GET','POST'])
 @login_required
-def admin_user():
+def admin_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    
-    return render_template("edit.html", form=form, pass_form=pass_form, status="normal")
+    if current_user.get_user_type() != "admin_user":
+        abort(404)
+    usersTuple = db.get_all_from_table("salon_user")
+    userslist = []
+    for i in usersTuple:
+        userslist.append(User(i[4]))
+    if user_id == current_user.get_user_id():
+        return render_template("admin_user.html", users = userslist, user_id = user_id, status="normal")
+    user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
+    return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
+        
 
+@User_BP.route("/delete_user/<int:user_id>", methods=['GET','POST'])
+@login_required
+def delete_user(user_id):
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    if current_user.get_user_type() != "admin_user":
+        abort(404)
+    usersTuple = db.get_all_from_table("salon_user")
+    userslist = []
+    for i in usersTuple:
+        userslist.append(User(i[4]))
+    if user_id == current_user.get_user_id():
+        return render_template("admin_user.html", users = userslist, user_id = user_id, status="normal")
+    user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
+    return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
+
+@User_BP.route("/warn_user/<int:user_id>", methods=['GET','POST'])
+@login_required
+def warn_user(user_id):
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    if current_user.get_user_type() != "admin_user":
+        abort(404)
+    usersTuple = db.get_all_from_table("salon_user")
+    userslist = []
+    for i in usersTuple:
+        userslist.append(User(i[4]))
+    if user_id == current_user.get_user_id():
+        return render_template("admin_user.html", users = userslist, user_id = user_id, status="normal")
+    user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
+    return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
+
+@User_BP.route("/block_user/<int:user_id>", methods=['GET','POST'])
+@login_required
+def block_user(user_id):
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    if current_user.get_user_type() != "admin_user":
+        abort(404)
+    usersTuple = db.get_all_from_table("salon_user")
+    userslist = []
+    for i in usersTuple:
+        userslist.append(User(i[4]))
+    if user_id == current_user.get_user_id():
+        return render_template("admin_user.html", users = userslist, user_id = user_id, status="normal")
+    user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
+    return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
 
 
    
