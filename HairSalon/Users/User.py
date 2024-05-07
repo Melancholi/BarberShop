@@ -19,6 +19,7 @@ class User(UserMixin):
         self.__age = user[0][10]
         self.__pay_rate = user[0][11]
         self.__specialty = user[0][12]
+        self.__warning_level = user[0][13]
 
     #getter methods for each attribute
     def get_user_id(self):
@@ -71,6 +72,8 @@ class User(UserMixin):
     
     def get_id(self):
         return str(self.__user_name)
+    def get_warning_level(self):
+        return self.__warning_level
 
     def __str__(self):
         return f"User ID: {self.__user_id}, IsActive: {self.__is_active}, UserType: {self.__user_type}, AccessLevel: {self.__access_level}, UserName: {self.__user_name}, Email: {self.__email}, UserImage: {self.__user_image}, Password: {self.__password}, PhoneNumber: {self.__phone_number}, Address: {self.__address}, Age: {self.__age}, PayRate: {self.__pay_rate}, Specialty: {self.__specialty}"

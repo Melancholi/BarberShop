@@ -123,6 +123,7 @@ class Database:
                 cursor.execute(qry, update_data)
         except oracledb.Error as err:
             print(err)
+            
     def delete_specific_from_table(self,table,condition):
         try:
             with self.get_cursor() as cursor:
