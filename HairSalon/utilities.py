@@ -1,5 +1,26 @@
+<<<<<<< HairSalon/utilities.py
+import os
+import secrets
+from PIL import Image
+from flask import current_app
 from .OracleDB.database import Database
 from .Users.User import User
+
+def save_file(form_file):
+    random_file_name = secrets.token_hex(8)
+    f_name, f_ext = os.path.splitext(form_file.filename)
+    new_filename = random_file_name + f_ext
+    new_file_path = os.path.join(current_app.root_path, "static/images/user-pics", new_filename)
+    i=Image.open(form_file)
+
+    image_new_size = (150,150)
+    i.thumbnail(image_new_size)
+    i.save(new_file_path)
+    return new_filename
+
+
+
+
 venues = {
     "room1":"room1",
     "room2":"room2",

@@ -1,6 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import SelectField, StringField, SubmitField, IntegerField, FloatField, PasswordField,BooleanField
 from wtforms.validators import DataRequired, Length, Email, NumberRange, Optional,EqualTo
+from flask_wtf.file import FileField, FileAllowed
 import email_validator
 class RegisterForm(FlaskForm):
     """Class representing the Register Form"""
@@ -31,6 +32,7 @@ class EditForm(FlaskForm):
     phone_number = StringField("Phone_Number", validators=[Optional(),Length(max=15)])
     address = StringField("Address", validators=[DataRequired(), Length(max=15)])
     age = IntegerField("Age", validators=[Optional(),NumberRange(min=0, max=150)])
+    profile_image = FileField("Profile_Image", validators=[Optional(), FileAllowed(['jpg', 'jpeg', 'png', 'gif'])])
     submit = SubmitField("Confirm Edit")
 
 class UpdatePasswordForm(FlaskForm):

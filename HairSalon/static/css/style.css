@@ -20,6 +20,7 @@ ul{
     display:flex;
     list-style-type: none;
     flex-wrap: wrap;
+    align-items: center;
 }
 
 a:hover{
@@ -35,9 +36,7 @@ a{
     font-size: 1.5em;
 }
 
-li{
-    margin:0px 0px 30px 0px;
-}
+
 
 .details{
     color: black;
@@ -62,6 +61,11 @@ h2{
     border-radius: 5px;
     background-color: rgb(110, 86, 50);
     color:white;
+}
+
+p{
+    font-size: 1.3em;
+    margin:10px;
 }
 
 .extend1{
@@ -188,6 +192,13 @@ h2{
     padding:10px;
     border-radius: 15px;
     font-size: 1.2em;
+}
+
+.profile{
+    width: 50px; 
+    height: 50px;
+    margin:10px;
+    border-radius: 50%;
 }
 
 
