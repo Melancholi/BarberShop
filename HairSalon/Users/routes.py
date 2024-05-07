@@ -173,8 +173,7 @@ def delete_user(user_id):
     for i in usersTuple:
         userslist.append(User(i[4]))
     db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
-
-    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
+    return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
 @User_BP.route("/warn_user/<int:user_id>", methods=['GET','POST'])
 @login_required
@@ -191,7 +190,8 @@ def warn_user(user_id):
                 'WARNING_LEVEL': "1"
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
+    return redirect(url_for('User_BP.admin_user', user_id = user_id))  
+
 
 @User_BP.route("/block_user/<int:user_id>", methods=['GET','POST'])
 @login_required
@@ -208,7 +208,7 @@ def block_user(user_id):
                 'IS_ACTIVE': "0"
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
+    return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
 
 @User_BP.route("/unblock_user/<int:user_id>", methods=['GET','POST'])
@@ -226,10 +226,9 @@ def unblock_user(user_id):
                 'IS_ACTIVE': "1"
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
+    return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
 
-   
 @User_BP.errorhandler(404)
 def page_not_found(e):
     """Function returning a custom404.html"""
