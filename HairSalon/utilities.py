@@ -1,4 +1,3 @@
-<<<<<<< HairSalon/utilities.py
 import os
 import secrets
 from PIL import Image
@@ -17,8 +16,6 @@ def save_file(form_file):
     i.thumbnail(image_new_size)
     i.save(new_file_path)
     return new_filename
-
-
 
 
 venues = {
