@@ -19,19 +19,22 @@ CREATE TABLE SALON_USER (
     SPECIALTY VARCHAR2(15) default ('Hair-dresser'),
     CONSTRAINT unique_salon_client UNIQUE(user_name, email)
 );
- 
+-- >>> gen_pw('11') super admin, admin super / admin appoint
 -- $2b$12$gqsQ8F1vZRxuRj.k2PM57eL/NA.Y/b6FxJ0SfihztJdlcPw7q2E9G'
--- >>> gen_pw('12')
+-- >>> gen_pw('12') client or professional
 -- '$2b$12$X6WVyVmfu98fH7KxjDYSCuPCqAnJa/o.RHaPxZi6Ojgq0u4ZXo6Vm'
--- >>> gen_pw('13')
+-- >>> gen_pw('13') 
 -- '$2b$12$q69QDA9zTxE3z1alMe4Nzuk2i6h4RP6TFkhriRm1vjwurnMApdg9i'
 
 --------------  admins -----------------
 INSERT INTO SALON_USER ( user_type ,access_level , user_name   ,email ,  password, phone_number, address, age )
-      VALUES ('admin',2,'nasr','nasrs@email.com',  '$2b$12$gqsQ8F1vZRxuRj.k2PM57eL/NA.Y/b6FxJ0SfihztJdlcPw7q2E9G', '514-1234567', 'addr1', 50 ); 
+      VALUES ('super_admin',3,'nasr','nasrs@email.com',  '$2b$12$gqsQ8F1vZRxuRj.k2PM57eL/NA.Y/b6FxJ0SfihztJdlcPw7q2E9G', '514-1234567', 'addr1', 50 ); 
 
 INSERT INTO SALON_USER ( user_type ,access_level , user_name   ,email ,  password, phone_number, address, age )
-      VALUES ('admin',2,'badr','badr@email.com',  '$2b$12$gqsQ8F1vZRxuRj.k2PM57eL/NA.Y/b6FxJ0SfihztJdlcPw7q2E9G', '514-1234567', 'addr2', 18 ); 
+      VALUES ('admin_appoint',2,'badr','badr@email.com',  '$2b$12$gqsQ8F1vZRxuRj.k2PM57eL/NA.Y/b6FxJ0SfihztJdlcPw7q2E9G', '514-1234567', 'addr2', 18 ); 
+
+INSERT INTO SALON_USER ( user_type ,access_level , user_name   ,email ,  password, phone_number, address, age )
+      VALUES ('admin_user',2,'Olive','Olive@email.com',  '$2b$12$gqsQ8F1vZRxuRj.k2PM57eL/NA.Y/b6FxJ0SfihztJdlcPw7q2E9G', '514-1234567', 'addr3', 21 ); 
 ----------- Clients (customers) ---------------------------[3 6]  
 INSERT INTO SALON_USER ( user_type ,access_level , user_name   ,email ,  password, phone_number, address, age )
       VALUES ('client',1,'client1','client1@email.com',  '$2b$12$X6WVyVmfu98fH7KxjDYSCuPCqAnJa/o.RHaPxZi6Ojgq0u4ZXo6Vm', '514-1234567', 'laval',22 ); 
