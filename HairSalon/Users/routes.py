@@ -2,9 +2,11 @@ from flask import Blueprint, render_template, url_for, redirect, flash, request
 from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm, UpdatePasswordForm
 from HairSalon.OracleDB import database
 from flask_login import login_user, logout_user, current_user, login_required
+from HairSalon.utilities import save_file
 from HairSalon.Users.User import User
 from flask_bcrypt import Bcrypt
 import pdb
+
 db = database.Database()
 User_BP = Blueprint("User_BP",__name__,url_prefix="/",template_folder="templates")
 
@@ -88,14 +90,25 @@ def edit():
 
     if request.method == 'POST':
         if form.validate_on_submit():
-            data = {
-                'USER_NAME': form.user_name.data,
-                'EMAIL': form.email.data,
-                'PHONE_NUMBER': form.phone_number.data,
-                'ADDRESS': form.address.data,
-                'AGE': form.age.data
-            }
-            print(data)
+            if form.profile_image.data:
+                new_file_name = save_file(form.profile_image.data)
+                data = {
+                    'USER_NAME': form.user_name.data,
+                    'EMAIL': form.email.data,
+                    'PHONE_NUMBER': form.phone_number.data,
+                    'ADDRESS': form.address.data,
+                    'AGE': form.age.data,
+                    'USER_IMAGE': new_file_name
+                }
+            else :
+                data = {
+                    'USER_NAME': form.user_name.data,
+                    'EMAIL': form.email.data,
+                    'PHONE_NUMBER': form.phone_number.data,
+                    'ADDRESS': form.address.data,
+                    'AGE': form.age.data,
+                }
+            
             db.update_specific_to_table("salon_user", data, f"USER_ID='{current_user.get_user_id()}'")
             flash('User edited successfully!', 'success')
             return redirect(url_for("Main_BP.home"))

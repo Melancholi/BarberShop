@@ -4,9 +4,10 @@
         <section class="extend2">
             <section class="extend5">
                 <h2>Edit General Profile</h2>
-                <form action="" method="post">
+                <form action="" method="post" enctype="multipart/form-data">
                     <section class="extend3">
                         {{ form.hidden_tag() }}
+                        <!-- do not edit username erase that -->
                         <p >Username</p>
                         {{ form.user_name(class=status, placeholder='Edit User Name') }}
                         <p >Email</p>
@@ -17,6 +18,9 @@
                         {{ form.address(class=status, placeholder='Edit Address') }}
                         <p >Age</p>
                         {{ form.age(class=status, placeholder='Edit Age') }}
+                        <p> Image</p>
+                        {{ form.profile_image(class=status, placeholder='Edit Age') }}
+
                         {{form.submit(class='button')}} 
                     </section>
                 </form>
