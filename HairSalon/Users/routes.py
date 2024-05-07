@@ -164,14 +164,14 @@ def delete_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user":
         abort(404)
+
     usersTuple = db.get_all_from_table("salon_user")
     userslist = []
     for i in usersTuple:
         userslist.append(User(i[4]))
-    if user_id == current_user.get_user_id():
-        return render_template("admin_user.html", users = userslist, user_id = user_id, status="normal")
-    user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
+    db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
+
+    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
 
 @User_BP.route("/warn_user/<int:user_id>", methods=['GET','POST'])
 @login_required
@@ -179,14 +179,16 @@ def warn_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user":
         abort(404)
+
     usersTuple = db.get_all_from_table("salon_user")
     userslist = []
     for i in usersTuple:
         userslist.append(User(i[4]))
-    if user_id == current_user.get_user_id():
-        return render_template("admin_user.html", users = userslist, user_id = user_id, status="normal")
-    user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
+    data = {
+                'WARNING_LEVEL': "1"
+            }
+    db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
 
 @User_BP.route("/block_user/<int:user_id>", methods=['GET','POST'])
 @login_required
@@ -194,14 +196,34 @@ def block_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user":
         abort(404)
+
     usersTuple = db.get_all_from_table("salon_user")
     userslist = []
     for i in usersTuple:
         userslist.append(User(i[4]))
-    if user_id == current_user.get_user_id():
-        return render_template("admin_user.html", users = userslist, user_id = user_id, status="normal")
-    user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
+    data = {
+                'IS_ACTIVE': "0"
+            }
+    db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
+
+
+@User_BP.route("/unblock_user/<int:user_id>", methods=['GET','POST'])
+@login_required
+def unblock_user(user_id):
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    if current_user.get_user_type() != "admin_user":
+        abort(404)
+
+    usersTuple = db.get_all_from_table("salon_user")
+    userslist = []
+    for i in usersTuple:
+        userslist.append(User(i[4]))
+    data = {
+                'IS_ACTIVE': "1"
+            }
+    db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
 
 
    

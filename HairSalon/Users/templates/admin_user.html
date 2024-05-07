@@ -3,17 +3,29 @@
 <section class="extend1">
     
 
-    <section class="extend3">
+    <section class="extend4">
         <section class="extend2">
             <section class="extend5">
                 {% if user_id == current_user.get_user_id() %}
                 <h2>Details</h2> 
                 <p>No selected users...</p>  
                 {% else %}
-                <section class="center"> {{user.get_user_name}} Selected </section>
-                <a class ="select" href="{{url_for('User_BP.delete_user', user_id=user.get_user_id())}}"> Delete User </a> 
-                <a class ="select" href="{{url_for('User_BP.warn_user', user_id=user.get_user_id())}}"> Warn User </a> 
-                <a class ="select" href="{{url_for('User_BP.block_user', user_id=user.get_user_id())}}"> Block User </a>
+               
+                <section class="center"><img class ="profile" src="/static/images/user-pics/{{user.get_user_image()}}"></section>
+                        <section class="center"> User ID: {{user.get_user_id()}}  </section>
+                        <section class="center"> Username: {{user.get_user_name()}}  </section>
+                <a class ="select" href="{{url_for('User_BP.delete_user', user_id=user.get_user_id())}}"> Delete User </a>
+                    {% if user.get_warning_level() == 0%} 
+                        <a class ="select" href="{{url_for('User_BP.warn_user', user_id=user.get_user_id())}}"> Warn User </a> 
+                    {% else %}
+                        <p class="center">*User already Warned once!*</p>
+                    {% endif%}  
+                    {% if user.get_is_active() == 1%}
+                        <a class ="select" href="{{url_for('User_BP.block_user', user_id=user.get_user_id())}}"> Block User </a>
+                    {% else %}
+                        <a class ="select" href="{{url_for('User_BP.unblock_user', user_id=user.get_user_id())}}"> Unblock User </a>
+                    {% endif%}  
+
                  
                 {% endif%}     
             </section>     

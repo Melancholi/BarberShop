@@ -17,6 +17,7 @@ CREATE TABLE SALON_USER (
     AGE NUMBER(4) DEFAULT (18),
     PAY_RATE NUMBER(5,2) default(15.75),
     SPECIALTY VARCHAR2(15) default ('Hair-dresser'),
+    WARNING_LEVEL NUMBER(1) default (0) CHECK(Warning_LEVEL >= 0 AND Warning_LEVEL < 2),
     CONSTRAINT unique_salon_client UNIQUE(user_name, email)
 );
 -- >>> gen_pw('11') super admin, admin super / admin appoint
@@ -93,8 +94,8 @@ consumer_report  VARCHAR2(500), --db.Column (db.Text, )
 provider_report   VARCHAR2(500),--db.Column (db.Text, )
 
 CONSTRAINT  salon_appointment_pk PRIMARY KEY(appointment_id),
-CONSTRAINT salon_consumer_fk FOREIGN KEY (consumer_id) REFERENCES SALON_USER(user_id),
-CONSTRAINT salon_provider_fk FOREIGN KEY (provider_id) REFERENCES SALON_USER(user_id)
+CONSTRAINT salon_consumer_fk FOREIGN KEY (consumer_id) REFERENCES SALON_USER(user_id) ON DELETE CASCADE,
+CONSTRAINT salon_provider_fk FOREIGN KEY (provider_id) REFERENCES SALON_USER(user_id) ON DELETE CASCADE
 ); 
 
    
@@ -120,7 +121,7 @@ feedback_professional VARCHAR2(500)   ,
 feedback_client VARCHAR2(500)   ,
   
 CONSTRAINT  salon_report_pk PRIMARY KEY(report_id),
-CONSTRAINT salon_appointment_fk FOREIGN KEY (appointment_id) REFERENCES SALON_APPOINTMENT (appointment_id)
+CONSTRAINT salon_appointment_fk FOREIGN KEY (appointment_id) REFERENCES SALON_APPOINTMENT (appointment_id) ON DELETE CASCADE
 ); 
 
    
@@ -141,7 +142,7 @@ service_duration  Number(1) default (1),
 service_price  Decimal(5,2) ,
 service_materials  VARCHAR(35) default ('none'),  
 CONSTRAINT  salon_service_pk PRIMARY KEY(service_id),
-CONSTRAINT salon_servicet_fk FOREIGN KEY (appointment_id) REFERENCES SALON_APPOINTMENT (appointment_id)
+CONSTRAINT salon_servicet_fk FOREIGN KEY (appointment_id) REFERENCES SALON_APPOINTMENT (appointment_id) ON DELETE CASCADE
 ); 
 
 COMMIT;
