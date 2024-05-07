@@ -135,6 +135,7 @@ class Database:
 # ----------------------------
 #  1.	Create two global variables:
 # •	an instance of Database class that you call db.
+db = Database()
 # 2.	Call run_sql_script on database.sql  if the script (database.py) is run in isolation.
 if __name__ == '__main__':
     db = Database()

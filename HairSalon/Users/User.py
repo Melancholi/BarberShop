@@ -1,6 +1,5 @@
 from flask_login import UserMixin
-from HairSalon.OracleDB.database import Database
-db = Database()
+from HairSalon.OracleDB.database import db
 
 class User(UserMixin):
     """Class representing an Author"""

@@ -2,10 +2,9 @@ from flask import Blueprint, render_template, url_for, redirect, flash, request
 from HairSalon.Report.forms import *
 from HairSalon.Report.report import Report
 from HairSalon.Appointment.appointment import Appointment
-from HairSalon.OracleDB import database
+from HairSalon.OracleDB.database import db
 from flask_login import login_user, logout_user, current_user, login_required
 import pdb
-db = database.Database()
 
 Report_BP = Blueprint("Report_BP",__name__,url_prefix="/",template_folder="templates")
 
