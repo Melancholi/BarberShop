@@ -1,13 +1,12 @@
 from flask import Blueprint, render_template, url_for, redirect, flash, request, abort
 from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm, UpdatePasswordForm
-from HairSalon.OracleDB import database
+from HairSalon.OracleDB.database import db
 from flask_login import login_user, logout_user, current_user, login_required
 from HairSalon.utilities import save_file
 from HairSalon.Users.User import User
 from flask_bcrypt import Bcrypt
 import pdb
 
-db = database.Database()
 User_BP = Blueprint("User_BP",__name__,url_prefix="/",template_folder="templates")
 
 @User_BP.route("/register", methods=['GET','POST'])
