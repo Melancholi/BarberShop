@@ -64,9 +64,13 @@ def login():
             if user_exist:
                 user = User(form.user_name.data)
                 if check_password(user.get_password(),form.password.data):
-                    login_user(user)
-                    flash('login successful!', 'success')
-                    return redirect(url_for("Main_BP.home"))
+                    if user.get_is_active() == 0:
+                        flash('Account is blocked!', 'error')
+                        return redirect(url_for('User_BP.login'))
+                    else:
+                        login_user(user)
+                        flash('login successful!', 'success')
+                        return redirect(url_for("Main_BP.home"))
             flash('login failed', 'error')
             return redirect(url_for("User_BP.login"))
     return render_template("login.html", form=form, status="normal")
