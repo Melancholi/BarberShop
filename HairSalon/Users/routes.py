@@ -92,7 +92,7 @@ def logout():
 def edit():
     """Function returning login.html"""
     form = EditForm()
-
+    
     if request.method == 'POST':
         if form.validate_on_submit():
             if form.profile_image.data:
