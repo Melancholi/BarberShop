@@ -72,9 +72,10 @@ class Database:
                     qry=f"SELECT * FROM {table}"
                     cursor.execute(qry)
                     results = cursor.fetchall()
-                    return results   
+                return results   
         except oracledb.Error as err:
             print(err)
+
 
     def get_specific_from_table (self, table, condition):
         '''Returns records which match a condition from the provided table'''
@@ -85,9 +86,10 @@ class Database:
                     qry=f"SELECT * FROM {table} WHERE {condition}"
                     cursor.execute(qry)
                     results = cursor.fetchall()
-                    return results   
+                return results   
         except oracledb.Error as err:
             print(err)
+
     def get_specific_field_from_table(self,field,table,condition):
         '''Returns fields which match a condition from the provided table'''
         try:
@@ -97,7 +99,7 @@ class Database:
                     qry=f"SELECT {field} FROM {table} WHERE {condition}"
                     cursor.execute(qry)
                     result = cursor.fetchone()
-                    return result
+                return result
         except oracledb.Error as err:
             print(err)
     def sort_table (self, table, condition):
@@ -109,9 +111,10 @@ class Database:
                     qry=f"SELECT * FROM {table} ORDER BY {condition}"
                     cursor.execute(qry)
                     results = cursor.fetchall()
-                    return results   
+                return results   
         except oracledb.Error as err:
             print(err)
+
     def add_specific_to_table(self,table,data):
         try:
             # with self.db_conn():
@@ -122,8 +125,10 @@ class Database:
                     qry =f"INSERT INTO {table} ({columns}) VALUES ({placeholder})"
 
                     cursor.execute(qry, data)
+                    conn.commit()
         except oracledb.Error as err:
             print(err)
+
             
     def update_specific_to_table(self, table, update_data, condition):
         try:
@@ -133,8 +138,10 @@ class Database:
                     columns = ', '.join([f"{key} = :{key}" for key in update_data.keys()])
                     qry = f"""UPDATE {table} SET {columns} WHERE {condition}"""
                     cursor.execute(qry, update_data)
+                    conn.commit()
         except oracledb.Error as err:
             print(err)
+
             
     def delete_specific_from_table(self,table,condition):
         try:
@@ -143,8 +150,10 @@ class Database:
                 with conn.cursor() as cursor:
                     qry =f"DELETE FROM {table} WHERE {condition}"
                     cursor.execute(qry)
+                    conn.commit()
         except oracledb.Error as err:
             print(err)
+
 # ----------------------                   
 # ----------------------------
 #  1.	Create two global variables:

@@ -13,10 +13,11 @@ class AppointmentForm(FlaskForm):
     date_appoint = DateField('Appointment Date', validators=[DataRequired()])
     slot = SelectField('Slot', choices=make_slots(), validators=[DataRequired()])
     venue = SelectField('Venue', choices=[venue for venue in venues], validators=[DataRequired()])
-    provider_name = SelectField('Provider Name',choices=[provider.get_user_name() for provider in get_all_providers()], validators=[DataRequired(), Length(min=1, max=100)])
-    service_name= SelectField("Service_Name",choices=[service for service in services],validators=[DataRequired()])
-    service_price= IntegerField("Service_Price",default=45,validators=[DataRequired(),NumberRange(min=0,max=100)])
-    service_materials= StringField("Service_Material",default="Clippers,Comb,Razor",validators=[DataRequired(),Length(min=1,max=100)])
+    customer_name = SelectField('Customer Name',choices=[customer.get_user_name() for customer in get_all_customers()], validators=[Optional()])
+    provider_name = SelectField('Provider Name',choices=[provider.get_user_name() for provider in get_all_providers()], validators=[Optional()])
+    service_name= SelectField("Service Name",choices=[service for service in services],validators=[DataRequired()])
+    service_price= IntegerField("Service Price",default=45,validators=[DataRequired(),NumberRange(min=0,max=100)])
+    service_materials= StringField("Service Material",default="Clippers,Comb,Razor",validators=[DataRequired(),Length(min=1,max=100)])
     submit = SubmitField('Add Appointment')
         
 class UpdateForm(FlaskForm):

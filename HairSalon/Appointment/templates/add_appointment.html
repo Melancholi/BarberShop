@@ -20,30 +20,47 @@
                     <div class=normal>
                         {{ appointment_form.venue.label }} {{ appointment_form.venue }}
                     </div>
-                    <div class=normal>
-                        {{ appointment_form.provider_name.label }} {{ appointment_form.provider_name }}
-                    </div>
+                    {% if user_type == "client" %}
+                        <div class=normal>
+                            {{ appointment_form.provider_name.label }} {{ appointment_form.provider_name }}
+                        </div>
+                    {% elif user_type == "professional" %}
+                        <div class=normal>
+                            {{ appointment_form.customer_name.label }} {{ appointment_form.customer_name}}
+                        </div>
+                    {% elif user_type == "super_admin"%}
+                        <div class=normal>
+                            {{ appointment_form.customer_name.label }} {{ appointment_form.customer_name }}
+                        </div>
+                        <div class=normal>
+                            {{ appointment_form.provider_name.label }} {{ appointment_form.provider_name }}
+                        </div>
+                    {% else %}
+                        <div class=normal>
+                            {{ appointment_form.provider_name.label }} {{ appointment_form.provider_name }}
+                        </div>
+                    {% endif %}
                 </section>
-            <h2> Service </h2>
-                <section class="extend5">
-                    <div class="normal">
-                        {{ appointment_form.service_name.label(class="normal")}} {{ appointment_form.service_name(class="normal") }}
-                        
-                    </div>
-                    <div class="normal">
-                        {{ appointment_form.service_price.label(class="normal") }} {{ appointment_form.service_price(class="normal",readonly=true) }}
-                        
-                    </div>
-                    <div class="normal">
-                        {{ appointment_form.service_materials.label(class="normal")  }} {{ appointment_form.service_materials(class="normal",readonly=true)}}
-                        
-                    </div>
-                    <button type="submit" class=normal>Add Appointment</button>
-                </section>
+                <h2> Service </h2>
+                    <section class="extend5">
+                        <div class="normal">
+                            {{ appointment_form.service_name.label}} {{ appointment_form.service_name }}
+                            
+                        </div>
+                        <div class="normal">
+                            {{ appointment_form.service_price.label }} {{ appointment_form.service_price(readonly=true) }}
+                            
+                        </div>
+                        <div class="normal">
+                            {{ appointment_form.service_materials.label  }} {{ appointment_form.service_materials(readonly=true)}}
+                            
+                        </div>
+                        <button type="submit" class=normal>Add Appointment</button>
+                    </section>
             </form>
         </section>
     </section>
-
+    {% if user_type != "super_admin" %}  
     <section class="extend2" id="user_appointments">
         <section class="extend5" >
             <h2>Your Appointments</h2>
@@ -66,6 +83,6 @@
             </section>
         </section>
     </section>
-    
+    {% endif %}
 </section>
 {% endblock content %}

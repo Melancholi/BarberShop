@@ -44,3 +44,10 @@ def get_all_providers():
     for provider in data:
         providers.append(User(provider[4]))
     return providers
+
+def get_all_customers():
+    customers = []
+    data = db.get_specific_from_table("SALON_USER","User_Type='client'")
+    for customer in data:
+        customers.append(User(customer[4]))
+    return customers
