@@ -4,6 +4,7 @@ from HairSalon.Appointment.forms import *
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB.database import db
 from flask_login import login_user, logout_user, current_user, login_required, LoginManager
+from datetime import datetime
 login_manager = LoginManager()
 
 Appointment_BP = Blueprint("Appointment_BP", __name__,
@@ -75,8 +76,11 @@ def add_appointment():
     user_appointments = get_user_appointments(username)
     appointment_form = AppointmentForm()
     if appointment_form.validate_on_submit():
+        if appointment_form.date_appoint.data < datetime.today().date():
+            flash("Date cannot be before today!","error")
+            return redirect(url_for("Appointment_BP.add_appointment"))
         data_appointment = {
-            'STATUS': appointment_form.status.data,
+            'STATUS': "Scheduled",
             'APPROVED': 0,
             'DATE_APPOINT': appointment_form.date_appoint.data,
             'SLOT': appointment_form.slot.data,
