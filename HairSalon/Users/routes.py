@@ -90,12 +90,20 @@ def logout():
 
 
 
-@User_BP.route("/edit", methods=['GET','POST'])
+@User_BP.route("/edit/<int:user_id>", methods=['GET','POST'])
 @login_required
-def edit():
+def edit(user_id):
     """Function returning login.html"""
-    form = EditForm()
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_id() != user_id:
+        abort(404)
 
+    existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
+    existing_user = User(existing_username)
+    if existing_user == None:
+        abort(404)
+
+    form = EditForm()
+    
     if request.method == 'POST':
         if form.validate_on_submit():
             if form.profile_image.data:
@@ -117,26 +125,26 @@ def edit():
                     'AGE': form.age.data,
                 }
             
-            db.update_specific_to_table("salon_user", data, f"USER_ID='{current_user.get_user_id()}'")
+            db.update_specific_to_table("salon_user", data, f"USER_ID='{existing_user.get_user_id()}'")
             flash('User edited successfully!', 'success')
             return redirect(url_for("Main_BP.home"))
     
     
-    form.user_name.data = current_user.get_user_name()
-    form.email.data = current_user.get_email()
-    form.phone_number.data = current_user.get_phone_number()
-    form.address.data = current_user.get_address()
-    form.age.data = current_user.get_age()
+    form.user_name.data = existing_user.get_user_name()
+    form.email.data = existing_user.get_email()
+    form.phone_number.data = existing_user.get_phone_number()
+    form.address.data = existing_user.get_address()
+    form.age.data = existing_user.get_age()
 
     pass_form = UpdatePasswordForm()
     if request.method=="POST":
         if pass_form.validate_on_submit():
-            if check_password(current_user.get_password(),pass_form.password.data):
+            if check_password(existing_user.get_password(),pass_form.password.data):
                 hashed_password = _hash_password(pass_form.new_password.data)
                 data = {
                     'PASSWORD': hashed_password,
                 }
-                db.update_specific_to_table('SALON_USER', data, f"USER_ID = {current_user.get_user_id()}")
+                db.update_specific_to_table('SALON_USER', data, f"USER_ID = {existing_user.get_user_id()}")
                 flash('Updated Password successfully!', 'success')
                 return redirect(url_for('User_BP.edit'))
             else: 
@@ -176,8 +184,7 @@ def delete_user(user_id):
     for i in usersTuple:
         userslist.append(User(i[4]))
     db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
-
-    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
+    return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
 @User_BP.route("/warn_user/<int:user_id>", methods=['GET','POST'])
 @login_required
@@ -194,7 +201,8 @@ def warn_user(user_id):
                 'WARNING_LEVEL': "1"
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
+    return redirect(url_for('User_BP.admin_user', user_id = user_id))  
+
 
 @User_BP.route("/block_user/<int:user_id>", methods=['GET','POST'])
 @login_required
@@ -211,7 +219,7 @@ def block_user(user_id):
                 'IS_ACTIVE': "0"
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
+    return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
 
 @User_BP.route("/unblock_user/<int:user_id>", methods=['GET','POST'])
@@ -229,10 +237,9 @@ def unblock_user(user_id):
                 'IS_ACTIVE': "1"
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", users = userslist, user_id = current_user.get_user_id(), status="normal")
+    return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
 
-   
 @User_BP.errorhandler(404)
 def page_not_found(e):
     """Function returning a custom404.html"""
