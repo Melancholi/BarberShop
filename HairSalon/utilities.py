@@ -30,6 +30,12 @@ services = [
     "hair coloring"
 ]
 
+statuses = [
+    "Completed",
+    "Scheduled",
+    "Cancelled"
+]
+
 def make_slots(start_hour=9,end_hour=17,slot_duration=1):
     slots= []
     current_hour = start_hour
@@ -38,6 +44,7 @@ def make_slots(start_hour=9,end_hour=17,slot_duration=1):
         slots.append(slot_label)
         current_hour+=slot_duration
     return slots
+
 def get_all_providers():
     providers = []
     # import pdb
