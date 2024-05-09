@@ -28,6 +28,25 @@ class Appointment(Resource):
             return  f'Appointment {safe_id} not found', 404
         db.delete_specific_from_table("SALON_APPOINTMENT", f"appointment_id={safe_id}")
         return f'Appointment {safe_id} has been deleted', 204
+    def put(self, appointment_id):
+        safe_id = escape(appointment_id)
+        try:
+            check_appointment =  db.get_specific_from_table("SALON_APPOINTMENT",f"appointment_id={safe_id}")[0]
+        except:
+            return  f'Appointment {safe_id} not found', 404
+        data = request.json
+        update_data = {
+            "STATUS": data['STATUS'],
+            #"DATE_APPOINT": data['DATE_APPOINT'],
+            "SLOT": data['SLOT'],
+            "VENUE": data['VENUE'],
+            # Left these two out for now, since they might cause logic issues
+            #"CONSUMER_NAME": data['CONSUMER_NAME'],
+            #"PROVIDER_NAME": data['PROVIDER_NAME']
+        }
+        db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={safe_id}")
+        specific_appointment =  db.get_specific_from_table("SALON_APPOINTMENT",f"appointment_id={safe_id}")[0]
+        return jsonify(specific_appointment)
 
 api.add_resource(Appointments, '/api/appointments')
 api.add_resource(Appointment, '/api/appointments/<appointment_id>')
