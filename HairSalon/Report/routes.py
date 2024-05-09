@@ -26,7 +26,6 @@ def AddReport(appointment_id):
         }
         db.add_specific_to_table("salon_report", data)
         flash('Report added successfully!','success')
-        print("dsadasdasdadadadsadasdasds")
         return redirect(url_for('Report_BP.AddReport', appointment_id = appointment_id))
 
     return render_template('addreports.html', form = form, status="normal", id = appointment_id)
@@ -104,7 +103,7 @@ def ReplyReport(report_id):
             }
             db.update_specific_to_table("salon_report", data, f"report_id = {report_id}")
             flash('Report added successfully!','success')
-            return redirect(url_for('Appointment_BP.myAppointments'))
+            return redirect(url_for('Appointment_BP.my_appointments'))
     return render_template('respondreport.html', form = form, report_id = report_id)
 
 
