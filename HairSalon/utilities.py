@@ -2,7 +2,7 @@ import os
 import secrets
 from PIL import Image
 from flask import current_app
-from .OracleDB.database import Database
+from .OracleDB.database import db
 from .Users.User import User
 
 def save_file(form_file):
@@ -39,7 +39,6 @@ def make_slots(start_hour=9,end_hour=17,slot_duration=1):
         current_hour+=slot_duration
     return slots
 def get_all_providers():
-    db= Database()
     providers = []
     # import pdb
     # pdb.set_trace()
