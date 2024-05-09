@@ -1,3 +1,4 @@
+import datetime
 from flask import Blueprint, render_template, jsonify, request
 from flask_restful import Api, Resource
 from HairSalon.OracleDB.database import db
@@ -30,14 +31,22 @@ class Appointment(Resource):
         return f'Appointment {safe_id} has been deleted', 204
     def put(self, appointment_id):
         safe_id = escape(appointment_id)
+        data = request.json
         try:
-            check_appointment =  db.get_specific_from_table("SALON_APPOINTMENT",f"appointment_id={safe_id}")[0]
+            existing_appointment =  db.get_specific_from_table("SALON_APPOINTMENT",f"appointment_id={safe_id}")[0]
         except:
             return  f'Appointment {safe_id} not found', 404
-        data = request.json
+        try:
+            date_list = data['DATE_APPOINT'].split('-')
+            year = int(date_list[0])
+            month = int(date_list[1])
+            day = int(date_list[2])
+            formatted_date = datetime.datetime(year, month, day)
+        except: 
+            return "Invalid date! Please provide the date in the format '2024-01-28'", 400
         update_data = {
             "STATUS": data['STATUS'],
-            #"DATE_APPOINT": data['DATE_APPOINT'],
+            "DATE_APPOINT": formatted_date,
             "SLOT": data['SLOT'],
             "VENUE": data['VENUE'],
             # Left these two out for now, since they might cause logic issues
