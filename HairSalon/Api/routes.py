@@ -45,8 +45,7 @@ class Appointment(Resource):
             #"PROVIDER_NAME": data['PROVIDER_NAME']
         }
         db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={safe_id}")
-        specific_appointment =  db.get_specific_from_table("SALON_APPOINTMENT",f"appointment_id={safe_id}")[0]
-        return jsonify(specific_appointment)
+        return self.get(safe_id)
 
 api.add_resource(Appointments, '/api/appointments')
 api.add_resource(Appointment, '/api/appointments/<appointment_id>')
