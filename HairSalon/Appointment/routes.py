@@ -142,8 +142,11 @@ def update_appointment(appointment_id):
     '''Updates the appointment'''
     form = UpdateForm()
     
+    appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")[0])
+    if appointment==None:
+        return abort(404)
+    
     if form.validate_on_submit():
-        appointment = db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={appointment_id}")
         
         update_data = {
             "STATUS": form.status.data,
@@ -178,8 +181,7 @@ def delete_appointment(appointment_id):
     appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")[0])
     if appointment==None:
         return abort(404)
-    if appointment.get_consumer_name() != current_user.get_user_name():
-        return abort(403)
+    
     #Deletes child rows before deleting parent data
     db.delete_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={appointment_id}")
     db.delete_specific_from_table("SALON_REPORT",f"APPOINTMENT_ID={appointment_id}")
