@@ -14,6 +14,11 @@ def about():
     """Function returning home.html"""
     return render_template("about.html")
 
+@Main_BP.route("/api")
+def api():
+    """Function returning api_doc.html"""
+    return render_template("api_doc.html")
+
 @Main_BP.errorhandler(404)
 def page_not_found(e):
     """Function returning a custom404.html"""

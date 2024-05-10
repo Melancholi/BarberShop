@@ -27,7 +27,7 @@ a:hover{
     background-color: rgb(134, 134, 134);
 }
 
-a{
+nav a{
     color: white;
     text-decoration: none;
     padding:10px;
