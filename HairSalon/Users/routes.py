@@ -34,14 +34,17 @@ def register():
             }
             
             db.add_specific_to_table("SALON_USER", data)
+            
             if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
+                user= User(form.user_name.data)
+                login_user(user)
                 if current_user.get_user_type() == "admin_user":
                     flash('User registered successfully!', 'success')
                     return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
                 else:
                     flash('User registered successfully!', 'success')
                     return redirect(url_for("User_BP.register"))
-            else:
+            
                 flash('Registration failed!', 'error')
                 return redirect(url_for('User_BP.register'))
         flash('Registration failed! INVALID FIELD', 'error')

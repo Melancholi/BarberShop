@@ -66,71 +66,94 @@ class Database:
     def get_all_from_table (self, table):
         '''Returns all records from a provided table'''
         try:
-            with self.get_cursor() as cursor :
-                qry=f"SELECT * FROM {table}"
-                cursor.execute(qry)
-                results = cursor.fetchall()
+            # with self.db_conn():
+            with self.__connect() as conn:
+                with conn.cursor() as cursor:
+                    qry=f"SELECT * FROM {table}"
+                    cursor.execute(qry)
+                    results = cursor.fetchall()
                 return results   
         except oracledb.Error as err:
             print(err)
 
+
     def get_specific_from_table (self, table, condition):
         '''Returns records which match a condition from the provided table'''
         try:
-            with self.get_cursor() as cursor :
-                qry=f"SELECT * FROM {table} WHERE {condition}"
-                cursor.execute(qry)
-                results = cursor.fetchall()
+            # with self.db_conn():
+            with self.__connect() as conn:
+                with conn.cursor() as cursor:
+                    qry=f"SELECT * FROM {table} WHERE {condition}"
+                    cursor.execute(qry)
+                    results = cursor.fetchall()
                 return results   
         except oracledb.Error as err:
             print(err)
+
     def get_specific_field_from_table(self,field,table,condition):
         '''Returns fields which match a condition from the provided table'''
         try:
-            with self.get_cursor() as cursor :
-                qry=f"SELECT {field} FROM {table} WHERE {condition}"
-                cursor.execute(qry)
-                result = cursor.fetchone()
-                return result   
+            # with self.db_conn():
+            with self.__connect() as conn:
+                with conn.cursor() as cursor:
+                    qry=f"SELECT {field} FROM {table} WHERE {condition}"
+                    cursor.execute(qry)
+                    result = cursor.fetchone()
+                return result
         except oracledb.Error as err:
             print(err)
     def sort_table (self, table, condition):
         '''Returns records from a table sorted by a specified condition'''
         try:
-            with self.get_cursor() as cursor :
-                qry=f"SELECT * FROM {table} ORDER BY {condition}"
-                cursor.execute(qry)
-                results = cursor.fetchall()
+            # with self.db_conn():
+            with self.__connect() as conn:
+                with conn.cursor() as cursor:
+                    qry=f"SELECT * FROM {table} ORDER BY {condition}"
+                    cursor.execute(qry)
+                    results = cursor.fetchall()
                 return results   
         except oracledb.Error as err:
             print(err)
+
     def add_specific_to_table(self,table,data):
         try:
-            with self.get_cursor() as cursor:
-                columns = ', '.join(data.keys())
-                placeholder = ', '.join(':' + key for key in data.keys())
-                qry =f"INSERT INTO {table} ({columns}) VALUES ({placeholder})"
+            # with self.db_conn():
+            with self.__connect() as conn:
+                with conn.cursor() as cursor:
+                    columns = ', '.join(data.keys())
+                    placeholder = ', '.join(':' + key for key in data.keys())
+                    qry =f"INSERT INTO {table} ({columns}) VALUES ({placeholder})"
 
-                cursor.execute(qry, data)
+                    cursor.execute(qry, data)
+                    conn.commit()
         except oracledb.Error as err:
             print(err)
+
             
     def update_specific_to_table(self, table, update_data, condition):
         try:
-            with self.get_cursor() as cursor:
-                columns = ', '.join([f"{key} = :{key}" for key in update_data.keys()])
-                qry = f"""UPDATE {table} SET {columns} WHERE {condition}"""
-                cursor.execute(qry, update_data)
+            # with self.db_conn():
+            with self.__connect() as conn:
+                with conn.cursor() as cursor:
+                    columns = ', '.join([f"{key} = :{key}" for key in update_data.keys()])
+                    qry = f"""UPDATE {table} SET {columns} WHERE {condition}"""
+                    cursor.execute(qry, update_data)
+                    conn.commit()
         except oracledb.Error as err:
             print(err)
+
             
     def delete_specific_from_table(self,table,condition):
         try:
-            with self.get_cursor() as cursor:
-                qry =f"DELETE FROM {table} WHERE {condition}"
-                cursor.execute(qry)
+            # with self.db_conn():
+            with self.__connect() as conn:
+                with conn.cursor() as cursor:
+                    qry =f"DELETE FROM {table} WHERE {condition}"
+                    cursor.execute(qry)
+                    conn.commit()
         except oracledb.Error as err:
             print(err)
+
 # ----------------------                   
 # ----------------------------
 #  1.	Create two global variables:
