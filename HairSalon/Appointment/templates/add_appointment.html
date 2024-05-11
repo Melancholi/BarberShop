@@ -28,7 +28,7 @@
                         <div class=normal>
                             {{ appointment_form.customer_name.label }} {{ appointment_form.customer_name}}
                         </div>
-                    {% elif user_type == "super_admin"%}
+                    {% elif user_type == "super_admin" or user_type == "admin_appoint"%}
                         <div class=normal>
                             {{ appointment_form.customer_name.label }} {{ appointment_form.customer_name }}
                         </div>
@@ -60,7 +60,7 @@
             </form>
         </section>
     </section>
-    {% if user_type != "super_admin" %}  
+    {% if user_type != "super_admin" and user_type != "admin_appoint" %}  
     <section class="extend2" id="user_appointments">
         <section class="extend5" >
             <h2>Your Appointments</h2>

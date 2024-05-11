@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="extend1">
+    <section class="extend4">
+        <section class="extend2">
+            <section class="extend5">
+                <h2>Edit Report</h2>
+                <form class="form {{ status }}" action="{{ url_for('Report_BP.EditReport', report_id=report.get_report_id()) }}" method="post">
+                    <section class="extend3">
+                        {{ form.hidden_tag() }}
+                        <div class="normal">
+                            {{ form.status.label }} {{ form.status(placeholder='Status') }}
+                        </div>
+                        <div class="normal">
+                            {{ form.date_report.label }} {{ form.date_report(placeholder='Report Date') }}
+                        </div>
+                        {% if current_user.get_user_type() in ["super_admin", "admin_appoint"] %}
+                            <div class="normal">
+                                {{ form.client_feedback.label }} {{ form.client_feedback(placeholder='Client Feedback') }}
+                            </div>
+                            <div class="normal">
+                                {{ form.provider_feedback.label }} {{ form.provider_feedback(placeholder='Provider Feedback') }}
+                            </div>
+                        {% elif current_user.get_user_type() == "professional" %}
+                            <div class="normal">
+                                {{ form.provider_feedback.label }} {{ form.provider_feedback(placeholder='Provider Feedback') }}
+                            </div>
+                        {% else %}
+                            <div class="normal">
+                                {{ form.client_feedback.label }} {{ form.client_feedback(placeholder='Client Feedback') }}
+                            </div>
+                        {% endif %}
+                        <button type="submit" class="button">Update Report</button>
+                    </section>
+                </form>
+            </section>     
+        </section>
+    </section>
+</section>
+
+{% endblock %}

@@ -161,6 +161,5 @@ class Database:
 db = Database()
 # 2.	Call run_sql_script on database.sql  if the script (database.py) is run in isolation.
 if __name__ == '__main__':
-    db = Database()
     db.run_sql_script("database.sql")
     db.close()
