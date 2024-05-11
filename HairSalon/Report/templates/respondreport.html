@@ -1,14 +1,18 @@
 {% extends 'base.html' %}
 {% block content %}
-    {% if current_user.get_user_type() == "professional" and current_user.is_authenticated %}
-        <h2>Add report</h2> 
-        <form class="form {{ status }}" action="{{ url_for('Report_BP.ReplyReport', report_id=report_id) }}" method="post">
-            <section class="extend3">
-                {{ form.hidden_tag() }}
-                {{ form.date_report(class=status, placeholder='Report Date') }}
-                {{ form.feedback(class=status, placeholder='Client Feedback') }}
-                {{ form.submit(class='button')}}
+    {% if current_user.get_user_type() == "professional" or current_user.get_user_type() == "admin_appoint" and current_user.is_authenticated %}
+        <section class="extend2">       
+            <section class="extend5">
+                <h2>Add report</h2> 
+                <form class="form {{ status }}" action="{{ url_for('Report_BP.ReplyReport', report_id=report_id) }}" method="post">
+                    <section class="extend3">
+                        {{ form.hidden_tag() }}
+                        {{ form.date_report(class=status, placeholder='Report Date', readonly=true) }}
+                        {{ form.feedback(class=status, placeholder='Client Feedback') }}
+                        {{ form.submit(class='button')}}
+                    </section>
+                </form>
             </section>
-        </form>
+        </section>
     {% endif%}     
 {% endblock content %}

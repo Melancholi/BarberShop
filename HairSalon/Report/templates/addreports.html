@@ -5,20 +5,20 @@
         <section class="extend4">
             <section class="extend2">
                 <section class="extend5">
-                     
-                    {% if current_user.get_user_type() == "client" and current_user.is_authenticated %}
+                {% if current_user.is_authenticated %}
+                    {% if (current_user.get_user_type() in ["admin_appoint","client","super_admin"] and formType=="add") %}
                     <h2>Add report</h2> 
                     <form class="form {{ status }}" action="{{ url_for('Report_BP.AddReport', appointment_id=id) }}" method="post">
                         <section class="extend3">
                             {{ form.hidden_tag() }}
                             {{ form.status(class=status, placeholder='Status') }}
-                            {{ form.date_report(class=status, placeholder='Report Date') }}
+                            {{ form.date_report(class=status, placeholder='Report Date',readonly=true) }}
                             {{ form.feedback(class=status, placeholder='Client Feedback') }}
                             {{ form.submit(class='button')}}
                         </section>
                     </form>
                     {% endif %}
-                    {% if current_user.get_user_type() == "professional" and current_user.is_authenticated %}
+                    {% if (current_user.get_user_type() in ["admin_appoint","super_admin","professional"] and formType=="reply")%}
                     <h2>Reply to reports</h2> 
                     {% for i in reports %}
                         <section>
@@ -31,16 +31,11 @@
                             </section>
                         </form>
                     {% endfor%}  
-                    
-                    
-                
+
                     {% endif %}
-                           
-                            
-                        
-  
-                    
-                </section>     
+                {%endif %}
+
+                </section>
             </section>
         </section>
     </section>
