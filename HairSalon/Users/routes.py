@@ -21,6 +21,7 @@ def register():
                 return redirect(url_for('User_BP.register'))
 
             hashed_password = _hash_password(form.password.data)
+
             data = {
                 'USER_TYPE': form.user_type.data,
                 'USER_NAME': form.user_name.data,
