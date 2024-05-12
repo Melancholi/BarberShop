@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+    <section class="extend1">
+        <section class="extend2">
+            <section class="extend5">
+                <h2> Super Admin Functionality </h2>
+                <p><a class ="select" href="{{ url_for('User_BP.admin_user', user_id=current_user.get_user_id()) }}"> User Admin Panel </a></p>
+                <p><a class ="select" href="{{ url_for('User_BP.admin_appointment', user_id=current_user.get_user_id()) }}"> Appointment Admin Panel </a></p>
+            </section>
+        </section>
+    </section>
+{% endblock content %}

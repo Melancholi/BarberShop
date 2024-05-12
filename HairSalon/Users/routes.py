@@ -154,7 +154,7 @@ def edit(user_id):
                 return redirect(url_for('User_BP.edit'))
         flash('Update Password failed! INVALID FIELD', 'error')
         
-    return render_template("edit.html", form=form, pass_form=pass_form, current_user=current_user, status="normal")
+    return render_template("edit.html", form=form, pass_form=pass_form, status="normal")
 
 
 
@@ -182,7 +182,7 @@ def delete_user(user_id):
     if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional":
              logout_user()
              return redirect(url_for('Main_BP.home'))
-    return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
+    return redirect(url_for('User_BP.admin_user', user_id = current_user.get_user_id())) 
 
 @User_BP.route("/warn_user/<int:user_id>", methods=['GET','POST'])
 @login_required
@@ -265,6 +265,11 @@ def delete_appointment(appointment_id):
     else:
         flash("Appointment failed to delete!", "error")
         return redirect(url_for("User_BP.admin_appointment"))
+
+@User_BP.route("/super_admin")
+@login_required
+def super_admin():
+    return render_template('super_admin.html')
 
 @User_BP.errorhandler(404)
 def page_not_found(e):
