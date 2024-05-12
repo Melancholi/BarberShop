@@ -49,9 +49,9 @@
             </nav>
             {% if current_user.is_authenticated %}
                 <section class="auth" id="user_info">
-                    <p class=""> Current User: {{current_user.get_user_name()}} </p> 
-                    <p class=""> ID: {{current_user.get_user_id()}} </p>
-                    <p class=""> User Type: {{current_user.get_user_type()}}</p>
+                    <p class=""> User: {{current_user.get_user_name()}} |
+                     ID: {{current_user.get_user_id()}} |
+                     Type: {{current_user.get_user_type()}}</p>
                 </section>
             {% endif %}
     </header>
