@@ -154,7 +154,7 @@ def edit(user_id):
                 return redirect(url_for('User_BP.edit'))
         flash('Update Password failed! INVALID FIELD', 'error')
         
-    return render_template("edit.html", form=form, pass_form=pass_form, status="normal")
+    return render_template("edit.html", form=form, pass_form=pass_form, current_user=current_user, status="normal")
 
 
 
@@ -176,9 +176,12 @@ def admin_user(user_id):
 @login_required
 def delete_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
         abort(404)
     db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
+    if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional":
+             logout_user()
+             return redirect(url_for('Main_BP.home'))
     return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
 @User_BP.route("/warn_user/<int:user_id>", methods=['GET','POST'])
