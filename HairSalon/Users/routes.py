@@ -168,8 +168,6 @@ def admin_user(user_id):
     userslist = []
     for i in usersTuple:
         userslist.append(User(i[4]))
-    if user_id == current_user.get_user_id():
-        return render_template("admin_user.html", users = userslist, user_id = user_id, status="normal")
     user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
     return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
         
