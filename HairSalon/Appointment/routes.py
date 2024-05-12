@@ -114,7 +114,7 @@ def add_appointment():
             flash('Appointment created!', 'success')
             if user_type == 'client' or user_type == 'professional':
                 return redirect(url_for('Appointment_BP.my_appointments'))
-            elif user_type == 'admin_appoint':
+            elif user_type == 'admin_appoint' or user_type == 'super_admin':
                 return redirect(url_for('User_BP.admin_appointment'))
             else:
                 return redirect(url_for('Appointment_BP.appointments'))
@@ -200,7 +200,7 @@ def delete_appointment(appointment_id):
         flash("Appointment deleted!","success")
         if user_type == 'client' or user_type == 'professional':
                 return redirect(url_for('Appointment_BP.my_appointments'))
-        elif user_type == 'admin_appoint':
+        elif user_type == 'admin_appoint' or user_type == 'super_admin':
             return redirect(url_for('User_BP.admin_appointment'))
         else:
             return redirect(url_for('Appointment_BP.appointments'))

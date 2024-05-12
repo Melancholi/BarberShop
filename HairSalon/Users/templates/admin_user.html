@@ -42,17 +42,30 @@
                     <a class ="auth" href="{{url_for('User_BP.register')}}"> Register </a> 
                 </section>
                
-    
+            {% if current_user.get_user_type() != "super_admin" %}
                 {% for i in users %}
-                    {% if i.get_user_id() != current_user.get_user_id() and i.get_user_type() != "super_admin" %}
-                    <section class="extend2">
-                        <section class="center"><img class ="profile" src="/static/images/user-pics/{{i.get_user_image()}}"></section>
-                        <section class="center"> User ID: {{i.get_user_id()}}  </section>
-                        <section class="center"> Username: {{i.get_user_name()}}  </section>
-                        <a class ="select" href="{{url_for('User_BP.admin_user', user_id=i.get_user_id())}}"> select </a> 
-                    </section>
+                    {% if i.get_user_type() == "client" or i.get_user_type() == "professional" %}
+                        <section class="extend2">
+                            <section class="center"><img class="profile" src="/static/images/user-pics/{{ i.get_user_image() }}"></section>
+                            <section class="center"> User ID: {{ i.get_user_id() }} </section>
+                            <section class="center"> Username: {{ i.get_user_name() }} </section>
+                            <a class="select" href="{{ url_for('User_BP.admin_user', user_id=i.get_user_id()) }}"> select </a> 
+                        </section>
                     {% endif %}
-                {% endfor%}
+                {% endfor %}
+            {% else %}
+                {% for i in users %}
+                    {% if i.get_user_id() != current_user.get_user_id() %}
+                        <section class="extend2">
+                            <section class="center"><img class="profile" src="/static/images/user-pics/{{ i.get_user_image() }}"></section>
+                            <section class="center"> User ID: {{ i.get_user_id() }} </section>
+                            <section class="center"> Username: {{ i.get_user_name() }} </section>
+                            <a class="select" href="{{ url_for('User_BP.admin_user', user_id=i.get_user_id()) }}"> select </a> 
+                        </section>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+            
             </section>
         </form>
         </section>        

@@ -39,15 +39,15 @@ def register():
             if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
                 user= User(form.user_name.data)
                 login_user(user)
-                if current_user.get_user_type() == "admin_user":
+                if current_user.get_user_type() == "admin_user" and current_user.get_user_type() != "super_admin":
                     flash('User registered successfully!', 'success')
                     return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
                 else:
                     flash('User registered successfully!', 'success')
                     return redirect(url_for("User_BP.register"))
             
-                flash('Registration failed!', 'error')
-                return redirect(url_for('User_BP.register'))
+            flash('Registration failed!', 'error')
+            return redirect(url_for('User_BP.register'))
         flash('Registration failed! INVALID FIELD', 'error')
 
     return render_template("register.html", form=form, status="normal")
@@ -95,7 +95,7 @@ def logout():
 @login_required
 def edit(user_id):
     """Function returning login.html"""
-    if current_user.get_user_type() != "admin_user" and current_user.get_user_id() != user_id:
+    if (current_user.get_user_type() != "admin_user" or current_user.get_user_type() != "super_admin") and current_user.get_user_id() != user_id:
         abort(404)
 
     existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
@@ -161,7 +161,7 @@ def edit(user_id):
 @login_required
 def admin_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
     usersTuple = db.get_all_from_table("SALON_USER")
     userslist = []
@@ -177,7 +177,7 @@ def admin_user(user_id):
 @login_required
 def delete_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
 
     usersTuple = db.get_all_from_table("salon_user")
@@ -191,7 +191,7 @@ def delete_user(user_id):
 @login_required
 def warn_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
 
     usersTuple = db.get_all_from_table("salon_user")
@@ -209,7 +209,7 @@ def warn_user(user_id):
 @login_required
 def block_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
 
     usersTuple = db.get_all_from_table("salon_user")
@@ -227,7 +227,7 @@ def block_user(user_id):
 @login_required
 def unblock_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
 
     usersTuple = db.get_all_from_table("salon_user")
@@ -245,7 +245,7 @@ def unblock_user(user_id):
 @login_required
 def admin_appointment():
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_appoint":
+    if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":
         abort(404)
     appointmentData = db.get_all_from_table("SALON_APPOINTMENT")
     appointments = []
