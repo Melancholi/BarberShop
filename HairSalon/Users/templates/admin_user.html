@@ -19,8 +19,12 @@
                     <a class ="select" href="{{url_for('User_BP.delete_user', user_id=i.get_user_id())}}"> Delete User </a>
                         {% if i.get_warning_level() == 0%} 
                             <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i.get_user_id())}}"> Warn User </a> 
-                        {% else %}
-                            <p class="center">*User already Warned once!*</p>
+                        {% elif i.get_warning_level() == 1%} 
+                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i.get_user_id())}}"> Warn User <br> (Warned once) </a> 
+                        {% elif i.get_warning_level() == 2%} 
+                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i.get_user_id())}}"> Warn User <br> (Warned twice)</a>
+                        {% elif i.get_warning_level() == 3%} 
+                            <p>User is blocked</p>
                         {% endif%}  
                         {% if i.get_is_active() == 1%}
                             <a class ="select" href="{{url_for('User_BP.block_user', user_id=i.get_user_id())}}"> Block User </a>

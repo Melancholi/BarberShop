@@ -178,11 +178,6 @@ def delete_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user":
         abort(404)
-
-    usersTuple = db.get_all_from_table("salon_user")
-    userslist = []
-    for i in usersTuple:
-        userslist.append(User(i[4]))
     db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
     return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
@@ -192,15 +187,16 @@ def warn_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user":
         abort(404)
-
-    usersTuple = db.get_all_from_table("salon_user")
-    userslist = []
-    for i in usersTuple:
-        userslist.append(User(i[4]))
+    
+    existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
+    existing_user = User(existing_username)
+    warninglevel = existing_user.get_warning_level()
     data = {
-                'WARNING_LEVEL': "1"
+                'WARNING_LEVEL': warninglevel+1
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    if warninglevel+1 == 3:
+        return redirect(url_for('User_BP.block_user', user_id=user_id))
     return redirect(url_for('User_BP.admin_user', user_id = user_id))  
 
 
@@ -210,11 +206,6 @@ def block_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user":
         abort(404)
-
-    usersTuple = db.get_all_from_table("salon_user")
-    userslist = []
-    for i in usersTuple:
-        userslist.append(User(i[4]))
     data = {
                 'IS_ACTIVE': "0"
             }
@@ -228,11 +219,6 @@ def unblock_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user":
         abort(404)
-
-    usersTuple = db.get_all_from_table("salon_user")
-    userslist = []
-    for i in usersTuple:
-        userslist.append(User(i[4]))
     data = {
                 'IS_ACTIVE': "1"
             }
