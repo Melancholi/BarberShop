@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+    <section class="extend1">
+        <section class="extend2">
+            <section class="extend5">
+                <h2>API Documentation</h2>
+                <h3> View all appointments: </h3>
+                <p> <a href="/api/appointments">/api/appointments</a> </p>
+                <h3> View a specific appointment: </h3>
+                <p> <a href="/api/appointments/1">/api/appointments/1</a> </p>
+                <h3> Add new appointment: </h3>
+                <p> example: curl http://127.0.0.1:5015/api/appointments -d "{\"STATUS\":\"Scheduled\",\"DATE_APPOINT\":\"2024-06-21\",\"SLOT\":\"14-15\",\"VENUE\":\"room1\", \"CONSUMER_NAME\":\"client1\", \"PROVIDER_NAME\":\"employee1\"}" 
+                    -X "POST" -H "Content-Type: application/json"</p>  
+                <h3> Update specific appointment: </h3>
+                <p> example: curl http://127.0.0.1:5015/api/appointments/1 -d "{\"STATUS\":\"Completed\",\"DATE_APPOINT\":\"2024-05-30\",\"SLOT\":\"14-15\",\"VENUE\":\"room1\"}" -X "PUT" -H "Content-Type: application/json" </p>
+                <h3> Delete specific appointment: </h3>
+                <p> example: curl http://127.0.0.1:5015/api/appointments/1  -X "DELETE" -H "Content-Type: application/json"</p>  
+            </section>
+        </section>
+    </section>
+{% endblock content %}

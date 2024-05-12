@@ -4,6 +4,7 @@ from HairSalon.OracleDB.database import db
 from flask_login import login_user, logout_user, current_user, login_required
 from HairSalon.utilities import save_file
 from HairSalon.Users.User import User
+from HairSalon.Appointment.appointment import Appointment
 from flask_bcrypt import Bcrypt
 import pdb
 
@@ -35,14 +36,17 @@ def register():
             }
             
             db.add_specific_to_table("SALON_USER", data)
+            
             if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
+                user= User(form.user_name.data)
+                login_user(user)
                 if current_user.get_user_type() == "admin_user":
                     flash('User registered successfully!', 'success')
                     return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
                 else:
                     flash('User registered successfully!', 'success')
                     return redirect(url_for("User_BP.register"))
-            else:
+            
                 flash('Registration failed!', 'error')
                 return redirect(url_for('User_BP.register'))
         flash('Registration failed! INVALID FIELD', 'error')
@@ -160,7 +164,7 @@ def admin_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user":
         abort(404)
-    usersTuple = db.get_all_from_table("salon_user")
+    usersTuple = db.get_all_from_table("SALON_USER")
     userslist = []
     for i in usersTuple:
         userslist.append(User(i[4]))
@@ -237,6 +241,43 @@ def unblock_user(user_id):
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
     return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
+
+@User_BP.route("/admin_appoint/", methods=['GET','POST'])
+@login_required
+def admin_appointment():
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    if current_user.get_user_type() != "admin_appoint":
+        abort(404)
+    appointmentData = db.get_all_from_table("SALON_APPOINTMENT")
+    appointments = []
+    for appointment in appointmentData:
+        appointments.append(Appointment(appointment))
+    return render_template("admin_appoint.html", appointments = appointments, status="normal")
+
+@User_BP.route("/update_appointment/<int:appointment_id>", methods=['GET','POST'])
+@login_required
+def update_appointment(appointment_id):
+    
+    return redirect(url_for("Appointment_BP.update_appointment",appointment_id=appointment_id))
+
+@User_BP.route("/delete_appointment/<int:appointment_id>", methods=['GET','POST'])
+@login_required
+def delete_appointment(appointment_id):
+    '''After verification , deletes the appointment and related data'''
+    appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")[0])
+    if appointment==None:
+        return abort(404)
+    
+    #Deletes child rows before deleting parent data
+    db.delete_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={appointment_id}")
+    db.delete_specific_from_table("SALON_REPORT",f"APPOINTMENT_ID={appointment_id}")
+    db.delete_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")
+    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}") == []:
+        flash("Appointment deleted!","success")
+        return redirect(url_for("User_BP.admin_appointment"))
+    else:
+        flash("Appointment failed to delete!", "error")
+        return redirect(url_for("User_BP.admin_appointment"))
 
 @User_BP.errorhandler(404)
 def page_not_found(e):
