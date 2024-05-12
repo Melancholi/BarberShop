@@ -22,6 +22,7 @@ def register():
                 return redirect(url_for('User_BP.register'))
 
             hashed_password = _hash_password(form.password.data)
+
             data = {
                 'USER_TYPE': form.user_type.data,
                 'USER_NAME': form.user_name.data,
@@ -95,7 +96,7 @@ def logout():
 @login_required
 def edit(user_id):
     """Function returning login.html"""
-    if (current_user.get_user_type() != "admin_user" or current_user.get_user_type() != "super_admin") and current_user.get_user_id() != user_id:
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
         abort(404)
 
     existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
@@ -167,8 +168,6 @@ def admin_user(user_id):
     userslist = []
     for i in usersTuple:
         userslist.append(User(i[4]))
-    if user_id == current_user.get_user_id():
-        return render_template("admin_user.html", users = userslist, user_id = user_id, status="normal")
     user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
     return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
         
@@ -179,11 +178,6 @@ def delete_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
-
-    usersTuple = db.get_all_from_table("salon_user")
-    userslist = []
-    for i in usersTuple:
-        userslist.append(User(i[4]))
     db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
     return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
@@ -193,15 +187,16 @@ def warn_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
-
-    usersTuple = db.get_all_from_table("salon_user")
-    userslist = []
-    for i in usersTuple:
-        userslist.append(User(i[4]))
+    
+    existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
+    existing_user = User(existing_username)
+    warninglevel = existing_user.get_warning_level()
     data = {
-                'WARNING_LEVEL': "1"
+                'WARNING_LEVEL': warninglevel+1
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    if warninglevel+1 == 3:
+        return redirect(url_for('User_BP.block_user', user_id=user_id))
     return redirect(url_for('User_BP.admin_user', user_id = user_id))  
 
 
@@ -211,11 +206,6 @@ def block_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
-
-    usersTuple = db.get_all_from_table("salon_user")
-    userslist = []
-    for i in usersTuple:
-        userslist.append(User(i[4]))
     data = {
                 'IS_ACTIVE': "0"
             }
@@ -229,11 +219,6 @@ def unblock_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
-
-    usersTuple = db.get_all_from_table("salon_user")
-    userslist = []
-    for i in usersTuple:
-        userslist.append(User(i[4]))
     data = {
                 'IS_ACTIVE': "1"
             }
