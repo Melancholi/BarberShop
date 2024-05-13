@@ -3,19 +3,19 @@ import oracledb
 from HairSalon.OracleDB.db_config import user, psw, host,sn
 
 class Database:
-    def __init__(self, autocommit=True):
-        self.__connection = self.__connect()
-        self.__connection.autocommit = autocommit
-
+    def __init__(self):
+        # self.__connection = oracledb.connect(user=user, password=psw,host=host,service_name=sn)
+        # self.__connection.autocommit = True
+        pass
     def __connect(self):
-        return oracledb.connect(user=user, password=psw,host=host,service_name=sn) 
+        return oracledb.connect(user=user, password=psw,host=host,service_name=sn)
     
-    def  db_conn (self): 
-        return self.__connection
+    # def  db_conn (self): 
+    #     return self.__connection
 
     def __run_file(self, file_path):
         statement_parts = []
-        with self.__connection.cursor() as cursor:
+        with self.__connect().cursor() as cursor:
             # pdb.set_trace()
             with open(file_path, 'r') as f:
                 for line in f:
@@ -31,26 +31,26 @@ class Database:
                                 print(e)
                         statement_parts = []
 
-    def close(self):
-        '''Closes the connection'''
-        if self.__connection is not None:
-            self.__connection.close()
-            self.__connection = None
+    # def close(self):
+    #     '''Closes the connection'''
+    #     if self.__connection is not None:
+    #         self.__connection.close()
+    #         self.__connection = None
 
-    def get_cursor(self):
-            for i in range(3):
-                try:
-                    return self.__connection.cursor()
-                except Exception as e:
-                    # Might need to reconnect
-                    self.__reconnect()
+    # def get_cursor(self):
+    #         for i in range(3):
+    #             try:
+    #                 return self.__connection.cursor()
+    #             except Exception as e:
+    #                 # Might need to reconnect
+    #                 self.__reconnect()
 
-    def __reconnect(self):
-        try:
-            self.close()
-        except oracledb.Error as f:
-            pass
-        self.__connection = self.__connect()
+    # def __reconnect(self):
+    #     try:
+    #         self.close()
+    #     except oracledb.Error as f:
+    #         pass
+    #     self.__connection = self.__connect()
 
     
 
