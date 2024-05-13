@@ -41,7 +41,7 @@ def register():
                 user= User(form.user_name.data)
                 ''' Tries to check if the user is an admin '''
                 try:
-                    if current_user.get_user_type() == "admin_user" and current_user.get_user_type() != "super_admin":
+                    if current_user.get_user_type() == "admin_user" or current_user.get_user_type() == "super_admin":
                         flash('User registered successfully!', 'success')
                         add_log(current_user.get_user_id(), "SALON_USER", "INSERT", f"Added user {user.get_user_id()}")
                         return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
@@ -162,7 +162,7 @@ def edit(user_id):
                 return redirect(url_for('User_BP.edit'))
         flash('Update Password failed! INVALID FIELD', 'error')
         
-    return render_template("edit.html", form=form, pass_form=pass_form, status="normal")
+    return render_template("edit.html", form=form, pass_form=pass_form, id=user_id, status="normal")
 
 
 
