@@ -26,13 +26,11 @@
                     {% elif current_user.get_user_type() == "admin_appoint" %}
                         <li> <a href="{{ url_for('User_BP.admin_appointment', user_id=current_user.get_user_id()) }}"> Admin Panel </a></li>
                     {% elif current_user.get_user_type() == "super_admin"%}
-
+                        
                     {% endif %}
                     <li> <a href="{{ url_for('User_BP.edit', user_id=current_user.get_user_id()) }}"> Edit Profile </a></li>
                     <li> <a class ="auth" href="{{url_for('User_BP.logout')}}"> Logout </a></li> 
                     <img class ="profile" src="/static/images/user-pics/{{current_user.get_user_image()}}">
-                    
-
                 {% else %}
                     <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li>  
                     <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>  
@@ -42,9 +40,11 @@
                     <li> <a class ="auth" href="{{url_for('User_BP.login')}}"> Login </a></li>
                         
                 {% endif %}
-                
             </ul>
         </nav>
+        {% if current_user.is_authenticated %}
+                <p class="auth">Type: {{current_user.get_user_type()}} | Access Level: {{current_user.get_access_level()}}</p>
+            {% endif %}
     </header>
     <section>
         {% with messages = get_flashed_messages(with_categories=true)%}
@@ -60,7 +60,7 @@
         {% endblock content %}
     </section>
     {% if current_user.is_authenticated %}
-        {% if current_user.get_warning_level() == 1%}
+        {% if current_user.get_warning_level() >= 1%}
             <section>
                 <p class="flagged"> Your Account Has Been Flagged! </p>
             </section>
