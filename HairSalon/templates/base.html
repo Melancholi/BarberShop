@@ -69,7 +69,7 @@
         {% endblock content %}
     </section>
     {% if current_user.is_authenticated %}
-        {% if current_user.get_warning_level() == 1%}
+        {% if current_user.get_warning_level() >= 1%}
             <section>
                 <p class="flagged"> Your Account Has Been Flagged! </p>
             </section>

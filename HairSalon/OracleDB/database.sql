@@ -17,7 +17,7 @@ CREATE TABLE SALON_USER (
     AGE NUMBER(4) DEFAULT (18),
     PAY_RATE NUMBER(5,2) default(15.75),
     SPECIALTY VARCHAR2(15) default ('Hair-dresser'),
-    WARNING_LEVEL NUMBER(1) default (0) CHECK(Warning_LEVEL >= 0 AND Warning_LEVEL < 2),
+    WARNING_LEVEL NUMBER(1) default (0) CHECK(Warning_LEVEL >= 0 AND Warning_LEVEL <= 3),
     CONSTRAINT unique_salon_client UNIQUE(user_name, email)
 );
 -- >>> gen_pw('11') super admin, admin super / admin appoint
