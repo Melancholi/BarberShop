@@ -239,6 +239,10 @@ p{
     align-items: center;
 }
 
+.user_display{
+    display: flex;
+    flex-direction: row;
+}
 /* REACTIVE UI */
 @media only screen and (max-width: 600px) {
     /* Header */
