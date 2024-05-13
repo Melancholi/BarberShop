@@ -44,7 +44,7 @@
                
     
                 {% for i in users %}
-                    {% if i.get_user_id() != current_user.get_user_id() and i.get_user_type() != "super_admin" %}
+                    {% if i.get_user_id() != current_user.get_user_id() and (i.get_user_type() != "super_admin" and i.get_user_type() != "owner")  %}
                     <section class="extend2">
                         <section class="center"><img class ="profile" src="/static/images/user-pics/{{i.get_user_image()}}"></section>
                         <section class="center"> User ID: {{i.get_user_id()}}  </section>
