@@ -4,11 +4,11 @@ from HairSalon.OracleDB.db_config import user, psw, host,sn
 
 class Database:
     def __init__(self):
-        self
+        # self.__connection = oracledb.connect(user=user, password=psw,host=host,service_name=sn)
+        # self.__connection.autocommit = True
+        pass
     def __connect(self):
-        connection = oracledb.connect(user=user, password=psw,host=host,service_name=sn)
-        connection.autocommit = True
-        return connection
+        return oracledb.connect(user=user, password=psw,host=host,service_name=sn)
     
     # def  db_conn (self): 
     #     return self.__connection
