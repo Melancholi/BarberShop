@@ -120,7 +120,7 @@ def add_appointment():
                 return redirect(url_for('Appointment_BP.appointments'))
         flash('Adding appointment failed!', 'error')
         return redirect(url_for('Appointment_BP.add_appointment'))
-    return render_template("add_appointment.html", appointment_form=appointment_form, user_appointments=user_appointments, user_type=user_type)
+    return render_template("add_appointment.html", appointment_form=appointment_form, user_appointments=user_appointments, user_type=user_type, status="normal")
 
 def get_specific_appointment_data(appointment_form,user_type,username):
     """Returns an array containing data about the customer and service provider depending on the user type"""

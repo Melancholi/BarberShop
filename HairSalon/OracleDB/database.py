@@ -3,10 +3,11 @@ import oracledb
 from HairSalon.OracleDB.db_config import user, psw, host,sn
 
 class Database:
-    def __init__(self):
-        # self.__connection = oracledb.connect(user=user, password=psw,host=host,service_name=sn)
-        # self.__connection.autocommit = True
+    def __init__(self, autocommit=True):
+        # self.__connection = self.__connect()
+        # self.__connection.autocommit = autocommit
         pass
+
     def __connect(self):
         return oracledb.connect(user=user, password=psw,host=host,service_name=sn)
     

@@ -107,13 +107,13 @@ CONSTRAINT salon_provider_fk FOREIGN KEY (provider_id) REFERENCES SALON_USER(use
 
    
 INSERT INTO SALON_APPOINTMENT (status ,slot ,venue ,consumer_id  ,provider_id,  consumer_name, provider_name)  VALUES 
-            ('Scheduled', '10-11', 'room1', 3, 9, 'client1', 'employee1');
+('Scheduled', '10-11', 'room1', 7, 13, 'client1', 'employee1');
 INSERT INTO SALON_APPOINTMENT (status ,slot ,venue ,consumer_id  ,provider_id,  consumer_name, provider_name)  VALUES 
- ('Completed', '9-10', 'room2', 3, 11, 'client1', 'employee3');
+('Completed', '9-10', 'room2', 7, 15, 'client1', 'employee3');
 INSERT INTO SALON_APPOINTMENT (status ,slot ,venue ,consumer_id  ,provider_id,  consumer_name, provider_name) VALUES  
-('Completed', '3-4', 'chair1', 4,10, 'client2', 'employee2');
+('Completed', '3-4', 'chair1', 8,14, 'client2', 'employee2');
 INSERT INTO SALON_APPOINTMENT (status ,slot ,venue ,consumer_id  ,provider_id,  consumer_name, provider_name) VALUES  
-  ('Cancelled', '3-4', 'chair2', 7,12, 'client3', 'employee3' );
+('Cancelled', '3-4', 'chair2', 9,15, 'client3', 'employee3' );
 
  
 -- -------------------------------------------------
