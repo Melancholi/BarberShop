@@ -187,6 +187,8 @@ def warn_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user":
         abort(404)
+
+    
     
     existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
     existing_user = User(existing_username)
@@ -223,6 +225,10 @@ def unblock_user(user_id):
                 'IS_ACTIVE': "1"
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    data1 = {
+            'WARNING_LEVEL': "0"
+        }
+    db.update_specific_to_table("salon_user",data1, f"USER_ID='{user_id}'")
     return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
 

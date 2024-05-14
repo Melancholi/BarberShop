@@ -11,50 +11,48 @@
 <body>
     <header>
         <section id="webpage_logo">
-            <h1>[BARBER SHOP]</h1>
-            <img class ="profile"src="/static/images/logo.jpg">
+            <h2>[BARBER SHOP] <img class ="profile"src="/static/images/logo.jpg"></h2>
         </section>
-            <nav>
-                <ul>
-                    {% if current_user.is_authenticated %}
-                        <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li> 
-                        <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li>
-                        <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>
-                        {% if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional" %}
-                            <li> <a href="{{url_for('Appointment_BP.add_appointment')}}"> Add Appointment </a></li>
-                            <li> <a href="{{url_for('Appointment_BP.my_appointments')}}"> My Appointments </a></li>
-                            <li> <a href="{{url_for('Report_BP.MyReport')}}"> My Reports </a></li> 
-                        {% elif current_user.get_user_type() == "admin_user" %}
-                            <li> <a href="{{ url_for('User_BP.admin_user', user_id=current_user.get_user_id()) }}"> Admin Panel </a></li>
-                        {% elif current_user.get_user_type() == "admin_appoint" %}
-                            <li> <a href="{{ url_for('User_BP.admin_appointment', user_id=current_user.get_user_id()) }}"> Admin Panel </a></li>
-                        {% elif current_user.get_user_type() == "super_admin"%}
-
-                        {% endif %}
-                        <li> <a href="{{ url_for('User_BP.edit', user_id=current_user.get_user_id()) }}"> Edit Profile </a></li>
-                        <li> <a class ="auth" href="{{url_for('User_BP.logout')}}"> Logout </a></li> 
-                        <img class ="profile" src="/static/images/user-pics/{{current_user.get_user_image()}}">
-
-                    {% else %}
-                        <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li>  
-                        <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>  
-                        <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li> 
-                        <li> <a href="{{url_for('Main_BP.api')}}"> API </a></li> 
-                        <li> <a class ="auth" href="{{url_for('User_BP.register')}}"> Register </a></li> 
-                        <li> <a class ="auth" href="{{url_for('User_BP.login')}}"> Login </a></li>
-                            
+        <nav>
+            <ul>
+                {% if current_user.is_authenticated %}
+                    <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li> 
+                    <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li>
+                    <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>
+                    {% if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional" %}
+                        <li> <a href="{{url_for('Appointment_BP.add_appointment')}}"> Add Appointment </a></li>
+                        <li> <a href="{{url_for('Appointment_BP.my_appointments')}}"> My Appointments </a></li>
+                        <li> <a href="{{url_for('Report_BP.MyReport')}}"> My Reports </a></li> 
+                    {% elif current_user.get_user_type() == "admin_user" %}
+                        <li> <a href="{{ url_for('User_BP.admin_user', user_id=current_user.get_user_id()) }}"> Admin Panel </a></li>
+                    {% elif current_user.get_user_type() == "admin_appoint" %}
+                        <li> <a href="{{ url_for('User_BP.admin_appointment', user_id=current_user.get_user_id()) }}"> Admin Panel </a></li>
+                    {% elif current_user.get_user_type() == "super_admin"%}
+                        <li> <a href="{{ url_for('User_BP.super_admin', user_id=current_user.get_user_id()) }}"> Admin Panel </a></li>
                     {% endif %}
-                    
-                </ul>
-            </nav>
-            {% if current_user.is_authenticated %}
-                <section class="auth" id="user_info">
-                    <p class=""> User: {{current_user.get_user_name()}} |
-                     ID: {{current_user.get_user_id()}} |
-                     Type: {{current_user.get_user_type()}}</p>
-                </section>
-            {% endif %}
+                    <li> <a href="{{ url_for('User_BP.edit', user_id=current_user.get_user_id()) }}"> Edit Profile </a></li>
+                    <li> <a class ="auth" href="{{url_for('User_BP.logout')}}"> Logout </a></li> 
+                    <img class ="profile" src="/static/images/user-pics/{{current_user.get_user_image()}}">
+                {% else %}
+                    <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li>  
+                    <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>  
+                    <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li> 
+                    <li> <a href="{{url_for('Main_BP.api')}}"> API </a></li> 
+                    <li> <a class ="auth" href="{{url_for('User_BP.register')}}"> Register </a></li> 
+                    <li> <a class ="auth" href="{{url_for('User_BP.login')}}"> Login </a></li>
+                        
+                {% endif %}
+            </ul>
+        </nav>
+        
     </header>
+    {% if current_user.is_authenticated %}
+        <section class="extend7">
+            <p id ="teacherinfo"> User: {{current_user.get_user_name()}} |
+             Access level: {{current_user.get_access_level()}} |
+             Type: {{current_user.get_user_type()}}</p>
+            </section>
+        {% endif %}
     <section>
         {% with messages = get_flashed_messages(with_categories=true)%}
             {% if messages %}
