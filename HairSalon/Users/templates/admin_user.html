@@ -6,7 +6,7 @@
         <section class="extend5">
             <h2 class ="center">Select user / Register</h2>
             <section class="extend2"> 
-                <p class = "center">Register a new Account</p>
+                <p class = "center">Register a new Account (Super admin can register other admins) </p>
                 <a class ="auth" href="{{url_for('User_BP.register')}}"> Register </a> 
             </section>
             {% if current_user.get_user_type() != "super_admin" %}

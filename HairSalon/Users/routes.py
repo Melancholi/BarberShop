@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, url_for, redirect, flash, request, abort
-from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm, UpdatePasswordForm
+from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm, UpdatePasswordForm, AdminRegisterForm
 from HairSalon.OracleDB.database import db
 from flask_login import login_user, logout_user, current_user, login_required
 from HairSalon.utilities import add_log, save_file
@@ -14,6 +14,11 @@ User_BP = Blueprint("User_BP",__name__,url_prefix="/",template_folder="templates
 def register():
     """Function returning register.html"""
     form = RegisterForm()
+    try:
+        if current_user.get_user_type() == "super_admin":
+            form = AdminRegisterForm()
+    except:
+            pass 
     if request.method=="POST":
         if form.validate_on_submit():
             existing_user = db.get_specific_from_table("SALON_USER",f"USER_NAME='{form.user_name.data}'")
@@ -23,8 +28,17 @@ def register():
 
             hashed_password = _hash_password(form.password.data)
 
+            user_type = form.user_type.data
+            if user_type == 'admin_appoint' or user_type == 'admin_user':
+                access_level = 2
+                type = "admin"
+            else:
+                access_level = 1
+                type = "user"
+
             data = {
-                'USER_TYPE': form.user_type.data,
+                'USER_TYPE': user_type,
+                'ACCESS_LEVEL': access_level,
                 'USER_NAME': form.user_name.data,
                 'EMAIL': form.email.data,
                 'PASSWORD': hashed_password,
@@ -36,14 +50,13 @@ def register():
             }
             
             db.add_specific_to_table("SALON_USER", data)
-            print("sdasdasdasdasdaadaddsasd")
             if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
                 user= User(form.user_name.data)
                 ''' Tries to check if the user is an admin '''
                 try:
                     if current_user.get_user_type() == "admin_user" or current_user.get_user_type() == "super_admin":
                         flash('User registered successfully!', 'success')
-                        add_log(current_user.get_user_id(), "SALON_USER", "INSERT", f"Added user {user.get_user_id()}")
+                        add_log(current_user.get_user_id(), "SALON_USER", "INSERT", f"Added {type} {user.get_user_id()}")
                         return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
                 except:
                     pass
