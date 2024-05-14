@@ -197,11 +197,8 @@ def admin_user(user_id):
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
     usersTuple = db.get_all_from_table("SALON_USER")
-    userslist = []
-    for i in usersTuple:
-        userslist.append(User(i[4]))
     user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
+    return render_template("admin_user.html", user = User(user[0][4]), users = usersTuple, user_id = user_id, status="normal")
         
 
 @User_BP.route("/delete_user/<int:user_id>", methods=['GET','POST'])
