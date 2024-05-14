@@ -55,6 +55,9 @@ def MyReport():
         for j in appointmentsFromUserTuple:
             appointmentsFromUserList.append(Appointment(j))
 
+        print("all appointments")
+        print(appointmentsFromUserTuple)
+
         reportsTuple = db.get_all_from_table("salon_report")
         reportlist = []
         for i in reportsTuple: 

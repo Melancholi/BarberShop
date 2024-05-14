@@ -11,11 +11,21 @@
             </section>
             {% for i in users %}
                 {% if i.get_user_id() != current_user.get_user_id() and i.get_user_type() != "super_admin" and i.get_user_type() != "admin_appoint" %}
-                
-                <section class="extend6">
+                <section class="extend8">
                     <section class="center"><img class ="profile" src="/static/images/user-pics/{{i.get_user_image()}}"></section>
                     <section class="center"> User ID: {{i.get_user_id()}}  </section>
+                    <section class="center"> Active status: {{i.get_is_active()}}  </section>
+                    <section class="center"> User type: {{i.get_user_type()}}  </section>
+                    <section class="center"> Access level: {{i.get_access_level()}}  </section>
                     <section class="center"> Username: {{i.get_user_name()}}  </section>
+                    <section class="center"> Email: {{i.get_email()}}  </section>
+                    <section class="center"> Phone Number: {{i.get_phone_number()}}  </section>
+                    <section class="center"> Address: {{i.get_address()}}  </section>
+                    <section class="center"> Age: {{i.get_age()}}  </section>
+                    <section class="center"> Pay rate: {{i.get_pay_rate()}}  </section>
+                    <section class="center"> Specialty: {{i.get_specialty()}}  </section>
+
+                    
                     <a class ="select" href="{{url_for('User_BP.delete_user', user_id=i.get_user_id())}}"> Delete User </a>
                         {% if i.get_warning_level() == 0%} 
                             <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i.get_user_id())}}"> Warn User </a> 

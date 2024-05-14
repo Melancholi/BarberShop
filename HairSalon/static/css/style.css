@@ -391,6 +391,10 @@ p{
     ul {
         padding-left: 20px;
     }
+
+    .extend8{
+        flex-direction: column;
+    }
 }
 
 /* Media query for large screens (e.g., desktops) */
