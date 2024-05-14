@@ -50,19 +50,17 @@ def register():
             }
             
             db.add_specific_to_table("SALON_USER", data)
+        
             if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
                 user= User(form.user_name.data)
-                ''' Tries to check if the user is an admin '''
-                try:
-                    if current_user.get_user_type() == "admin_user" or current_user.get_user_type() == "super_admin":
-                        flash('User registered successfully!', 'success')
-                        add_log(current_user.get_user_id(), "SALON_USER", "INSERT", f"Added {type} {user.get_user_id()}")
-                        return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
-                except:
-                    pass
-                login_user(user)
-                flash('User registered successfully!', 'success')
-                return redirect(url_for("User_BP.register"))
+                if current_user.is_authenticated:
+                    flash('User registered successfully!', 'success')
+                    add_log(current_user.get_user_id(), "SALON_USER", "INSERT", f"Added {type} {user.get_user_id()}")
+                    return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
+                else:
+                    login_user(user)
+                    flash('User registered successfully!', 'success')
+                    return redirect(url_for("User_BP.register"))
             
             flash('Registration failed!', 'error')
             return redirect(url_for('User_BP.register'))
