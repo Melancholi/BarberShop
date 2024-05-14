@@ -9,6 +9,7 @@
                 <p class = "center">Register a new Account</p>
                 <a class ="auth" href="{{url_for('User_BP.register')}}"> Register </a> 
             </section>
+            <section class="appointment_container">
             {% for i in users %}
                 {% if i.get_user_id() != current_user.get_user_id() and i.get_user_type() != "super_admin" and i.get_user_type() != "admin_appoint" %}
                 <section class="extend8">
@@ -45,6 +46,7 @@
                 </section>
                 {% endif %}
             {% endfor%}
+            </section>
         </section>
     </form>
     </section>        
