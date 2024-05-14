@@ -12,6 +12,8 @@
                             <b>Status:</b> {{ appointment.get_status() }}<br>
                             <b>Date:</b> {{ appointment.get_date_only() }}<br>
                             <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=appointment.get_appointment_id()) }}'>  show details </a></section>
+                            <section class="center"><a class='details'href="{{ url_for('Appointment_BP.update_appointment', appointment_id=appointment.get_appointment_id()) }}">  Update </a></section>
+                            <section class="center"><a class='details'href="{{ url_for('Appointment_BP.delete_appointment', appointment_id=appointment.get_appointment_id()) }}">  Delete </a></section>
                             <section class="center"><a class='details' href='{{ url_for("Report_BP.AddReport", appointment_id=appointment.get_appointment_id()) }}'>  Add a report </a></section>
                             <section class="center"><a class='details' href='{{ url_for("Report_BP.ReplyReports", appointment_id=appointment.get_appointment_id()) }}'>  Reply to reports </a></section>
                             <section class="center"><a class='details' href='{{ url_for("Report_BP.EditReports", appointment_id=appointment.get_appointment_id()) }}'>  Edit Reports </a></section>
