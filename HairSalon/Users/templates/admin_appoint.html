@@ -5,22 +5,32 @@
         <section class="extend2">
             <section class="extend5">
                 <h2>Admin Appointments</h2>
-                <ul>
-                    {% for appointment in appointments %}
-                        <li>
-                            <b>Appointment ID:</b> {{ appointment.get_appointment_id() }}<br>
-                            <b>Status:</b> {{ appointment.get_status() }}<br>
-                            <b>Date:</b> {{ appointment.get_date_only() }}<br>
-                            <section class="center"><a class='details'href='{{ url_for("Appointment_BP.appointment", appointment_id=appointment.get_appointment_id()) }}'>  show details </a></section>
-                            <section class="center"><a class='details' href='{{ url_for("Report_BP.AddReport", appointment_id=appointment.get_appointment_id()) }}'>  Add a report </a></section>
-                            <section class="center"><a class='details' href='{{ url_for("Report_BP.ReplyReports", appointment_id=appointment.get_appointment_id()) }}'>  Reply to reports </a></section>
-                            <section class="center"><a class='details' href='{{ url_for("Report_BP.EditReports", appointment_id=appointment.get_appointment_id()) }}'>  Edit Reports </a></section>
-                        </li>
-                    {% endfor %}
-                </ul>
                 <section class="center"><a class='button' href="{{url_for('Appointment_BP.add_appointment')}}"> Add Appointment </a></section>
+                <section class="appointment_container">
+                    {% for i in appointments %}
+                        <section class="extend8">
+                            <section class="center"> Appoint ID: {{i.get_appointment_id()}}  </section>
+                            <section class="center"> Customer: {{i.get_consumer_name()}}  </section>
+                            <section class="center"> Professional: {{i.get_provider_name()}}  </section>
+                            <section class="center"> Date: {{i.get_date_only()}}  </section>
+                            <section class="center"> Status: {{i.get_status()}}  </section>
+                            {% if current_user.is_authenticated %}
+                                <section class="center"><a class='select'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  show details </a></section>
+                                <section class="center"><a class='select'href="{{ url_for('Appointment_BP.update_appointment', appointment_id=i.get_appointment_id()) }}">  Update </a></section>
+                                <section class="center"><a class='select'href="{{ url_for('Appointment_BP.delete_appointment', appointment_id=i.get_appointment_id()) }}">  Delete </a></section>
+                                <section class="center"><a  class="select" href='{{ url_for("Report_BP.AddReport", appointment_id=i.get_appointment_id()) }}'>  Add a report </a></section>
+                                <section class="center"><a  class="select" href='{{ url_for("Report_BP.ReplyReports", appointment_id=i.get_appointment_id()) }}'>  Reply to reports </a></section>
+                                <section class="center"><a class="select" href='{{ url_for("Report_BP.EditReports", appointment_id=i.get_appointment_id()) }}'>  Edit reports </a></section>
+                            {% endif %}
+                            
+                        </section>
+                    {% endfor%}  
+                </section>
             </section>
         </section>
     </section>
 </section>
 {% endblock %}
+
+
+

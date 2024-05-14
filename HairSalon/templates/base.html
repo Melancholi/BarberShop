@@ -10,7 +10,9 @@
 </head>
 <body>
     <header>
-        <h1>[BARBER SHOP]</h1>
+        <section id="webpage_logo">
+            <h2>[BARBER SHOP] <img class ="profile"src="/static/images/logo.jpg"></h2>
+        </section>
         <nav>
             <ul>
                 {% if current_user.is_authenticated %}
@@ -43,10 +45,15 @@
                 {% endif %}
             </ul>
         </nav>
-        {% if current_user.is_authenticated %}
-                <p class="auth">Type: {{current_user.get_user_type()}} | Access Level: {{current_user.get_access_level()}}</p>
-            {% endif %}
+        
     </header>
+    {% if current_user.is_authenticated %}
+        <section class="extend7">
+            <p id ="teacherinfo"> User: {{current_user.get_user_name()}} |
+             Access level: {{current_user.get_access_level()}} |
+             Type: {{current_user.get_user_type()}}</p>
+            </section>
+        {% endif %}
     <section>
         {% with messages = get_flashed_messages(with_categories=true)%}
             {% if messages %}

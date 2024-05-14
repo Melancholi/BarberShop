@@ -36,7 +36,7 @@ def register():
             }
             
             db.add_specific_to_table("SALON_USER", data)
-            
+            print("sdasdasdasdasdaadaddsasd")
             if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
                 user= User(form.user_name.data)
                 ''' Tries to check if the user is an admin '''
@@ -145,21 +145,32 @@ def edit(user_id):
     form.age.data = existing_user.get_age()
 
     pass_form = UpdatePasswordForm()
+   
+      
     if request.method=="POST":
         if pass_form.validate_on_submit():
-            if check_password(existing_user.get_password(),pass_form.password.data):
+            if current_user.get_user_type() == "admin_user":
                 hashed_password = _hash_password(pass_form.new_password.data)
                 data = {
                     'PASSWORD': hashed_password,
                 }
                 db.update_specific_to_table('SALON_USER', data, f"USER_ID = {existing_user.get_user_id()}")
                 flash('Updated Password successfully!', 'success')
-                if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_user":
-                    add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Updated user {existing_user.get_user_id()}'s password")
-                return redirect(url_for('User_BP.edit'))
-            else: 
-                flash('Invalid Current Password!', 'error')
-                return redirect(url_for('User_BP.edit'))
+                return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
+            else:
+                if check_password(existing_user.get_password(),pass_form.password.data):
+                    hashed_password = _hash_password(pass_form.new_password.data)
+                    data = {
+                        'PASSWORD': hashed_password,
+                    }
+                    db.update_specific_to_table('SALON_USER', data, f"USER_ID = {existing_user.get_user_id()}")
+                    flash('Updated Password successfully!', 'success')
+                    if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_user":
+                        add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Updated user {existing_user.get_user_id()}'s password")
+                    return redirect(url_for('User_BP.edit', user_id=existing_user.get_user_id()))
+                else: 
+                    flash('Invalid Current Password!', 'error')
+                    return redirect(url_for('User_BP.edit', user_id=existing_user.get_user_id()))
         flash('Update Password failed! INVALID FIELD', 'error')
         
     return render_template("edit.html", form=form, pass_form=pass_form, id=user_id, status="normal")
@@ -200,6 +211,8 @@ def warn_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
+
+    
     
     existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
     existing_user = User(existing_username)
@@ -239,6 +252,10 @@ def unblock_user(user_id):
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
     add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Unblocked user {user_id}")
+    data1 = {
+            'WARNING_LEVEL': "0"
+        }
+    db.update_specific_to_table("salon_user",data1, f"USER_ID='{user_id}'")
     return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
 
