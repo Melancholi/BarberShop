@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="web_error">
+    <section class="web_error_message">
+        <h1>{{error_status}}</h1>
+        <p>{{error_message}}</p>
+    </section>
+    <section class="web_error_img">
+        <img src="/static/images/misc/{{image}}"/>
+    </section>
+</section>
+{% endblock content %}
