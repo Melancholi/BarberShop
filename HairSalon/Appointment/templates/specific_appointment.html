@@ -6,14 +6,6 @@
                 <section class="extend5">
                     <h2>Appointment</h2>
                     <section class="center"> {{appointment}}  </section>
-                    <section >
-                        <form class="extend2" action="{{ url_for('Appointment_BP.update_appointment', appointment_id=appointment.get_appointment_id()) }}" method="GET">
-                            <button type="submit" class="button">Update Appointment</button>
-                        </form>
-                        <form class="extend2" action="{{ url_for('Appointment_BP.delete_appointment', appointment_id=appointment.get_appointment_id()) }}" method="GET">
-                            <button type="submit" class="button">Delete Appointment</button>
-                        </form>
-                    </section>
                     <!-- <section class="center"> Appoint ID: {{appointment.get_appointment_id()}}  </section>
                     <section class="center"> Customer: {{appointment.get_consumer_name()}}  </section>
                     <section class="center"> Date: {{appointment.get_date_appoint()}}  </section> -->
