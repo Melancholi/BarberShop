@@ -110,7 +110,8 @@ def ReplyReport(report_id):
             flash('Report added successfully!','success')
             if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_appoint":
                 add_log(current_user.get_user_id(), "SALON_REPORT", "UPDATE", f"Added pro feedback to report {report_id}")
-            return redirect(url_for('Appointment_BP.my_appointments'))
+                return redirect(url_for('User_BP.admin_appoint'))
+            return redirect(url_for('User_BP.my_appointments'))
     return render_template('respondreport.html', form = form, report_id = report_id)
 
 @Report_BP.route("/EditReports/<int:appointment_id>", methods=['GET'])

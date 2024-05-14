@@ -17,6 +17,7 @@
                     <li> <a href="{{url_for('Main_BP.home')}}"> Home </a></li> 
                     <li> <a href="{{url_for('Main_BP.about')}}"> About </a></li>
                     <li> <a href="{{url_for('Appointment_BP.appointments')}}"> List Appointments </a></li>
+                    <li> <a href="{{url_for('Main_BP.api')}}"> API </a></li> 
                     {% if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional" %}
                         <li> <a href="{{url_for('Appointment_BP.add_appointment')}}"> Add Appointment </a></li>
                         <li> <a href="{{url_for('Appointment_BP.my_appointments')}}"> My Appointments </a></li>

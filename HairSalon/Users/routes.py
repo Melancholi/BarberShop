@@ -284,6 +284,15 @@ def delete_appointment(appointment_id):
 def super_admin():
     return render_template('super_admin.html')
 
+@User_BP.route("/logs")
+@login_required
+def all_logs():
+    if current_user.get_user_type() != "super_admin":
+        abort(404)
+    logs = db.sort_table("LOG_TABLE", "LogId DESC")
+    return render_template("all_logs.html", logs=logs)
+
+
 @User_BP.errorhandler(404)
 def page_not_found(e):
     """Function returning a custom404.html"""

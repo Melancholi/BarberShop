@@ -249,6 +249,11 @@ p{
     text-decoration: none;
 }
 
+#log{
+    border: 2px dotted burlywood;
+    margin: 4px;
+}
+
 
 
 
