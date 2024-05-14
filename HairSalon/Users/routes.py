@@ -36,14 +36,14 @@ def register():
             }
             
             db.add_specific_to_table("SALON_USER", data)
-            print("sdasdasdasdasdaadaddsasd")
+        
             if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
-                user= User(form.user_name.data)
-                login_user(user)
-                if current_user.get_user_type() == "admin_user":
+                if current_user.is_authenticated:
                     flash('User registered successfully!', 'success')
                     return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
                 else:
+                    user= User(form.user_name.data)
+                    login_user(user)
                     flash('User registered successfully!', 'success')
                     return redirect(url_for("User_BP.register"))
             
@@ -173,7 +173,7 @@ def edit(user_id):
 @login_required
 def admin_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
     usersTuple = db.get_all_from_table("SALON_USER")
     userslist = []
