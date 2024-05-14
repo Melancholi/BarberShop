@@ -58,3 +58,12 @@ def get_all_customers():
     for customer in data:
         customers.append(User(customer[4]))
     return customers
+
+def add_log( admin_id, changed_table, action, description):
+    data = {
+        'AdminId': admin_id,
+        'TableChanged': changed_table,
+        'Action': action, 
+        'Description': description
+    }
+    db.add_specific_to_table("LOG_TABLE", data)

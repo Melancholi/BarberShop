@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="extend1">
+    <section class="extend4">
+        <section class="extend2">
+            <section class="extend5">
+                <h2> All Logs </h2>
+                <section class="appointment_container">
+                    {% for log in logs %}
+                        <section class="log">
+                            <section class="center">Log ID: {{ log[0] }} </section>
+                            <section class="center">Admin ID: {{ log[1] }}</section>
+                            <section class="center">Table: {{ log[2] }} </section>
+                            <section class="center">Type: {{ log[3] }}</section>
+                            <section class="center">Description: {{ log[4] }}</section>  
+                            <section class="center">Date: {{ log[5] }}</section>                    
+                        </section>
+                    {% endfor %}
+                </section>
+            </section>
+        </section>
+    </section>
+{% endblock content %}

@@ -1,8 +1,8 @@
 from flask import Blueprint, render_template, url_for, redirect, flash, request, abort
-from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm, UpdatePasswordForm
+from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm, UpdatePasswordForm, AdminRegisterForm
 from HairSalon.OracleDB.database import db
 from flask_login import login_user, logout_user, current_user, login_required
-from HairSalon.utilities import save_file
+from HairSalon.utilities import add_log, save_file
 from HairSalon.Users.User import User
 from HairSalon.Appointment.appointment import Appointment
 from flask_bcrypt import Bcrypt
@@ -14,6 +14,11 @@ User_BP = Blueprint("User_BP",__name__,url_prefix="/",template_folder="templates
 def register():
     """Function returning register.html"""
     form = RegisterForm()
+    try:
+        if current_user.get_user_type() == "super_admin":
+            form = AdminRegisterForm()
+    except:
+            pass 
     if request.method=="POST":
         if form.validate_on_submit():
             existing_user = db.get_specific_from_table("SALON_USER",f"USER_NAME='{form.user_name.data}'")
@@ -23,8 +28,17 @@ def register():
 
             hashed_password = _hash_password(form.password.data)
 
+            user_type = form.user_type.data
+            if user_type == 'admin_appoint' or user_type == 'admin_user':
+                access_level = 2
+                type = "admin"
+            else:
+                access_level = 1
+                type = "user"
+
             data = {
-                'USER_TYPE': form.user_type.data,
+                'USER_TYPE': user_type,
+                'ACCESS_LEVEL': access_level,
                 'USER_NAME': form.user_name.data,
                 'EMAIL': form.email.data,
                 'PASSWORD': hashed_password,
@@ -38,17 +52,18 @@ def register():
             db.add_specific_to_table("SALON_USER", data)
         
             if db.get_specific_from_table("SALON_USER", f"USER_NAME='{form.user_name.data}'"):
+                user= User(form.user_name.data)
                 if current_user.is_authenticated:
                     flash('User registered successfully!', 'success')
+                    add_log(current_user.get_user_id(), "SALON_USER", "INSERT", f"Added {type} {user.get_user_id()}")
                     return redirect(url_for('User_BP.admin_user', user_id=current_user.get_user_id()))
                 else:
-                    user= User(form.user_name.data)
                     login_user(user)
                     flash('User registered successfully!', 'success')
                     return redirect(url_for("User_BP.register"))
             
-                flash('Registration failed!', 'error')
-                return redirect(url_for('User_BP.register'))
+            flash('Registration failed!', 'error')
+            return redirect(url_for('User_BP.register'))
         flash('Registration failed! INVALID FIELD', 'error')
 
     return render_template("register.html", form=form, status="normal")
@@ -96,7 +111,7 @@ def logout():
 @login_required
 def edit(user_id):
     """Function returning login.html"""
-    if current_user.get_user_type() != "admin_user" and current_user.get_user_id() != user_id:
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
         abort(404)
 
     existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
@@ -129,6 +144,8 @@ def edit(user_id):
             
             db.update_specific_to_table("salon_user", data, f"USER_ID='{existing_user.get_user_id()}'")
             flash('User edited successfully!', 'success')
+            if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_user":
+                add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Updated user {existing_user.get_user_id()}'s profile")
             return redirect(url_for("Main_BP.home"))
     
     
@@ -159,13 +176,15 @@ def edit(user_id):
                     }
                     db.update_specific_to_table('SALON_USER', data, f"USER_ID = {existing_user.get_user_id()}")
                     flash('Updated Password successfully!', 'success')
+                    if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_user":
+                        add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Updated user {existing_user.get_user_id()}'s password")
                     return redirect(url_for('User_BP.edit', user_id=existing_user.get_user_id()))
                 else: 
                     flash('Invalid Current Password!', 'error')
                     return redirect(url_for('User_BP.edit', user_id=existing_user.get_user_id()))
         flash('Update Password failed! INVALID FIELD', 'error')
         
-    return render_template("edit.html", form=form, pass_form=pass_form, status="normal")
+    return render_template("edit.html", form=form, pass_form=pass_form, id=user_id, status="normal")
 
 
 
@@ -176,27 +195,29 @@ def admin_user(user_id):
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
     usersTuple = db.get_all_from_table("SALON_USER")
-    userslist = []
-    for i in usersTuple:
-        userslist.append(User(i[4]))
     user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", user = User(user[0][4]), users = userslist, user_id = user_id, status="normal")
+    return render_template("admin_user.html", user = User(user[0][4]), users = usersTuple, user_id = user_id, status="normal")
         
 
 @User_BP.route("/delete_user/<int:user_id>", methods=['GET','POST'])
 @login_required
 def delete_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
         abort(404)
     db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
-    return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
+    if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional":
+             logout_user()
+             return redirect(url_for('Main_BP.home'))
+    else:
+        add_log(current_user.get_user_id(), "SALON_USER", "DELETE", f"Removed user {user_id}")
+    return redirect(url_for('User_BP.admin_user', user_id = current_user.get_user_id())) 
 
 @User_BP.route("/warn_user/<int:user_id>", methods=['GET','POST'])
 @login_required
 def warn_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
 
     
@@ -208,6 +229,7 @@ def warn_user(user_id):
                 'WARNING_LEVEL': warninglevel+1
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Warned user {user_id}: current warnings {warninglevel + 1}")
     if warninglevel+1 == 3:
         return redirect(url_for('User_BP.block_user', user_id=user_id))
     return redirect(url_for('User_BP.admin_user', user_id = user_id))  
@@ -217,12 +239,13 @@ def warn_user(user_id):
 @login_required
 def block_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
     data = {
                 'IS_ACTIVE': "0"
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Blocked user {user_id}")
     return redirect(url_for('User_BP.admin_user', user_id = user_id)) 
 
 
@@ -230,12 +253,13 @@ def block_user(user_id):
 @login_required
 def unblock_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user":
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(404)
     data = {
                 'IS_ACTIVE': "1"
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Unblocked user {user_id}")
     data1 = {
             'WARNING_LEVEL': "0"
         }
@@ -247,7 +271,7 @@ def unblock_user(user_id):
 @login_required
 def admin_appointment():
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_appoint":
+    if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":
         abort(404)
     appointmentData = db.get_all_from_table("SALON_APPOINTMENT")
     appointments = []
@@ -279,6 +303,20 @@ def delete_appointment(appointment_id):
     else:
         flash("Appointment failed to delete!", "error")
         return redirect(url_for("User_BP.admin_appointment"))
+
+@User_BP.route("/super_admin")
+@login_required
+def super_admin():
+    return render_template('super_admin.html')
+
+@User_BP.route("/logs")
+@login_required
+def all_logs():
+    if current_user.get_user_type() != "super_admin":
+        abort(404)
+    logs = db.sort_table("LOG_TABLE", "LogId DESC")
+    return render_template("all_logs.html", logs=logs)
+
 
 @User_BP.errorhandler(404)
 def page_not_found(e):

@@ -17,6 +17,21 @@ class RegisterForm(FlaskForm):
     specialty = StringField("Specialty", validators=[Optional(),Length(max=15)])
     submit = SubmitField("Register")
 
+class AdminRegisterForm(FlaskForm):
+    """Class representing the Register Form"""
+    user_type = SelectField("user_type", choices=[('client', 'Client'), ('professional', 'Professional'), 
+                                                  ('admin_appoint', 'Admin (Appointment)'), ('admin_user', 'Admin (User)')])
+    user_name = StringField("User_Name", validators=[DataRequired(), Length(max=15)])
+    email = StringField("Email", validators=[DataRequired(), Email(), Length(max=120)])
+    password = PasswordField("Password", validators=[DataRequired(), Length(max=80)])
+    confirm_password = PasswordField("Confirm_Password", validators=[DataRequired(),EqualTo("password")])
+    phone_number = StringField("Phone_Number", validators=[Optional(),Length(max=15)])
+    address = StringField("Address", validators=[DataRequired(), Length(max=15)])
+    age = IntegerField("Age", validators=[Optional(),NumberRange(min=0, max=150)])
+    pay_rate = FloatField("Pay_Rate", validators=[Optional(),NumberRange(min=0, max=99999.99)])  
+    specialty = StringField("Specialty", validators=[Optional(),Length(max=15)])
+    submit = SubmitField("Register")
+
 
 class LoginForm(FlaskForm):
     """Class representing the Register Form"""

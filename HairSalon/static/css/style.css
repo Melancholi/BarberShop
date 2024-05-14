@@ -308,7 +308,10 @@ p{
     flex-direction: row;
 }
 
-
+.log{
+    border: 2px dotted burlywood;
+    margin: 4px;
+}
 
 /* REACTIVE UI */
 @media only screen and (max-width: 600px) {
