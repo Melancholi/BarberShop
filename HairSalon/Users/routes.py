@@ -262,11 +262,3 @@ def delete_appointment(appointment_id):
     else:
         flash("Appointment failed to delete!", "error")
         return redirect(url_for("User_BP.admin_appointment"))
-
-@User_BP.errorhandler(404)
-def page_not_found(e):
-    """Function returning a custom404.html"""
-    return render_template('custom404.html'), 404
-
-
-
