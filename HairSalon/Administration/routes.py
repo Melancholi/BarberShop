@@ -13,9 +13,12 @@ Administration_BP = Blueprint("Administration_BP",__name__,url_prefix="/administ
 @login_required
 def admin_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
+    if current_user.get_user_type() == "admin_user":
+        usersTuple = db.get_specific_from_table("SALON_USER", "ACCESS_LEVEL = 1")
+    elif current_user.get_user_type() == "super_admin":
+        usersTuple = db.get_specific_from_table("SALON_USER", f"USER_ID != {current_user.get_user_id()}")
+    else:
         abort(403)
-    usersTuple = db.get_all_from_table("SALON_USER")
     user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
     return render_template("admin_user.html", user = User(user[0][4]), users = usersTuple, user_id = user_id, status="normal")
 
