@@ -28,12 +28,6 @@ CREATE TABLE SALON_USER (
 -- >>> gen_pw('13') 
 -- '$2b$12$q69QDA9zTxE3z1alMe4Nzuk2i6h4RP6TFkhriRm1vjwurnMApdg9i'
 
--------------- Owners ------------------
-INSERT INTO SALON_USER(user_type,access_level, user_name, email, password, SPECIALTY )
-      VALUES('owner',3,'Youry','youry123@gmail.com','$2b$12$q69QDA9zTxE3z1alMe4Nzuk2i6h4RP6TFkhriRm1vjwurnMApdg9i','Coder');
-INSERT INTO SALON_USER(user_type,access_level, user_name, email, password, SPECIALTY )
-      VALUES('owner',3,'Kenny','kenny@gmail.com','$2b$12$q69QDA9zTxE3z1alMe4Nzuk2i6h4RP6TFkhriRm1vjwurnMApdg9i','Coder');
-INSERT INTO SALON_USER(user_type,access_level, user_name, email, password, SPECIALTY )
       VALUES('owner',3,'Mitchell','mitchell@gmail.com','$2b$12$q69QDA9zTxE3z1alMe4Nzuk2i6h4RP6TFkhriRm1vjwurnMApdg9i','Coder');
 --------------  admins -----------------
 INSERT INTO SALON_USER ( user_type ,access_level , user_name   ,email ,  password, phone_number, address, age )

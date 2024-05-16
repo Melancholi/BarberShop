@@ -157,8 +157,10 @@ def update_appointment(appointment_id):
             "DATE_APPOINT": form.date_appoint.data,
             "SLOT": form.slot.data,
             "VENUE": form.venue.data,
-            "CONSUMER_NAME": form.consumer_name.data
-            #"PROVIDER_NAME": form.provider_name.data
+            'CONSUMER_ID': db.get_specific_field_from_table("USER_ID","SALON_USER",f"USER_NAME='{form.consumer_name.data}'")[0],
+            'PROVIDER_ID': db.get_specific_field_from_table("USER_ID","SALON_USER",f"USER_NAME='{form.provider_name.data}'")[0],
+            "CONSUMER_NAME": form.consumer_name.data,
+            "PROVIDER_NAME": form.provider_name.data
         }
 
         db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={appointment_id}")
