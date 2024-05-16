@@ -4,20 +4,28 @@
         <section class="extend2">
             <section class="extend5">
                 <h2>About Us</h2>
-                <p>Welcome to our barber shop! We are passionate about providing top-notch haircuts and services to our clients. Our goal is to ensuring that you leave our shop feeling and looking your best. Come visit us today!</p>
-                <section>
-                    {% for user in users%}
-                        <section class="about_user">
-                            <section class="user_display">
-                                <img class="profile" src="/static/images/user-pics/{{user.get_user_image()}}"/>
-                                <p>{{user.get_user_name()}} |
-                                    {{user.get_specialty()}}
-                                </p>
-                            </section>
-                            <p class="user_description">Description to fill </p>
-                        </section>
-                    {% endfor %}
+                
+                <section class="user_display">
+                    <img class="profile" src="/static/images/user-pics/default-user.png"/>
+                    <p>Kenny Huynh</p>
+                    <p>Coder</p>
+                    <p class="user_description"> I love to eat! </p>
                 </section>
+                <section class="user_display">
+                    <img class="profile" src="/static/images/user-pics/default-user.png"/>
+                    <p> Mitchell Perusse</p>
+                    <p>Coder</p>
+                    <p class="user_description">Description to fill </p>
+                </section>
+                <section class="user_display">
+                    <img class="profile" src="/static/images/user-pics/default-user.png"/>
+                    <p>Youry Nelson</p>
+                    <p>Coder</p>
+                    <p class="user_description">Description to fill </p>
+                </section>
+
+                <p>Welcome to our barber shop! We are passionate about providing top-notch haircuts and services to our clients. Our goal is to ensuring that you leave our shop feeling and looking your best. Come visit us today!</p>
+             
                 <p>Founded in 2024.</p>  
             </section>
         </section>
