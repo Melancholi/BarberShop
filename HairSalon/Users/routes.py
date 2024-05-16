@@ -128,7 +128,6 @@ def edit(user_id):
             if form.profile_image.data:
                 new_file_name = save_file(form.profile_image.data)
                 data = {
-                    'USER_NAME': form.user_name.data,
                     'EMAIL': form.email.data,
                     'PHONE_NUMBER': form.phone_number.data,
                     'ADDRESS': form.address.data,
@@ -137,7 +136,6 @@ def edit(user_id):
                 }
             else :
                 data = {
-                    'USER_NAME': form.user_name.data,
                     'EMAIL': form.email.data,
                     'PHONE_NUMBER': form.phone_number.data,
                     'ADDRESS': form.address.data,
@@ -151,7 +149,6 @@ def edit(user_id):
             return redirect(url_for("Main_BP.home"))
     
     
-    form.user_name.data = existing_user.get_user_name()
     form.email.data = existing_user.get_email()
     form.phone_number.data = existing_user.get_phone_number()
     form.address.data = existing_user.get_address()
@@ -197,6 +194,10 @@ def delete_user(user_id):
     db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
     flash('Removed user successfully!', 'success')
     if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional":
+        logout_user()
+        return redirect(url_for('Main_BP.home'))
+    elif current_user.get_user_id() == user_id:
+        add_log(current_user.get_user_id(), "SALON_USER", "DELETE", f"Deleted own account")
         logout_user()
         return redirect(url_for('Main_BP.home'))
     else:
