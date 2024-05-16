@@ -33,12 +33,19 @@ def create_instance(config_file=Config):
         return render_template('customerror.html',error_message=message,error_status=error,image=img), 404
     
     @app.errorhandler(401)
-    def page_not_found(e):
-        """Function returning a custom403.html"""
-        message = "The data returned does not belong to the current user, login into the owner of the data to edit"
-        error = "ERROR 401 NOT FOUND"
+    def page_not_authorized(e):
+        """Function returning a custom401.html"""
+        message = "The data returned requires authentication, please login then try again."
+        error = "ERROR 401 NOT AUTHORIZED"
         img = "error401.jpg"
         return render_template('customerror.html',error_message=message,error_status=error,image=img), 401
+    @app.errorhandler(403)
+    def page_not_allowed(e):
+        """Function returning a custom403.html"""
+        message = "This page requires special permissions that you do not have, contact administration for higher permissions."
+        error = "ERROR 403 NOT ALLOWED"
+        img = "error403.png"
+        return render_template('customerror.html',error_message=message,error_status=error,image=img), 403
     return app
 
 @login_manager.user_loader
