@@ -302,8 +302,14 @@ p{
 }
 
 .user_display{
-    display: flex;
-    flex-direction: row;
+    display:flex;
+    justify-content:left;
+    background-color: rgb(197, 176, 140);
+    border-radius: 15px;
+    margin:10px;
+    padding:10px;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
 .log{
