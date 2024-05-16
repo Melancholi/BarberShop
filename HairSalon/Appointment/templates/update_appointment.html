@@ -21,12 +21,18 @@
                 <div class="normal">
                     {{ form.venue.label(class="normal") }} {{ form.venue(class="normal") }}
                 </div>
-                <div class="normal">
-                    {{ form.consumer_name.label(class="normal") }} {{ form.consumer_name(class="normal",readonly=true) }}
-                </div>
-                <div class="normal">
-                    {{ form.provider_name.label(class="normal") }} {{ form.provider_name(class="normal") }}
-                </div>
+                {% if current_user.get_user_type() == "client"%}
+                    <div class="normal">
+                        {{ form.consumer_name.label(class="normal") }} {{ form.consumer_name(class="normal",readonly=true) }}
+                    </div>
+                {% elif current_user.get_user_type() == "admin_appoint" or current_user.get_user_type() == "super_admin"%}
+                    <div class="normal">
+                        {{ form.provider_name.label(class="normal") }} {{ form.provider_name(class="normal") }}
+                    </div>
+                    <div class="normal">
+                        {{ form.consumer_name.label(class="normal") }} {{ form.consumer_name(class="normal",readonly=true) }}
+                    </div>
+                {% endif %}
                 <section class="extend2">
                     <button type="submit" class="button">Update Appointment</button>
                 </section>
