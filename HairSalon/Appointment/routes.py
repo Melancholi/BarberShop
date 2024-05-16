@@ -54,7 +54,7 @@ def appointments():
 @login_required
 def appointment(appointment_id):
     """Function returning a specific appointment details of a person"""
-    safe_id = escape(appointment_id)
+    safe_id = int(escape(appointment_id))
     appointmentsTuple = db.get_all_from_table("salon_appointment")
     appointmentslist = []
     for i in appointmentsTuple:
@@ -157,7 +157,7 @@ def get_specific_appointment_data(appointment,user_type,username):
 @login_required
 def update_appointment(appointment_id):
     '''Updates the appointment'''
-    safe_id = escape(appointment_id)
+    safe_id = int(escape(appointment_id))
 
     form = UpdateForm()
     user_type = current_user.get_user_type()
@@ -212,7 +212,7 @@ def update_appointment(appointment_id):
 @login_required
 def delete_appointment(appointment_id):
     '''After verification , deletes the appointment and related data'''
-    safe_id = escape(appointment_id)
+    safe_id = int(escape(appointment_id))
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:
         flash('Appointment not found','error')
         if current_user.get_user_type() == 'client' or current_user.get_user_type() == 'professional':

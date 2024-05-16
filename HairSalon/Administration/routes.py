@@ -13,7 +13,7 @@ Administration_BP = Blueprint("Administration_BP", __name__, url_prefix="/admini
 @login_required
 def admin_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    safe_id = escape(user_id)
+    safe_id = int(escape(user_id))
     
     # Sets the condition based on the user type or aborts if the user is neither
     if current_user.get_user_type() == "admin_user":
@@ -41,7 +41,7 @@ def admin_user(user_id):
 @login_required
 def warn_user(user_id):
     """Function responsible for adding a warning for a given user"""
-    safe_id = escape(user_id)
+    safe_id = int(escape(user_id))
 
     # If the user isn't admin user or super admin aborts
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
@@ -63,7 +63,7 @@ def warn_user(user_id):
 @login_required
 def block_user(user_id):
     """Function responsible for blocking a user by making them inactive"""
-    safe_id = escape(user_id)
+    safe_id = int(escape(user_id))
 
     # If the user isn't admin user or super admin aborts
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
@@ -77,7 +77,7 @@ def block_user(user_id):
 @login_required
 def unblock_user(user_id):
     """Function that allows admin to make a user active again after they've been blocked (also resets warnings to 0)"""
-    safe_id = escape(user_id)
+    safe_id = int(escape(user_id))
     
     # If the user isn't admin user or super admin aborts
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
@@ -105,18 +105,18 @@ def admin_appointment():
 @login_required
 def update_appointment(appointment_id):
     '''Redirects to the update appointment screen'''
-    safe_id = escape(appointment_id)
+    safe_id = int(escape(appointment_id))
 
     # If the user isn't admin appoint or super admin aborts
     if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":
         abort(403)
-    return redirect(url_for("Appointment_BP.update_appointment", appointment_id=int(safe_id)))
+    return redirect(url_for("Appointment_BP.update_appointment", appointment_id=safe_id))
 
 @Administration_BP.route("/delete_appointment/<int:appointment_id>", methods=['GET', 'POST'])
 @login_required
 def delete_appointment(appointment_id):
     '''After verification, deletes the appointment and related data'''
-    safe_id = escape(appointment_id) 
+    safe_id = int(escape(appointment_id)) 
 
     # If the user isn't admin appoint or super admin aborts
     if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":

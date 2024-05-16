@@ -61,7 +61,7 @@ class Appointment(Resource):
     ''' Class which handles http methods for specific appointments '''
     def get(self, appointment_id):
         ''' Returns a single appointment JSON '''
-        safe_id = escape(appointment_id)
+        safe_id = int(escape(appointment_id))
         # Checks if the appointment exists
         try:
             specific_appointment =  db.get_specific_from_table("SALON_APPOINTMENT",f"appointment_id={safe_id}")[0]
@@ -70,7 +70,7 @@ class Appointment(Resource):
         return jsonify(specific_appointment)
     def delete(self, appointment_id):
         ''' Deletes a single appointment based on the provided id '''
-        safe_id = escape(appointment_id)
+        safe_id = int(escape(appointment_id))
         # Checks if the appointment exists
         try:
             specific_appointment =  db.get_specific_from_table("SALON_APPOINTMENT",f"appointment_id={safe_id}")[0]
@@ -80,7 +80,7 @@ class Appointment(Resource):
         return f'Appointment {safe_id} has been deleted', 204
     def put(self, appointment_id):
         ''' Updates a specified appointment '''
-        safe_id = escape(appointment_id)
+        safe_id = int(escape(appointment_id))
         data = request.json
         # Check that the specified id exists in the db
         try:

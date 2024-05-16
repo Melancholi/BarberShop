@@ -16,7 +16,7 @@ Report_BP = Blueprint("Report_BP",__name__,url_prefix="/",template_folder="templ
 @login_required 
 def AddReport(appointment_id):
     """Function that adds a report to a perticular appointment"""
-    safe_id = escape(appointment_id)
+    safe_id = int(escape(appointment_id))
 
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:
         flash('Appointment not found','error')
@@ -83,7 +83,7 @@ def MyReport():
 #+ add if currentuser.id == appointment_id ....
 def ReplyReports(appointment_id):
     """Function that adds a report to a perticular appointment"""
-    safe_id = escape(appointment_id)
+    safe_id = int(escape(appointment_id))
 
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:
         flash('Appointment not found','error')
@@ -118,7 +118,7 @@ def ReplyReports(appointment_id):
 #+ add if currentuser.id == appointment_id ....
 def ReplyReport(report_id):
     """Function that adds a report to a perticular appointment"""
-    safe_id = escape(report_id)
+    safe_id = int(escape(report_id))
 
     if db.get_specific_from_table("SALON_REPORT",f"REPORT_ID={safe_id}")==[]:
         flash('Report not found','error')
@@ -148,7 +148,7 @@ def ReplyReport(report_id):
 @login_required 
 def EditReports(appointment_id):
     """Function that lists all reports the user can edit"""
-    safe_id = escape(appointment_id)
+    safe_id = int(escape(appointment_id))
 
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:
         flash('Appointment not found','error')
@@ -181,7 +181,7 @@ def EditReports(appointment_id):
 @login_required
 def EditReport(report_id):
     """Function that allows editing of a report"""
-    safe_id = escape(report_id)
+    safe_id = int(escape(report_id))
 
     if db.get_specific_from_table("salon_report", f"report_id = {safe_id}") == []:
         flash('Report not found.', 'error')

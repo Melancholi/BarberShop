@@ -112,9 +112,9 @@ def logout():
 @login_required
 def edit(user_id):
     """Function returning login.html"""
-    safe_id = escape(user_id)
+    safe_id = int(escape(user_id))
     
-    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != int(safe_id):
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != safe_id:
         abort(403)
 
     existing_data = db.get_specific_from_table("SALON_USER",f"USER_ID={safe_id}")
@@ -169,6 +169,7 @@ def edit(user_id):
                 }
                 db.update_specific_to_table('SALON_USER', data, f"USER_ID = {existing_user.get_user_id()}")
                 flash('Updated Password successfully!', 'success')
+                add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Updated user {existing_user.get_user_id()}'s password")
                 return redirect(url_for('Administration_BP.admin_user', user_id=current_user.get_user_id()))
             else:
                 if check_password(existing_user.get_password(),pass_form.password.data):
@@ -178,8 +179,6 @@ def edit(user_id):
                     }
                     db.update_specific_to_table('SALON_USER', data, f"USER_ID = {existing_user.get_user_id()}")
                     flash('Updated Password successfully!', 'success')
-                    if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_user":
-                        add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Updated user {existing_user.get_user_id()}'s password")
                     return redirect(url_for('User_BP.edit', user_id=existing_user.get_user_id()))
                 else: 
                     flash('Invalid Current Password!', 'error')
@@ -192,7 +191,7 @@ def edit(user_id):
 @login_required
 def delete_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
-    safe_id = escape(user_id)
+    safe_id = int(escape(user_id))
 
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
         abort(403)
