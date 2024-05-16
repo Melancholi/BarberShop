@@ -57,7 +57,7 @@
             </form>
         </section>
     </section>
-    {% if user_type != "super_admin" and user_type != "admin_appoint" %}  
+    {% if current_user.user_type != "super_admin" and current_user.user_type != "admin_appoint" %}  
     <section class="extend4">
         <section class="extend2">
             <section class="extend5" >
@@ -71,18 +71,18 @@
                             <section class="center"> Professional: {{appointment.get_provider_name()}}  </section>
                             <section class="center"> Date: {{appointment.get_date_only()}}  </section>
                             {% if current_user.is_authenticated %}
-                                <section class="center"><a  class="select" href='{{ url_for("Appointment_BP.appointment", appointment_id=appointment.get_appointment_id()) }}'>  show details </a></section>
-                                <section class="center"><a class='select'href="{{ url_for('Appointment_BP.update_appointment', appointment_id=appointment.get_appointment_id()) }}">  Update </a></section>
-                                        <section class="center"><a class='select'href="{{ url_for('Appointment_BP.delete_appointment', appointment_id=appointment.get_appointment_id()) }}">  Delete </a></section>
-                                {% endif %}
-                            {% if current_user.is_authenticated %}
-                                {% if appointment.get_consumer_name() == current_user.get_user_name() and current_user.is_authenticated %}
+                                <section class="center"><a class='select'href='{{ url_for("Appointment_BP.appointment", appointment_id=appointment.get_appointment_id()) }}'>  show details </a></section>
+                                {% if appointment.get_consumer_name() == current_user.get_user_name() or current_user.get_user_type() == "admin_appoint"%}
                                     <section class="center"><a  class="select" href='{{ url_for("Report_BP.AddReport", appointment_id=appointment.get_appointment_id()) }}'>  Add a report </a></section>
-                            {% endif %}
-                            {% if appointment.get_provider_name() == current_user.get_user_name() and current_user.is_authenticated %}
-                                <section class="center"><a  class="select" href='{{ url_for("Report_BP.ReplyReports", appointment_id=appointment.get_appointment_id()) }}'>  Reply to reports </a></section>
-                            {% endif %}
-                                <section class="center"><a class="select" href='{{ url_for("Report_BP.EditReports", appointment_id=appointment.get_appointment_id()) }}'>  Edit reports </a></section>
+                                    <section class="center"><a class='select' href="{{ url_for('Appointment_BP.update_appointment', appointment_id=appointment.get_appointment_id()) }}">  Update </a></section>
+                                {% endif %}
+                                {% if current_user.get_user_type() == "admin_appoint"%}
+                                    <section class="center"><a class='select delete' href="{{url_for('Appointment_BP.delete_appointment',appointment_id=appointment.get_appointment_id())}}">  Delete </a></section>
+                                    <section class="center"><a class="select" href='{{ url_for("Report_BP.EditReports", appointment_id=appointment.get_appointment_id()) }}'>  Edit reports </a></section>
+                                {% endif %}
+                                {% if appointment.get_provider_name() == current_user.get_user_name() %}
+                                    <section class="center"><a  class="select" href='{{ url_for("Report_BP.ReplyReports", appointment_id=appointment.get_appointment_id()) }}'>  Reply to reports </a></section>
+                                {% endif %}
                             {% endif %}
                             
                         </section>
