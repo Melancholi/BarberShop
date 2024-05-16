@@ -112,12 +112,14 @@ def logout():
 def edit(user_id):
     """Function returning login.html"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
-        abort(404)
+        abort(403)
 
-    existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
-    existing_user = User(existing_username)
-    if existing_user == None:
-        abort(404)
+    existing_data = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")
+    if existing_data == []:
+        flash('This user does not exist','error')
+        return redirect(url_for('Main_BP.home'))
+    else:
+        existing_user = User(existing_data[0][4])
 
     form = EditForm()
     
@@ -193,7 +195,7 @@ def edit(user_id):
 def admin_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
-        abort(404)
+        abort(403)
     usersTuple = db.get_all_from_table("SALON_USER")
     user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
     return render_template("admin_user.html", user = User(user[0][4]), users = usersTuple, user_id = user_id, status="normal")
@@ -204,7 +206,7 @@ def admin_user(user_id):
 def delete_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
-        abort(404)
+        abort(403)
     db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
     if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional":
              logout_user()
@@ -218,10 +220,8 @@ def delete_user(user_id):
 def warn_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
-        abort(404)
+        abort(403)
 
-    
-    
     existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
     existing_user = User(existing_username)
     warninglevel = existing_user.get_warning_level()
@@ -240,7 +240,7 @@ def warn_user(user_id):
 def block_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
-        abort(404)
+        abort(403)
     data = {
                 'IS_ACTIVE': "0"
             }
@@ -254,7 +254,7 @@ def block_user(user_id):
 def unblock_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
-        abort(404)
+        abort(403)
     data = {
                 'IS_ACTIVE': "1"
             }
@@ -272,7 +272,7 @@ def unblock_user(user_id):
 def admin_appointment():
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":
-        abort(404)
+        abort(403)
     appointmentData = db.get_all_from_table("SALON_APPOINTMENT")
     appointments = []
     for appointment in appointmentData:
@@ -282,16 +282,19 @@ def admin_appointment():
 @User_BP.route("/update_appointment/<int:appointment_id>", methods=['GET','POST'])
 @login_required
 def update_appointment(appointment_id):
-    
+    if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":
+        abort(403)
     return redirect(url_for("Appointment_BP.update_appointment",appointment_id=appointment_id))
 
 @User_BP.route("/delete_appointment/<int:appointment_id>", methods=['GET','POST'])
 @login_required
 def delete_appointment(appointment_id):
     '''After verification , deletes the appointment and related data'''
-    appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")[0])
-    if appointment==None:
-        return abort(404)
+    if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":
+        abort(403)
+    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")==[]:
+        flash('Appointment not found','error')
+        return redirect(url_for('User_BP.admin_appointment'))
     
     #Deletes child rows before deleting parent data
     db.delete_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={appointment_id}")
@@ -313,6 +316,6 @@ def super_admin():
 @login_required
 def all_logs():
     if current_user.get_user_type() != "super_admin":
-        abort(404)
+        abort(403)
     logs = db.sort_table("LOG_TABLE", "LogId DESC")
     return render_template("all_logs.html", logs=logs)
