@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, url_for, redirect, flash, request, abort
+from HairSalon.Administration.forms import FilterUserForm
 from HairSalon.Users.forms import EditForm, UpdatePasswordForm
 from HairSalon.OracleDB.database import db
 from flask_login import logout_user, current_user, login_required
@@ -13,14 +14,27 @@ Administration_BP = Blueprint("Administration_BP",__name__,url_prefix="/administ
 @login_required
 def admin_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    # Sets the condition based on the user type or aborts if the user is neither
     if current_user.get_user_type() == "admin_user":
-        usersTuple = db.get_specific_from_table("SALON_USER", "ACCESS_LEVEL = 1")
+        userQuery = "ACCESS_LEVEL = 1"
     elif current_user.get_user_type() == "super_admin":
-        usersTuple = db.get_specific_from_table("SALON_USER", f"USER_ID != {current_user.get_user_id()}")
+        userQuery = f"USER_ID != {current_user.get_user_id()}"
     else:
         abort(403)
+
+    usersTuple = None
+    form = FilterUserForm()
+    if form.validate_on_submit():
+        if form.filter.data != "all":
+            # Fetches the data using the form condition and what the user is allowed
+            usersTuple = db.get_specific_from_table("SALON_USER", f"{userQuery} AND USER_TYPE = '{form.filter.data}'")
+    
+    # If the tuple still isn't set queries
+    if usersTuple == None:
+        usersTuple = db.get_specific_from_table("SALON_USER", userQuery)
+
     user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
-    return render_template("admin_user.html", user = User(user[0][4]), users = usersTuple, user_id = user_id, status="normal")
+    return render_template("admin_user.html", user = User(user[0][4]), users = usersTuple, user_id = user_id, form=form, status="normal")
 
 @Administration_BP.route("/warn_user/<int:user_id>", methods=['GET','POST'])
 @login_required
