@@ -20,7 +20,7 @@
                     {% endif %}
                     {% if (current_user.get_user_type() in ["admin_appoint","super_admin","professional"] and form_type=="reply")%}
                         <h2>Reply to reports</h2> 
-                        <ul>
+                        <ul class="center">
                             {% if reports %}
                                 {% for i in reports %}
                                 <li>
@@ -40,6 +40,14 @@
                     {% endif %}
                 {%endif %}
 
+
+
+
+
+
+
+
+                
                 </section>
             </section>
         </section>

@@ -5,39 +5,77 @@
         <section class="extend5">
             <h2>Update Appointment</h2>
             <form method="POST">
+                <section class="extend3">
                 {{ form.hidden_tag() }}
-                <div class="normal">
-                    {{ form.appointment_id.label(class="normal") }} {{ form.appointment_id(class="normal",readonly=true) }}
-                </div>
-                <div class="normal">
-                    {{ form.status.label(class="normal") }} {{ form.status(class="normal") }}
-                </div>
-                <div class="normal">
-                    {{ form.date_appoint.label(class="normal") }} {{ form.date_appoint(class="normal") }}
-                </div>
-                <div class="normal">
-                    {{ form.slot.label(class="normal") }} {{ form.slot(class="normal") }}
-                </div>
-                <div class="normal">
-                    {{ form.venue.label(class="normal") }} {{ form.venue(class="normal") }}
-                </div>
+                <p>Appointment ID</p>
+                {{ form.appointment_id(class="normal",readonly=true) }}
+                <p>Status</p>
+                {{ form.status(class="normal") }}
+                <p>Appointment Date</p>
+                {{ form.date_appoint(class="normal") }}
+                <p>Slot</p>
+                {{ form.slot(class="normal") }}
+                <p>Venue</p>
+                {{ form.venue(class="normal") }}
+                
                 {% if current_user.get_user_type() == "client"%}
-                    <div class="normal">
-                        {{ form.consumer_name.label(class="normal") }} {{ form.consumer_name(class="normal",readonly=true) }}
-                    </div>
+                    <p>Consumer Name</p>
+                    {{ form.consumer_name(class="normal",readonly=true) }}
                 {% elif current_user.get_user_type() == "admin_appoint" or current_user.get_user_type() == "super_admin"%}
-                    <div class="normal">
-                        {{ form.provider_name.label(class="normal") }} {{ form.provider_name(class="normal") }}
-                    </div>
-                    <div class="normal">
-                        {{ form.consumer_name.label(class="normal") }} {{ form.consumer_name(class="normal",readonly=true) }}
-                    </div>
+                    <p>Provider Name</p> {{ form.provider_name(class="normal") }}
+                    <p>Consumer Name</p> {{ form.consumer_name(class="normal",readonly=true) }}
                 {% endif %}
-                <section class="extend2">
                     <button type="submit" class="button">Update Appointment</button>
-                </section>
+            </section>
             </form>
         </section>
     </section>
 </section>
 {% endblock content %}
+
+
+
+
+<section class="extend1">
+    <section class="extend2">
+        <section class="extend5">
+            <h2>Edit General Profile</h2>
+            <form action="" method="post" enctype="multipart/form-data">
+                <section class="extend3">
+                    {{ form.hidden_tag() }}
+                    <!-- do not edit username erase that -->
+                    <p >Username</p>
+                    {{ form.user_name(class=status, placeholder='Edit User Name') }}
+                    <p >Email</p>
+                    {{ form.email(class=status, placeholder='Edit Email') }}
+                    <p >Phone number</p>
+                    {{ form.phone_number(class=status, placeholder='Enter Phone Number') }}
+                    <p >Address</p>
+                    {{ form.address(class=status, placeholder='Edit Address') }}
+                    <p >Age</p>
+                    {{ form.age(class=status, placeholder='Edit Age') }}
+                    <p> Image</p>
+                    {{ form.profile_image(class=status, placeholder='Edit Age') }}
+
+                    {{form.submit(class='button')}} 
+                </section>
+            </form>
+            <h2>Edit Password</h2>
+            <form action="" method="post">
+            <section class="extend3">
+                {{ form.hidden_tag() }}
+                {% if current_user.get_user_type() != "admin_user" %}
+                {{ pass_form.password(class=status, placeholder='Enter Current Password') }}
+                {%endif%}
+                {{ pass_form.new_password(class=status, placeholder='Enter New Password') }}
+                {{ pass_form.confirm_new_password(class=status, placeholder='Confirm New Password') }}
+                {{pass_form.submit(class='button')}}
+            </section>
+            </form>                    
+            <h2> Delete Account </h2>
+            <section class="extend3">
+                <a class ="select" href="{{url_for('User_BP.delete_user', user_id=id)}}"> Delete your Account </a>
+            </section>
+        </section>     
+    </section>
+</section>
