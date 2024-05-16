@@ -112,12 +112,14 @@ def logout():
 def edit(user_id):
     """Function returning login.html"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
-        abort(404)
+        abort(403)
 
-    existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
-    existing_user = User(existing_username)
-    if existing_user == None:
-        abort(404)
+    existing_data = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")
+    if existing_data == []:
+        flash('This user does not exist','error')
+        return redirect(url_for('Main_BP.home'))
+    else:
+        existing_user = User(existing_data[0][4])
 
     form = EditForm()
     
@@ -191,12 +193,12 @@ def edit(user_id):
 def delete_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
-        abort(404)
+        abort(403)
     db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
     flash('Removed user successfully!', 'success')
     if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional":
-             logout_user()
-             return redirect(url_for('Main_BP.home'))
+        logout_user()
+        return redirect(url_for('Main_BP.home'))
     else:
         add_log(current_user.get_user_id(), "SALON_USER", "DELETE", f"Removed user {user_id}")
     return redirect(url_for('Administration_BP.admin_user', user_id = current_user.get_user_id())) 
