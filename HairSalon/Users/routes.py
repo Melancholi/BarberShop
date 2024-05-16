@@ -209,8 +209,8 @@ def delete_user(user_id):
         abort(403)
     db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
     if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional":
-             logout_user()
-             return redirect(url_for('Main_BP.home'))
+        logout_user()
+        return redirect(url_for('Main_BP.home'))
     else:
         add_log(current_user.get_user_id(), "SALON_USER", "DELETE", f"Removed user {user_id}")
     return redirect(url_for('User_BP.admin_user', user_id = current_user.get_user_id())) 

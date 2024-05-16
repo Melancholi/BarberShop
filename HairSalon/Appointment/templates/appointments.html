@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block javascript %}
-    <script src="{{url_for('static', filename='js/confirmDelete.js')}}" ></script>
+<script src="{{url_for('static', filename='js/confirmDelete.js')}}" ></script>
 {% endblock javascript %}
 {% block content %}
     <section class="extend1">
@@ -40,7 +40,7 @@
                                     {% if i.get_consumer_name() == current_user.get_user_name() or current_user.get_user_type() == "admin_appoint"%}
                                         <section class="center"><a  class="select" href='{{ url_for("Report_BP.AddReport", appointment_id=i.get_appointment_id()) }}'>  Add a report </a></section>
                                         <section class="center"><a class='select' href="{{ url_for('Appointment_BP.update_appointment', appointment_id=i.get_appointment_id()) }}">  Update </a></section>
-                                        <section class="center"><a class='select delete' id="{{i.get_appointment_id()}}">  Delete </a></section>
+                                        <section class="center"><a class='select delete' href="{{url_for('Appointment_BP.delete_appointment',appointment_id=i.get_appointment_id())}}">  Delete </a></section>
                                         <section class="center"><a class="select" href='{{ url_for("Report_BP.EditReports", appointment_id=i.get_appointment_id()) }}'>  Edit reports </a></section>
                                 {% endif %}
                                 {% if i.get_provider_name() == current_user.get_user_name() %}

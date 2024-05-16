@@ -135,7 +135,7 @@ def get_specific_appointment_data(appointment_form,user_type,username):
     data.append(provider_name)
     return data
     
-@Appointment_BP.route("/appointment/<int:appointment_id>/update",methods=['GET','POST'])
+@Appointment_BP.route("/appointment/update/<int:appointment_id>",methods=['GET','POST'])
 @login_required
 def update_appointment(appointment_id):
     '''Updates the appointment'''
@@ -180,7 +180,7 @@ def update_appointment(appointment_id):
             
     return render_template('update_appointment.html', form=form)
 
-@Appointment_BP.route("/appointment/<int:appointment_id>/delete")
+@Appointment_BP.route("/appointment/delete/<int:appointment_id>")
 @login_required
 def delete_appointment(appointment_id):
     '''After verification , deletes the appointment and related data'''
