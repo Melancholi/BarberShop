@@ -6,6 +6,8 @@ from HairSalon.OracleDB.database import db
 from flask_login import login_user, logout_user, current_user, login_required
 import pdb
 
+from HairSalon.utilities import add_log
+
 Report_BP = Blueprint("Report_BP",__name__,url_prefix="/",template_folder="templates")
 
 
@@ -25,6 +27,8 @@ def AddReport(appointment_id):
             }
             db.add_specific_to_table("salon_report", data)
             flash('Report added successfully!','success')
+            if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_appoint":
+                add_log(current_user.get_user_id(), "SALON_REPORT", "INSERT", f"Added report for appointment {appointment_id}")
             return redirect(url_for('Report_BP.AddReport', appointment_id = appointment_id))
 
     return render_template('addreports.html', form = form, status="normal", id = appointment_id, form_type="add")
@@ -54,6 +58,9 @@ def MyReport():
         appointmentsFromUserList = []
         for j in appointmentsFromUserTuple:
             appointmentsFromUserList.append(Appointment(j))
+
+        print("all appointments")
+        print(appointmentsFromUserTuple)
 
         reportsTuple = db.get_all_from_table("salon_report")
         reportlist = []
@@ -104,7 +111,10 @@ def ReplyReport(report_id):
             }
             db.update_specific_to_table("salon_report", data, f"report_id = {report_id}")
             flash('Report added successfully!','success')
-            return redirect(url_for('Appointment_BP.my_appointments'))
+            if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_appoint":
+                add_log(current_user.get_user_id(), "SALON_REPORT", "UPDATE", f"Added pro feedback to report {report_id}")
+                return redirect(url_for('User_BP.admin_appoint'))
+            return redirect(url_for('User_BP.my_appointments'))
     return render_template('respondreport.html', form = form, report_id = report_id)
 
 @Report_BP.route("/EditReports/<int:appointment_id>", methods=['GET'])
@@ -150,6 +160,8 @@ def EditReport(report_id):
             }
             db.update_specific_to_table("salon_report", data, f"report_id = {report_id}")
             flash('Report updated successfully!','success')
+            if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_appoint":
+                add_log(current_user.get_user_id(), "SALON_REPORT", "UPDATE", f"Updated report {report_id}")
             return redirect(url_for('Report_BP.EditReports', appointment_id=report.get_appointment_id()))
 
     form.status.data = report.get_status()

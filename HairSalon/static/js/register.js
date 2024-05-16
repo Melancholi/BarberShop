@@ -6,13 +6,13 @@ function setup (){
     
     function toggleInput (e){
         const user_type = type_selector.value;
-        if (user_type == 'client'){
-            document.getElementById('pay_rate').disabled = true;
-            document.getElementById('specialty').disabled = true;
-        }
-        else {
+        if (user_type == 'professional'){
             document.getElementById('pay_rate').disabled = false;
             document.getElementById('specialty').disabled = false;
+        }
+        else {
+            document.getElementById('pay_rate').disabled = true;
+            document.getElementById('specialty').disabled = true;
         }
     }
 

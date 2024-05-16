@@ -6,35 +6,86 @@
         <section class="extend5">
             <h2 class ="center">Select user / Register</h2>
             <section class="extend2"> 
-                <p class = "center">Register a new Account</p>
+                <p class = "center">Register a new Account (Super admin can register other admins) </p>
                 <a class ="auth" href="{{url_for('User_BP.register')}}"> Register </a> 
             </section>
+            {% if current_user.get_user_type() != "super_admin" %}
+            <section class="appointment_container">
             {% for i in users %}
-                {% if i.get_user_id() != current_user.get_user_id() and i.get_user_type() != "super_admin" and i.get_user_type() != "admin_appoint" %}
-                
-                <section class="extend6">
-                    <section class="center"><img class ="profile" src="/static/images/user-pics/{{i.get_user_image()}}"></section>
-                    <section class="center"> User ID: {{i.get_user_id()}}  </section>
-                    <section class="center"> Username: {{i.get_user_name()}}  </section>
-                    <a class ="select" href="{{url_for('User_BP.delete_user', user_id=i.get_user_id())}}"> Delete User </a>
-                        {% if i.get_warning_level() == 0%} 
-                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i.get_user_id())}}"> Warn User </a> 
-                        {% elif i.get_warning_level() == 1%} 
-                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i.get_user_id())}}"> Warn User <br> (Warned once) </a> 
-                        {% elif i.get_warning_level() == 2%} 
-                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i.get_user_id())}}"> Warn User <br> (Warned twice)</a>
-                        {% elif i.get_warning_level() == 3%} 
+                {% if i[0] != current_user.get_user_id() and i[3] != 3 and i[3] != 2 %}
+                <section class="extend8">
+                    <section class="center"><img class ="profile" src="/static/images/user-pics/{{i[6]}}"></section>
+                    <section class="center"> User ID: {{i[0]}}  </section>
+                    <section class="center"> Active status: {{i[1]}}  </section>
+                    <section class="center"> User type: {{i[2]}}  </section>
+                    <section class="center"> Access level: {{i[3]}}  </section>
+                    <section class="center"> Username: {{i[4]}}  </section>
+                    <section class="center"> Email: {{i[5]}}  </section>
+                    <section class="center"> Phone Number: {{i[8]}}  </section>
+                    <section class="center"> Address: {{i[9]}}  </section>
+                    <section class="center"> Age: {{i[10]}}  </section>
+                    <section class="center"> Pay rate: {{i[11]}}  </section>
+                    <section class="center"> Specialty: {{i[12]}}  </section>
+
+                    
+                    <a class ="select" href="{{url_for('User_BP.delete_user', user_id=i[0])}}"> Delete User </a>
+                        {% if i[13] == 0%} 
+                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User </a> 
+                        {% elif i[13] == 1%} 
+                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned once) </a> 
+                        {% elif i[13] == 2%} 
+                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned twice)</a>
+                        {% elif i[13] == 3%} 
                             <p>User is blocked</p>
                         {% endif%}  
-                        {% if i.get_is_active() == 1%}
-                            <a class ="select" href="{{url_for('User_BP.block_user', user_id=i.get_user_id())}}"> Block User </a>
+                        {% if i[1] == 1%}
+                            <a class ="select" href="{{url_for('User_BP.block_user', user_id=i[0])}}"> Block User </a>
                         {% else %}
-                            <a class ="select" href="{{url_for('User_BP.unblock_user', user_id=i.get_user_id())}}"> Unblock User </a>
+                            <a class ="select" href="{{url_for('User_BP.unblock_user', user_id=i[0])}}"> Unblock User </a>
                         {% endif%}
-                        <a class ="select" href="{{ url_for('User_BP.edit', user_id=i.get_user_id()) }}"> Edit Profile </a>
+                        <a class ="select" href="{{ url_for('User_BP.edit', user_id=i[0]) }}"> Edit Profile </a>
                 </section>
                 {% endif %}
             {% endfor%}
+            {% else %}
+            {% for i in users %}
+                {% if i[0] != current_user.get_user_id() %}
+                <section class="extend8">
+                    <section class="center"><img class ="profile" src="/static/images/user-pics/{{i[6]}}"></section>
+                    <section class="center"> User ID: {{i[0]}}  </section>
+                    <section class="center"> Active status: {{i[1]}}  </section>
+                    <section class="center"> User type: {{i[2]}}  </section>
+                    <section class="center"> Access level: {{i[3]}}  </section>
+                    <section class="center"> Username: {{i[4]}}  </section>
+                    <section class="center"> Email: {{i[5]}}  </section>
+                    <section class="center"> Phone Number: {{i[8]}}  </section>
+                    <section class="center"> Address: {{i[9]}}  </section>
+                    <section class="center"> Age: {{i[10]}}  </section>
+                    <section class="center"> Pay rate: {{i[11]}}  </section>
+                    <section class="center"> Specialty: {{i[12]}}  </section>
+
+                    
+                    <a class ="select" href="{{url_for('User_BP.delete_user', user_id=i[0])}}"> Delete User </a>
+                        {% if i[13] == 0%} 
+                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User </a> 
+                        {% elif i[13] == 1%} 
+                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned once) </a> 
+                        {% elif i[13] == 2%} 
+                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned twice)</a>
+                        {% elif i[13] == 3%} 
+                            <p>User is blocked</p>
+                        {% endif%}  
+                        {% if i[1] == 1%}
+                            <a class ="select" href="{{url_for('User_BP.block_user', user_id=i[0])}}"> Block User </a>
+                        {% else %}
+                            <a class ="select" href="{{url_for('User_BP.unblock_user', user_id=i[0])}}"> Unblock User </a>
+                        {% endif%}
+                        <a class ="select" href="{{ url_for('User_BP.edit', user_id=i[0]) }}"> Edit Profile </a>
+                </section>
+                {% endif %}
+            {% endfor%}
+            {% endif %}
+            </section>
         </section>
     </form>
     </section>        

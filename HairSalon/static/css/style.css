@@ -59,7 +59,7 @@ li{
     color: white;
     text-decoration: none;
     padding:10px;
-    margin:5px;
+    margin:0px 5px 0px 5px;
     border-radius: 5px;
     font-size: 1.3em;
 }
@@ -78,6 +78,15 @@ h2{
 p{
     font-size: 1.3em;
     margin:10px;
+}
+
+#teacherinfo{
+    background-color: brown;
+    color: white;
+    text-decoration: none;
+    padding:5px;
+    margin:0px 20px 0px 0px;
+    border-radius: 5px;
 }
 
 .extend1{
@@ -128,6 +137,41 @@ p{
     align-items: center;
 }
 
+.extend7{
+    display:flex;
+    justify-content: flex-end;
+    text-decoration: none;
+    padding:5px;
+    margin:5px;
+    border-radius: 5px;
+}
+
+.extend8{
+    display:flex;
+    justify-content: space-around;
+    align-items: center;
+    padding:5px;
+    margin:10px;
+    border-radius: 5px;
+    background-color: rgb(197, 176, 140);
+}
+
+.extend9{
+    display:flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.extend10{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: white;
+    padding:10px;
+    margin:5px;
+}
 
 .button{
     color:white;
@@ -169,7 +213,8 @@ p{
 .center{
     margin:5px;
     display:flex;
-    justify-content: center;
+    justify-content:center;
+    
 }
 
 .list{
@@ -277,14 +322,15 @@ section:has(.web_error){
 }
 
 .select{
-    color:white;
     display:flex;
     justify-content: center;
     background-color:rgba(40, 24, 0, 0.825);
-    margin:10px;
+    margin:2.5px;
+    text-decoration: none;
     padding:10px;
     border-radius: 15px;
-    font-size: 1.2em;
+    font-size: 1em;
+    color: white;
 }
 
 
@@ -298,9 +344,15 @@ section:has(.web_error){
     display: flex;
     flex-direction: row;
 }
+
+.log{
+    border: 2px dotted burlywood;
+    margin: 4px;
+}
+
 /* REACTIVE UI */
 @media only screen and (max-width: 600px) {
-    /* Header */
+    /* Header small screens*/
     header {
         padding: 10px;
         flex-direction: column;
@@ -319,6 +371,7 @@ section:has(.web_error){
         width: 30px;
         height: 30px;
     }
+    
     #user_info {
         width: auto;
         font-size: smaller;
@@ -340,25 +393,30 @@ section:has(.web_error){
     li {
         margin: 5px 0;
     }
-    p{
+    /* p{
         font-size: small;
+    } */
+
+    .extend8{
+        flex-direction: column;
     }
+    
 }
 
 /* Media query for medium screens (e.g., tablets) */
 @media only screen and (min-width: 601px) and (max-width: 1024px) {
     /* Header */
-    header {
+    /* header {
         padding: 15px;
         flex-direction: column;
-    }
+    } */
     h1 {
         font-size: 2em;
     }
-    nav ul {
+    /* nav ul {
         flex-direction: column;
         align-items: center;
-    }
+    } */
     /* Forms */
     .form {
         margin: 20px;
@@ -372,6 +430,10 @@ section:has(.web_error){
     /* Lists */
     ul {
         padding-left: 20px;
+    }
+
+    .extend8{
+        flex-direction: column;
     }
 }
 
@@ -397,4 +459,5 @@ section:has(.web_error){
     ul {
         padding-left: 30px;
     }
+
 }

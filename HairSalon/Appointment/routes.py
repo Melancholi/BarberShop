@@ -3,6 +3,7 @@ from flask import Blueprint, render_template, url_for, redirect, flash,abort
 from HairSalon.Appointment.forms import *
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB.database import db
+from HairSalon.utilities import add_log
 from flask_login import login_user, logout_user, current_user, login_required, LoginManager
 from datetime import datetime
 login_manager = LoginManager()
@@ -114,13 +115,14 @@ def add_appointment():
             flash('Appointment created!', 'success')
             if user_type == 'client' or user_type == 'professional':
                 return redirect(url_for('Appointment_BP.my_appointments'))
-            elif user_type == 'admin_appoint':
+            elif user_type == 'admin_appoint' or user_type == 'super_admin':
+                add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "INSERT", f"Created new appointment")
                 return redirect(url_for('User_BP.admin_appointment'))
             else:
                 return redirect(url_for('Appointment_BP.appointments'))
         flash('Adding appointment failed!', 'error')
         return redirect(url_for('Appointment_BP.add_appointment'))
-    return render_template("add_appointment.html", appointment_form=appointment_form, user_appointments=user_appointments, user_type=user_type)
+    return render_template("add_appointment.html", appointment_form=appointment_form, user_appointments=user_appointments, user_type=user_type, status="normal")
 
 def get_specific_appointment_data(appointment_form,user_type,username):
     """Returns an array containing data about the customer and service provider depending on the user type"""
@@ -170,6 +172,8 @@ def update_appointment(appointment_id):
         db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={appointment_id}")
 
         flash('Appointment updated successfully', 'success')
+        if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_appoint":
+            add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "UPDATE", f"Updated appointment {appointment_id}")
         return redirect(url_for('Appointment_BP.appointment', appointment_id=appointment_id))
     else:
         appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={appointment_id}")[0])
@@ -200,7 +204,8 @@ def delete_appointment(appointment_id):
         flash("Appointment deleted!","success")
         if user_type == 'client' or user_type == 'professional':
                 return redirect(url_for('Appointment_BP.my_appointments'))
-        elif user_type == 'admin_appoint':
+        elif user_type == 'admin_appoint' or user_type == 'super_admin':
+            add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "DELETE", f"Removed appointment {appointment_id}")
             return redirect(url_for('User_BP.admin_appointment'))
         else:
             return redirect(url_for('Appointment_BP.appointments'))
