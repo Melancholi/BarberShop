@@ -112,7 +112,7 @@ def add_appointment():
                 return redirect(url_for('Appointment_BP.my_appointments'))
             elif user_type == 'admin_appoint' or user_type == 'super_admin':
                 add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "INSERT", f"Created new appointment")
-                return redirect(url_for('User_BP.admin_appointment'))
+                return redirect(url_for('Administration_BP.admin_appointment'))
             else:
                 return redirect(url_for('Appointment_BP.appointments'))
         flash('Adding appointment failed!', 'error')
@@ -157,8 +157,8 @@ def update_appointment(appointment_id):
             "DATE_APPOINT": form.date_appoint.data,
             "SLOT": form.slot.data,
             "VENUE": form.venue.data,
-            "CONSUMER_NAME": form.consumer_name.data,
-            "PROVIDER_NAME": form.provider_name.data
+            "CONSUMER_NAME": form.consumer_name.data
+            #"PROVIDER_NAME": form.provider_name.data
         }
 
         db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={appointment_id}")
@@ -203,7 +203,7 @@ def delete_appointment(appointment_id):
             return redirect(url_for('Appointment_BP.my_appointments'))
         elif user_type == 'admin_appoint' or user_type == 'super_admin':
             add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "DELETE", f"Removed appointment {appointment_id}")
-            return redirect(url_for('User_BP.admin_appointment'))
+            return redirect(url_for('Administration_BP.admin_appointment'))
         else:
             return redirect(url_for('Appointment_BP.appointments'))
         
@@ -211,15 +211,30 @@ def delete_appointment(appointment_id):
         flash("Appointment failed to delete!", "error")
         return redirect(url_for("Appointment_BP.appointment",appointment_id=appointment_id))
 
-@Appointment_BP.route("/my-appointments")
+@Appointment_BP.route("/my-appointments", methods=['GET', 'POST'])
 def my_appointments():
     """Function returning home.html"""
+    form = FilterAppointmentForm()
+    if form.validate_on_submit():
+        if form.filter.data == "all":
+            foundAppointmentsTuple = db.get_specific_from_table(
+                "salon_appointment", f"consumer_id = {current_user.get_user_id()} ORDER BY {form.sort.data}")
+            sortedAppointmentslist = []
+            for i in foundAppointmentsTuple:
+                sortedAppointmentslist.append(Appointment(i))
+            return render_template("appointments.html", form=form, appointments=sortedAppointmentslist)
+        else:
+            foundAppointmentsTuple = db.get_specific_from_table(
+                "salon_appointment", f"Status = '{form.filter.data}' AND consumer_id = {current_user.get_user_id()} ORDER BY {form.sort.data}")
+            filteredAppointmentslist = []
+            for i in foundAppointmentsTuple:
+                filteredAppointmentslist.append(Appointment(i))
+            return render_template("appointments.html", form=form, appointments=filteredAppointmentslist)
+        
     appointmentsTuple = db.get_all_from_table("salon_appointment")
     appointmentslist = []
     for i in appointmentsTuple:
         appointmentslist.append(Appointment(i))
-
-    form = FilterAppointmentForm()
 
     myappointmentslist = []
     if current_user.get_user_type() == "client":
