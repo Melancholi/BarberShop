@@ -84,7 +84,7 @@ def add_appointment():
         if appointment_form.date_appoint.data < datetime.today().date():
             flash("Date cannot be before today!","error")
             return redirect(url_for("Appointment_BP.add_appointment"))
-        data = get_specific_appointment_data(appointment_form,user_type,username)
+        data = get_specific_appointment_data_form(appointment_form,user_type,username)
         data_appointment = {
             'STATUS': "Scheduled",
             'APPROVED': 0,
@@ -119,7 +119,7 @@ def add_appointment():
         return redirect(url_for('Appointment_BP.add_appointment'))
     return render_template("add_appointment.html", appointment_form=appointment_form, user_appointments=user_appointments, user_type=user_type, status="normal")
 
-def get_specific_appointment_data(appointment_form,user_type,username):
+def get_specific_appointment_data_form(appointment_form,user_type,username):
     """Returns an array containing data about the customer and service provider depending on the user type"""
     data = []
     if user_type == "professional":
@@ -135,12 +135,29 @@ def get_specific_appointment_data(appointment_form,user_type,username):
     data.append(provider_name)
     return data
     
+def get_specific_appointment_data(appointment,user_type,username):
+    """Returns an array containing data about the customer and service provider depending on the user type"""
+    data = []
+    if user_type == "professional":
+        consumer_name = appointment.get_consumer_name()
+        provider_name = username
+    elif user_type == "super_admin" or user_type == "admin_appoint":
+        consumer_name = appointment.get_consumer_name()
+        provider_name = appointment.get_provider_name()
+    else:
+        consumer_name = username
+        provider_name = appointment.get_provider_name()
+    data.append(consumer_name)
+    data.append(provider_name)
+    return data
+
 @Appointment_BP.route("/appointment/update/<int:appointment_id>",methods=['GET','POST'])
 @login_required
 def update_appointment(appointment_id):
     '''Updates the appointment'''
     form = UpdateForm()
-    
+    user_type = current_user.get_user_type()
+    username = current_user.get_user_name()
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}") == []:
         flash('Appointment not found.', 'error')
         user_type = current_user.get_user_type()
@@ -150,17 +167,23 @@ def update_appointment(appointment_id):
             return redirect(url_for('User_BP.admin_appointment'))
         else:
             return redirect(url_for('Appointment_BP.appointments'))
+    appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={appointment_id}")[0])
     if form.validate_on_submit():
-        
+        import pdb
+        pdb.set_trace()
+        if user_type in ['client','professional']:
+            data = get_specific_appointment_data(appointment,user_type,username)
+        else:
+            data = get_specific_appointment_data_form(form,user_type,username)
         update_data = {
             "STATUS": form.status.data,
             "DATE_APPOINT": form.date_appoint.data,
             "SLOT": form.slot.data,
             "VENUE": form.venue.data,
-            'CONSUMER_ID': db.get_specific_field_from_table("USER_ID","SALON_USER",f"USER_NAME='{form.consumer_name.data}'")[0],
-            'PROVIDER_ID': db.get_specific_field_from_table("USER_ID","SALON_USER",f"USER_NAME='{form.provider_name.data}'")[0],
-            "CONSUMER_NAME": form.consumer_name.data,
-            "PROVIDER_NAME": form.provider_name.data
+            "CONSUMER_NAME": data[0],
+            "PROVIDER_NAME": data[1],
+            'CONSUMER_ID': db.get_specific_field_from_table("USER_ID","SALON_USER",f"USER_NAME='{data[0]}'")[0],
+            'PROVIDER_ID': db.get_specific_field_from_table("USER_ID","SALON_USER",f"USER_NAME='{data[1]}'")[0]
         }
 
         db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={appointment_id}")
@@ -170,14 +193,13 @@ def update_appointment(appointment_id):
             add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "UPDATE", f"Updated appointment {appointment_id}")
         return redirect(url_for('Appointment_BP.appointment', appointment_id=appointment_id))
     else:
-        appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={appointment_id}")[0])
         if appointment:
             form.appointment_id.data = appointment.get_appointment_id()
             form.status.data = appointment.get_status()
             form.date_appoint.data = appointment.get_date_appoint()
             form.slot.data = appointment.get_slot()
             form.venue.data = appointment.get_venue()
-            form.consumer_name.data = appointment.get_consumer_name()
+            form.customer_name.data = appointment.get_consumer_name()
             form.provider_name.data = appointment.get_provider_name()
             
     return render_template('update_appointment.html', form=form)
