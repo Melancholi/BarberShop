@@ -10,9 +10,6 @@
                 <form action="" method="post" enctype="multipart/form-data">
                     <section class="extend3">
                         {{ form.hidden_tag() }}
-                        <!-- do not edit username erase that -->
-                        <p >Username</p>
-                        {{ form.user_name(class=status, placeholder='Edit User Name') }}
                         <p >Email</p>
                         {{ form.email(class=status, placeholder='Edit Email') }}
                         <p >Phone number</p>
@@ -38,11 +35,13 @@
                     {{ pass_form.confirm_new_password(class=status, placeholder='Confirm New Password') }}
                     {{pass_form.submit(class='button')}}
                 </section>
-                </form>                    
+                </form>        
+                {% if current_user.get_user_type() != "super_admin" %}            
                 <h2> Delete Account </h2>
                 <section class="extend3">
                     <a class ="select delete" href="{{url_for('User_BP.delete_user', user_id=id)}}"> Delete User </a>
                 </section>
+                {%endif%}
             </section>     
         </section>
     </section>
