@@ -3,16 +3,13 @@ import oracledb
 from HairSalon.OracleDB.db_config import user, psw, host,sn
 
 class Database:
-    def __init__(self, autocommit=True):
+    def __init__(self):
         # self.__connection = self.__connect()
         # self.__connection.autocommit = autocommit
         pass
 
     def __connect(self):
         return oracledb.connect(user=user, password=psw,host=host,service_name=sn)
-    
-    # def  db_conn (self): 
-    #     return self.__connection
 
     def __run_file(self, file_path):
         statement_parts = []
@@ -81,7 +78,6 @@ class Database:
     def get_specific_from_table (self, table, condition):
         '''Returns records which match a condition from the provided table'''
         try:
-            # with self.db_conn():
             with self.__connect() as conn:
                 with conn.cursor() as cursor:
                     qry=f"SELECT * FROM {table} WHERE {condition}"
@@ -94,7 +90,6 @@ class Database:
     def get_specific_field_from_table(self,field,table,condition):
         '''Returns fields which match a condition from the provided table'''
         try:
-            # with self.db_conn():
             with self.__connect() as conn:
                 with conn.cursor() as cursor:
                     qry=f"SELECT {field} FROM {table} WHERE {condition}"
@@ -106,7 +101,6 @@ class Database:
     def sort_table (self, table, condition):
         '''Returns records from a table sorted by a specified condition'''
         try:
-            # with self.db_conn():
             with self.__connect() as conn:
                 with conn.cursor() as cursor:
                     qry=f"SELECT * FROM {table} ORDER BY {condition}"
@@ -118,7 +112,6 @@ class Database:
 
     def add_specific_to_table(self,table,data):
         try:
-            # with self.db_conn():
             with self.__connect() as conn:
                 with conn.cursor() as cursor:
                     columns = ', '.join(data.keys())
@@ -133,7 +126,6 @@ class Database:
             
     def update_specific_to_table(self, table, update_data, condition):
         try:
-            # with self.db_conn():
             with self.__connect() as conn:
                 with conn.cursor() as cursor:
                     columns = ', '.join([f"{key} = :{key}" for key in update_data.keys()])
@@ -146,7 +138,6 @@ class Database:
             
     def delete_specific_from_table(self,table,condition):
         try:
-            # with self.db_conn():
             with self.__connect() as conn:
                 with conn.cursor() as cursor:
                     qry =f"DELETE FROM {table} WHERE {condition}"
@@ -155,12 +146,7 @@ class Database:
         except oracledb.Error as err:
             print(err)
 
-# ----------------------                   
-# ----------------------------
-#  1.	Create two global variables:
-# •	an instance of Database class that you call db.
 db = Database()
-# 2.	Call run_sql_script on database.sql  if the script (database.py) is run in isolation.
 if __name__ == '__main__':
     db.run_sql_script("database.sql")
     db.close()
