@@ -1,3 +1,124 @@
-from flask import Blueprint, render_template 
+from flask import Blueprint, render_template, url_for, redirect, flash, request, abort
+from HairSalon.Users.forms import EditForm, UpdatePasswordForm
+from HairSalon.OracleDB.database import db
+from flask_login import logout_user, current_user, login_required
+from HairSalon.utilities import add_log, save_file
+from HairSalon.Users.User import User
+from HairSalon.Appointment.appointment import Appointment
+import pdb
 
-Administration_BP = Blueprint("Administration_BP",__name__,url_prefix="/administration")
+Administration_BP = Blueprint("Administration_BP",__name__,url_prefix="/administration",template_folder="templates")
+
+@Administration_BP.route("/admin_user/<int:user_id>", methods=['GET','POST'])
+@login_required
+def admin_user(user_id):
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
+        abort(404)
+    usersTuple = db.get_all_from_table("SALON_USER")
+    user = db.get_specific_from_table("salon_user",f"USER_ID='{user_id}'")
+    return render_template("admin_user.html", user = User(user[0][4]), users = usersTuple, user_id = user_id, status="normal")
+
+@Administration_BP.route("/warn_user/<int:user_id>", methods=['GET','POST'])
+@login_required
+def warn_user(user_id):
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
+        abort(404)
+
+    
+    
+    existing_username = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")[0][4]
+    existing_user = User(existing_username)
+    warninglevel = existing_user.get_warning_level()
+    data = {
+                'WARNING_LEVEL': warninglevel+1
+            }
+    db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Warned user {user_id}: current warnings {warninglevel + 1}")
+    if warninglevel+1 == 3:
+        return redirect(url_for('Administration_BP.block_user', user_id=user_id))
+    return redirect(url_for('Administration_BP.admin_user', user_id = user_id))  
+
+
+@Administration_BP.route("/block_user/<int:user_id>", methods=['GET','POST'])
+@login_required
+def block_user(user_id):
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
+        abort(404)
+    data = {
+                'IS_ACTIVE': "0"
+            }
+    db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Blocked user {user_id}")
+    return redirect(url_for('Administration_BP.admin_user', user_id = user_id)) 
+
+
+@Administration_BP.route("/unblock_user/<int:user_id>", methods=['GET','POST'])
+@login_required
+def unblock_user(user_id):
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
+        abort(404)
+    data = {
+                'IS_ACTIVE': "1"
+            }
+    db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
+    add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Unblocked user {user_id}")
+    data1 = {
+            'WARNING_LEVEL': "0"
+        }
+    db.update_specific_to_table("salon_user",data1, f"USER_ID='{user_id}'")
+    return redirect(url_for('Administration_BP.admin_user', user_id = user_id)) 
+
+
+@Administration_BP.route("/admin_appoint/", methods=['GET','POST'])
+@login_required
+def admin_appointment():
+    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":
+        abort(404)
+    appointmentData = db.get_all_from_table("SALON_APPOINTMENT")
+    appointments = []
+    for appointment in appointmentData:
+        appointments.append(Appointment(appointment))
+    return render_template("admin_appoint.html", appointments = appointments, status="normal")
+
+@Administration_BP.route("/update_appointment/<int:appointment_id>", methods=['GET','POST'])
+@login_required
+def update_appointment(appointment_id):
+    
+    return redirect(url_for("Appointment_BP.update_appointment",appointment_id=appointment_id))
+
+@Administration_BP.route("/delete_appointment/<int:appointment_id>", methods=['GET','POST'])
+@login_required
+def delete_appointment(appointment_id):
+    '''After verification , deletes the appointment and related data'''
+    appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")[0])
+    if appointment==None:
+        return abort(404)
+    
+    #Deletes child rows before deleting parent data
+    db.delete_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={appointment_id}")
+    db.delete_specific_from_table("SALON_REPORT",f"APPOINTMENT_ID={appointment_id}")
+    db.delete_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")
+    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}") == []:
+        flash("Appointment deleted!","success")
+        return redirect(url_for("Administration_BP.admin_appointment"))
+    else:
+        flash("Appointment failed to delete!", "error")
+        return redirect(url_for("Administration_BP.admin_appointment"))
+
+@Administration_BP.route("/super_admin")
+@login_required
+def super_admin():
+    return render_template('super_admin.html')
+
+@Administration_BP.route("/logs")
+@login_required
+def all_logs():
+    if current_user.get_user_type() != "super_admin":
+        abort(404)
+    logs = db.sort_table("LOG_TABLE", "LogId DESC")
+    return render_template("all_logs.html", logs=logs)

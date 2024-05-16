@@ -30,18 +30,18 @@
                     
                     <a class ="select" href="{{url_for('User_BP.delete_user', user_id=i[0])}}"> Delete User </a>
                         {% if i[13] == 0%} 
-                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User </a> 
+                            <a class ="select" href="{{url_for('Administration_BP.warn_user', user_id=i[0])}}"> Warn User </a> 
                         {% elif i[13] == 1%} 
-                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned once) </a> 
+                            <a class ="select" href="{{url_for('Administration_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned once) </a> 
                         {% elif i[13] == 2%} 
-                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned twice)</a>
+                            <a class ="select" href="{{url_for('Administration_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned twice)</a>
                         {% elif i[13] == 3%} 
                             <p>User is blocked</p>
                         {% endif%}  
                         {% if i[1] == 1%}
-                            <a class ="select" href="{{url_for('User_BP.block_user', user_id=i[0])}}"> Block User </a>
+                            <a class ="select" href="{{url_for('Administration_BP.block_user', user_id=i[0])}}"> Block User </a>
                         {% else %}
-                            <a class ="select" href="{{url_for('User_BP.unblock_user', user_id=i[0])}}"> Unblock User </a>
+                            <a class ="select" href="{{url_for('Administration_BP.unblock_user', user_id=i[0])}}"> Unblock User </a>
                         {% endif%}
                         <a class ="select" href="{{ url_for('User_BP.edit', user_id=i[0]) }}"> Edit Profile </a>
                 </section>
@@ -67,18 +67,18 @@
                     
                     <a class ="select" href="{{url_for('User_BP.delete_user', user_id=i[0])}}"> Delete User </a>
                         {% if i[13] == 0%} 
-                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User </a> 
+                            <a class ="select" href="{{url_for('Administration_BP.warn_user', user_id=i[0])}}"> Warn User </a> 
                         {% elif i[13] == 1%} 
-                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned once) </a> 
+                            <a class ="select" href="{{url_for('Administration_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned once) </a> 
                         {% elif i[13] == 2%} 
-                            <a class ="select" href="{{url_for('User_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned twice)</a>
+                            <a class ="select" href="{{url_for('Administration_BP.warn_user', user_id=i[0])}}"> Warn User <br> (Warned twice)</a>
                         {% elif i[13] == 3%} 
                             <p>User is blocked</p>
                         {% endif%}  
                         {% if i[1] == 1%}
-                            <a class ="select" href="{{url_for('User_BP.block_user', user_id=i[0])}}"> Block User </a>
+                            <a class ="select" href="{{url_for('Administration_BP.block_user', user_id=i[0])}}"> Block User </a>
                         {% else %}
-                            <a class ="select" href="{{url_for('User_BP.unblock_user', user_id=i[0])}}"> Unblock User </a>
+                            <a class ="select" href="{{url_for('Administration_BP.unblock_user', user_id=i[0])}}"> Unblock User </a>
                         {% endif%}
                         <a class ="select" href="{{ url_for('User_BP.edit', user_id=i[0]) }}"> Edit Profile </a>
                 </section>

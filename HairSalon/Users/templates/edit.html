@@ -28,7 +28,7 @@
                 <form action="" method="post">
                 <section class="extend3">
                     {{ form.hidden_tag() }}
-                    {% if current_user.get_user_type() != "admin_user" %}
+                    {% if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" %}
                     {{ pass_form.password(class=status, placeholder='Enter Current Password') }}
                     {%endif%}
                     {{ pass_form.new_password(class=status, placeholder='Enter New Password') }}

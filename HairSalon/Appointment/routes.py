@@ -117,7 +117,7 @@ def add_appointment():
                 return redirect(url_for('Appointment_BP.my_appointments'))
             elif user_type == 'admin_appoint' or user_type == 'super_admin':
                 add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "INSERT", f"Created new appointment")
-                return redirect(url_for('User_BP.admin_appointment'))
+                return redirect(url_for('Administration_BP.admin_appointment'))
             else:
                 return redirect(url_for('Appointment_BP.appointments'))
         flash('Adding appointment failed!', 'error')
@@ -206,7 +206,7 @@ def delete_appointment(appointment_id):
                 return redirect(url_for('Appointment_BP.my_appointments'))
         elif user_type == 'admin_appoint' or user_type == 'super_admin':
             add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "DELETE", f"Removed appointment {appointment_id}")
-            return redirect(url_for('User_BP.admin_appointment'))
+            return redirect(url_for('Administration_BP.admin_appointment'))
         else:
             return redirect(url_for('Appointment_BP.appointments'))
     else:
