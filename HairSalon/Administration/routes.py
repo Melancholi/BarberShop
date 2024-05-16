@@ -1,9 +1,8 @@
 from flask import Blueprint, render_template, url_for, redirect, flash, request, abort
 from HairSalon.Administration.forms import FilterUserForm
-from HairSalon.Users.forms import EditForm, UpdatePasswordForm
 from HairSalon.OracleDB.database import db
-from flask_login import logout_user, current_user, login_required
-from HairSalon.utilities import add_log, save_file
+from flask_login import current_user, login_required
+from HairSalon.utilities import add_log
 from HairSalon.Users.User import User
 from HairSalon.Appointment.appointment import Appointment
 import pdb
@@ -39,7 +38,8 @@ def admin_user(user_id):
 @Administration_BP.route("/warn_user/<int:user_id>", methods=['GET','POST'])
 @login_required
 def warn_user(user_id):
-    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    """Function responsible for adding a warning for a given user"""
+    # If the user isn't admin user or super admin aborts
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(403)
 
@@ -51,6 +51,7 @@ def warn_user(user_id):
             }
     db.update_specific_to_table("salon_user",data, f"USER_ID='{user_id}'")
     add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Warned user {user_id}: current warnings {warninglevel + 1}")
+    # If the user is warned 3 times blocks them
     if warninglevel+1 == 3:
         return redirect(url_for('Administration_BP.block_user', user_id=user_id))
     return redirect(url_for('Administration_BP.admin_user', user_id = user_id))  
@@ -59,7 +60,8 @@ def warn_user(user_id):
 @Administration_BP.route("/block_user/<int:user_id>", methods=['GET','POST'])
 @login_required
 def block_user(user_id):
-    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    """Function responsible for blocking a user by making them inactive"""
+    # If the user isn't admin user or super admin aborts
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(403)
     data = {
@@ -73,7 +75,8 @@ def block_user(user_id):
 @Administration_BP.route("/unblock_user/<int:user_id>", methods=['GET','POST'])
 @login_required
 def unblock_user(user_id):
-    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    """Function that allows admin to make a user active again after they've been blocked (also resets warnings to 0)"""
+    # If the user isn't admin user or super admin aborts
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin":
         abort(403)
     data = {
@@ -91,7 +94,9 @@ def unblock_user(user_id):
 @Administration_BP.route("/admin_appoint/", methods=['GET','POST'])
 @login_required
 def admin_appointment():
-    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    """Function which shows a list of all appointments and things admin appoint can do, 
+    such as add/edit/delete appointments and reports"""
+    # If the user isn't admin appoint or super admin aborts
     if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":
         abort(403)
     appointmentData = db.get_all_from_table("SALON_APPOINTMENT")
@@ -103,6 +108,8 @@ def admin_appointment():
 @Administration_BP.route("/update_appointment/<int:appointment_id>", methods=['GET','POST'])
 @login_required
 def update_appointment(appointment_id):
+    '''Redirects to the update appointment screen'''
+    # If the user isn't admin appoint or super admin aborts
     if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":
         abort(403)
     return redirect(url_for("Appointment_BP.update_appointment",appointment_id=appointment_id))
@@ -111,8 +118,10 @@ def update_appointment(appointment_id):
 @login_required
 def delete_appointment(appointment_id):
     '''After verification , deletes the appointment and related data'''
+    # If the user isn't admin appoint or super admin aborts
     if current_user.get_user_type() != "admin_appoint" and current_user.get_user_type() != "super_admin":
         abort(403)
+    # Checks that the appointment exists 
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")==[]:
         flash('Appointment not found','error')
         return redirect(url_for('Administration_BP.admin_appointment'))
@@ -131,11 +140,14 @@ def delete_appointment(appointment_id):
 @Administration_BP.route("/super_admin")
 @login_required
 def super_admin():
+    '''Displays features super admin has access to (admin user, admin appoint, and viewing logs)'''
     return render_template('super_admin.html')
 
 @Administration_BP.route("/logs")
 @login_required
 def all_logs():
+    '''Displays a list of all logs for super admin to view'''
+    # If the user isn't super admin aborts
     if current_user.get_user_type() != "super_admin":
         abort(403)
     logs = db.sort_table("LOG_TABLE", "LogId DESC")
