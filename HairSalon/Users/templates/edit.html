@@ -1,4 +1,7 @@
 {% extends 'base.html' %}
+{% block javascript %}
+<script src="{{url_for('static', filename='js/confirmDelete.js')}}" ></script>
+{% endblock javascript%}
 {% block content %}
     <section class="extend1">
         <section class="extend2">
@@ -28,7 +31,7 @@
                 <form action="" method="post">
                 <section class="extend3">
                     {{ form.hidden_tag() }}
-                    {% if current_user.get_user_type() != "admin_user" %}
+                    {% if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" %}
                     {{ pass_form.password(class=status, placeholder='Enter Current Password') }}
                     {%endif%}
                     {{ pass_form.new_password(class=status, placeholder='Enter New Password') }}
@@ -38,7 +41,7 @@
                 </form>                    
                 <h2> Delete Account </h2>
                 <section class="extend3">
-                    <a class ="select" href="{{url_for('User_BP.delete_user', user_id=id)}}"> Delete your Account </a>
+                    <a class ="select delete" href="{{url_for('User_BP.delete_user', user_id=id)}}"> Delete User </a>
                 </section>
             </section>     
         </section>
