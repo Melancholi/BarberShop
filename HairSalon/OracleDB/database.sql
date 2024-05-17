@@ -28,13 +28,6 @@ CREATE TABLE SALON_USER (
 -- >>> gen_pw('13') 
 -- '$2b$12$q69QDA9zTxE3z1alMe4Nzuk2i6h4RP6TFkhriRm1vjwurnMApdg9i'
 
--------------- Owners ------------------
-INSERT INTO SALON_USER(user_type,access_level, user_name, email, password, SPECIALTY )
-      VALUES('owner',3,'Youry','youry123@gmail.com','$2b$12$q69QDA9zTxE3z1alMe4Nzuk2i6h4RP6TFkhriRm1vjwurnMApdg9i','Coder');
-INSERT INTO SALON_USER(user_type,access_level, user_name, email, password, SPECIALTY )
-      VALUES('owner',3,'Kenny','kenny@gmail.com','$2b$12$q69QDA9zTxE3z1alMe4Nzuk2i6h4RP6TFkhriRm1vjwurnMApdg9i','Coder');
-INSERT INTO SALON_USER(user_type,access_level, user_name, email, password, SPECIALTY )
-      VALUES('owner',3,'Mitchell','mitchell@gmail.com','$2b$12$q69QDA9zTxE3z1alMe4Nzuk2i6h4RP6TFkhriRm1vjwurnMApdg9i','Coder');
 --------------  admins -----------------
 INSERT INTO SALON_USER ( user_type ,access_level , user_name   ,email ,  password, phone_number, address, age )
       VALUES ('super_admin',3,'nasr','nasrs@email.com',  '$2b$12$gqsQ8F1vZRxuRj.k2PM57eL/NA.Y/b6FxJ0SfihztJdlcPw7q2E9G', '514-1234567', 'addr1', 50 ); 
@@ -108,13 +101,13 @@ CONSTRAINT salon_provider_fk FOREIGN KEY (provider_id) REFERENCES SALON_USER(use
 
    
 INSERT INTO SALON_APPOINTMENT (status ,slot ,venue ,consumer_id  ,provider_id,  consumer_name, provider_name)  VALUES 
-('Scheduled', '10-11', 'room1', 7, 13, 'client1', 'employee1');
+('Scheduled', '10-11', 'room1', 4, 10, 'client1', 'employee1');
 INSERT INTO SALON_APPOINTMENT (status ,slot ,venue ,consumer_id  ,provider_id,  consumer_name, provider_name)  VALUES 
-('Completed', '9-10', 'room2', 7, 15, 'client1', 'employee3');
+('Completed', '9-10', 'room2', 4, 12, 'client1', 'employee3');
 INSERT INTO SALON_APPOINTMENT (status ,slot ,venue ,consumer_id  ,provider_id,  consumer_name, provider_name) VALUES  
-('Completed', '13-14', 'chair1', 8,14, 'client2', 'employee2');
+('Completed', '13-14', 'chair1', 5,11, 'client2', 'employee2');
 INSERT INTO SALON_APPOINTMENT (status ,slot ,venue ,consumer_id  ,provider_id,  consumer_name, provider_name) VALUES  
-('Cancelled', '13-14', 'chair2', 9,15, 'client3', 'employee3' );
+('Cancelled', '13-14', 'chair2', 6,12, 'client3', 'employee3' );
 
  
 -- -------------------------------------------------

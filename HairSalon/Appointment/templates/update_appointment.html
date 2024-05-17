@@ -17,13 +17,12 @@
                 {{ form.slot(class="normal") }}
                 <p>Venue</p>
                 {{ form.venue(class="normal") }}
-                
-                {% if current_user.get_user_type() == "client"%}
-                    <p>Consumer Name</p>
-                    {{ form.consumer_name(class="normal",readonly=true) }}
+                {% if current_user.get_user_type() in ['client','professional'] %}
+                    <p>Provider Name</p> <input type="text" class="normal" readonly value="{{ form.provider_name.data }}"/>
+                    <p>Consumer Name</p> <input type="text" class="normal" readonly value="{{ form.customer_name.data }}"/>
                 {% elif current_user.get_user_type() == "admin_appoint" or current_user.get_user_type() == "super_admin"%}
                     <p>Provider Name</p> {{ form.provider_name(class="normal") }}
-                    <p>Consumer Name</p> {{ form.consumer_name(class="normal",readonly=true) }}
+                    <p>Consumer Name</p> {{ form.customer_name(class="normal",readonly=true) }}
                 {% endif %}
                     <button type="submit" class="button">Update Appointment</button>
             </section>
@@ -32,50 +31,3 @@
     </section>
 </section>
 {% endblock content %}
-
-
-
-
-<section class="extend1">
-    <section class="extend2">
-        <section class="extend5">
-            <h2>Edit General Profile</h2>
-            <form action="" method="post" enctype="multipart/form-data">
-                <section class="extend3">
-                    {{ form.hidden_tag() }}
-                    <!-- do not edit username erase that -->
-                    <p >Username</p>
-                    {{ form.user_name(class=status, placeholder='Edit User Name') }}
-                    <p >Email</p>
-                    {{ form.email(class=status, placeholder='Edit Email') }}
-                    <p >Phone number</p>
-                    {{ form.phone_number(class=status, placeholder='Enter Phone Number') }}
-                    <p >Address</p>
-                    {{ form.address(class=status, placeholder='Edit Address') }}
-                    <p >Age</p>
-                    {{ form.age(class=status, placeholder='Edit Age') }}
-                    <p> Image</p>
-                    {{ form.profile_image(class=status, placeholder='Edit Age') }}
-
-                    {{form.submit(class='button')}} 
-                </section>
-            </form>
-            <h2>Edit Password</h2>
-            <form action="" method="post">
-            <section class="extend3">
-                {{ form.hidden_tag() }}
-                {% if current_user.get_user_type() != "admin_user" %}
-                {{ pass_form.password(class=status, placeholder='Enter Current Password') }}
-                {%endif%}
-                {{ pass_form.new_password(class=status, placeholder='Enter New Password') }}
-                {{ pass_form.confirm_new_password(class=status, placeholder='Confirm New Password') }}
-                {{pass_form.submit(class='button')}}
-            </section>
-            </form>                    
-            <h2> Delete Account </h2>
-            <section class="extend3">
-                <a class ="select" href="{{url_for('User_BP.delete_user', user_id=id)}}"> Delete your Account </a>
-            </section>
-        </section>     
-    </section>
-</section>

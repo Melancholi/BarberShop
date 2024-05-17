@@ -60,6 +60,7 @@ def get_all_customers():
     return customers
 
 def add_log( admin_id, changed_table, action, description):
+    '''Takes the necessary info and adds a log to the db'''
     data = {
         'AdminId': admin_id,
         'TableChanged': changed_table,

@@ -27,6 +27,6 @@ class UpdateForm(FlaskForm):
     date_appoint = DateField('Appointment Date', validators=[Optional()])
     slot = SelectField('Slot', choices=make_slots(), validators=[Optional()])
     venue = SelectField('Venue', choices=[(venue) for venue in venues], validators=[Optional()])
-    consumer_name = SelectField('Consumer Name',choices=[customer.get_user_name() for customer in get_all_customers()], validators=[Optional()])
+    customer_name = SelectField('Consumer Name',choices=[customer.get_user_name() for customer in get_all_customers()], validators=[Optional()])
     provider_name = SelectField('Provider Name',choices=[provider.get_user_name() for provider in get_all_providers()], validators=[Optional(), Length(min=1, max=100)])
     submit = SubmitField('Update Appointment')
