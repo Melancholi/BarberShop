@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, url_for, redirect, flash, request, abort
+from markupsafe import escape
 from HairSalon.Users.forms import LoginForm, RegisterForm, EditForm, UpdatePasswordForm, AdminRegisterForm
 from HairSalon.OracleDB.database import db
 from flask_login import login_user, logout_user, current_user, login_required
@@ -110,10 +111,12 @@ def logout():
 @login_required
 def edit(user_id):
     """Function returning login.html"""
-    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
+    safe_id = int(escape(user_id))
+    
+    if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != safe_id:
         abort(403)
 
-    existing_data = db.get_specific_from_table("SALON_USER",f"USER_ID={user_id}")
+    existing_data = db.get_specific_from_table("SALON_USER",f"USER_ID={safe_id}")
     if existing_data == []:
         flash('This user does not exist','error')
         return redirect(url_for('Main_BP.home'))
@@ -165,6 +168,7 @@ def edit(user_id):
                 }
                 db.update_specific_to_table('SALON_USER', data, f"USER_ID = {existing_user.get_user_id()}")
                 flash('Updated Password successfully!', 'success')
+                add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Updated user {existing_user.get_user_id()}'s password")
                 return redirect(url_for('Administration_BP.admin_user', user_id=current_user.get_user_id()))
             else:
                 if check_password(existing_user.get_password(),pass_form.password.data):
@@ -174,33 +178,33 @@ def edit(user_id):
                     }
                     db.update_specific_to_table('SALON_USER', data, f"USER_ID = {existing_user.get_user_id()}")
                     flash('Updated Password successfully!', 'success')
-                    if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_user":
-                        add_log(current_user.get_user_id(), "SALON_USER", "UPDATE", f"Updated user {existing_user.get_user_id()}'s password")
                     return redirect(url_for('User_BP.edit', user_id=existing_user.get_user_id()))
                 else: 
                     flash('Invalid Current Password!', 'error')
                     return redirect(url_for('User_BP.edit', user_id=existing_user.get_user_id()))
         flash('Update Password failed! INVALID FIELD', 'error')
         
-    return render_template("edit.html", form=form, pass_form=pass_form, id=user_id, status="normal")
+    return render_template("edit.html", form=form, pass_form=pass_form, id=safe_id, status="normal")
 
 @User_BP.route("/delete_user/<int:user_id>", methods=['GET','POST'])
 @login_required
 def delete_user(user_id):
     """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    safe_id = int(escape(user_id))
+
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
         abort(403)
-    db.delete_specific_from_table("salon_user",f"USER_ID='{user_id}'")
+    db.delete_specific_from_table("salon_user",f"USER_ID='{safe_id}'")
     flash('Removed user successfully!', 'success')
     if current_user.get_user_type() == "client" or current_user.get_user_type() == "professional":
         logout_user()
         return redirect(url_for('Main_BP.home'))
-    elif current_user.get_user_id() == user_id:
+    elif current_user.get_user_id() == safe_id:
         add_log(current_user.get_user_id(), "SALON_USER", "DELETE", f"Deleted own account")
         logout_user()
         return redirect(url_for('Main_BP.home'))
     else:
-        add_log(current_user.get_user_id(), "SALON_USER", "DELETE", f"Removed user {user_id}")
+        add_log(current_user.get_user_id(), "SALON_USER", "DELETE", f"Removed user {safe_id}")
     return redirect(url_for('Administration_BP.admin_user', user_id = current_user.get_user_id())) 
 
 @User_BP.errorhandler(404)

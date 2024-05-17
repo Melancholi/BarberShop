@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, url_for, redirect, flash, request
+from markupsafe import escape
 from HairSalon.Report.forms import *
 from HairSalon.Report.report import Report
 from HairSalon.Appointment.appointment import Appointment
@@ -14,7 +15,9 @@ Report_BP = Blueprint("Report_BP",__name__,url_prefix="/",template_folder="templ
 @login_required 
 def AddReport(appointment_id):
     """Function that adds a report to a perticular appointment"""
-    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")==[]:
+    safe_id = int(escape(appointment_id))
+
+    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:
         flash('Appointment not found','error')
         if current_user.get_user_type() == 'client' or current_user.get_user_type() == 'professional':
             return redirect(url_for('Appointment_BP.my_appointments'))
@@ -26,7 +29,7 @@ def AddReport(appointment_id):
     if request.method == 'POST':
         if form.validate_on_submit():
             data = {
-                "appointment_id" : appointment_id,
+                "appointment_id" : safe_id,
                 "status" : form.status.data,
                 "date_report" : form.date_report.data,
                 "feedback_client" : form.feedback.data
@@ -34,10 +37,10 @@ def AddReport(appointment_id):
             db.add_specific_to_table("salon_report", data)
             flash('Report added successfully!','success')
             if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_appoint":
-                add_log(current_user.get_user_id(), "SALON_REPORT", "INSERT", f"Added report for appointment {appointment_id}")
-            return redirect(url_for('Report_BP.AddReport', appointment_id = appointment_id))
+                add_log(current_user.get_user_id(), "SALON_REPORT", "INSERT", f"Added report for appointment {safe_id}")
+            return redirect(url_for('Report_BP.AddReport', appointment_id = safe_id))
 
-    return render_template('addreports.html', form = form, status="normal", id = appointment_id, form_type="add")
+    return render_template('addreports.html', form = form, status="normal", id = safe_id, form_type="add")
 
 @Report_BP.route("/MyReport")
 @login_required 
@@ -78,7 +81,9 @@ def MyReport():
 @login_required 
 def ReplyReports(appointment_id):
     """Function that adds a report to a perticular appointment"""
-    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")==[]:
+    safe_id = int(escape(appointment_id))
+
+    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:
         flash('Appointment not found','error')
         if current_user.get_user_type() == 'client' or current_user.get_user_type() == 'professional':
             return redirect(url_for('Appointment_BP.my_appointments'))
@@ -101,7 +106,7 @@ def ReplyReports(appointment_id):
                 if report.get_appointment_id() == k.get_appointment_id():
                     reportlist.append(report)
         else:
-            if report.get_appointment_id() == appointment_id:
+            if report.get_appointment_id() == safe_id:
                 reportlist.append(report)
 
     return render_template('addreports.html', status="normal", reports = reportlist, form = form,form_type="reply")
@@ -110,7 +115,9 @@ def ReplyReports(appointment_id):
 @login_required 
 def ReplyReport(report_id):
     """Function that adds a reply report to a perticular appointment"""
-    if db.get_specific_from_table("SALON_REPORT",f"REPORT_ID={report_id}")==[]:
+    safe_id = int(escape(report_id))
+
+    if db.get_specific_from_table("SALON_REPORT",f"REPORT_ID={safe_id}")==[]:
         flash('Report not found','error')
         if current_user.get_user_type() == 'client' or current_user.get_user_type() == 'professional':
             return redirect(url_for('Appointment_BP.my_appointments'))
@@ -126,20 +133,21 @@ def ReplyReport(report_id):
                 "date_report" : form.date_report.data,
                 "feedback_professional" : form.feedback.data
             }
-            db.update_specific_to_table("salon_report", data, f"report_id = {report_id}")
+            db.update_specific_to_table("salon_report", data, f"report_id = {safe_id}")
             flash('Report added successfully!','success')
             if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_appoint":
-                add_log(current_user.get_user_id(), "SALON_REPORT", "UPDATE", f"Added pro feedback to report {report_id}")
+                add_log(current_user.get_user_id(), "SALON_REPORT", "UPDATE", f"Added pro feedback to report {safe_id}")
                 return redirect(url_for('Administration_BP.admin_appointment'))
             return redirect(url_for('Administration_BP.my_appointments'))
-    return render_template('respondreport.html', form = form, report_id = report_id)
+    return render_template('respondreport.html', form = form, report_id = safe_id)
 
 @Report_BP.route("/EditReports/<int:appointment_id>", methods=['GET'])
 @login_required 
 def EditReports(appointment_id):
     """Function that lists all reports the user can edit"""
-    
-    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")==[]:
+    safe_id = int(escape(appointment_id))
+
+    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:
         flash('Appointment not found','error')
         if current_user.get_user_type() == 'client' or current_user.get_user_type() == 'professional':
             return redirect(url_for('Appointment_BP.my_appointments'))
@@ -150,26 +158,26 @@ def EditReports(appointment_id):
         
     reportlist = []
     if current_user.get_user_type() == "client":
-        appointments = db.get_specific_from_table("SALON_APPOINTMENT", f"appointment_id = {appointment_id} AND consumer_id = {current_user.get_user_id()}")
+        appointments = db.get_specific_from_table("SALON_APPOINTMENT", f"appointment_id = {safe_id} AND consumer_id = {current_user.get_user_id()}")
         if appointments:
-            reports = db.get_specific_from_table("SALON_REPORT", f"appointment_id = {appointment_id}")
+            reports = db.get_specific_from_table("SALON_REPORT", f"appointment_id = {safe_id}")
             for report in reports:
                 reportlist.append(Report(report))
     elif current_user.get_user_type() == "professional":
-        appointments = db.get_specific_from_table("SALON_APPOINTMENT", f"appointment_id = {appointment_id} AND provider_id = {current_user.get_user_id()}")
+        appointments = db.get_specific_from_table("SALON_APPOINTMENT", f"appointment_id = {safe_id} AND provider_id = {current_user.get_user_id()}")
         if appointments:
-            reports = db.get_specific_from_table("SALON_REPORT", f"appointment_id = {appointment_id}")
+            reports = db.get_specific_from_table("SALON_REPORT", f"appointment_id = {safe_id}")
             for report in reports:
                 reportlist.append(Report(report))
     elif current_user.get_user_type() in ["admin_appoint", "super_admin"]:
-        [reportlist.append(Report(report)) for report in db.get_specific_from_table("SALON_REPORT", f"appointment_id = {appointment_id}")]
+        [reportlist.append(Report(report)) for report in db.get_specific_from_table("SALON_REPORT", f"appointment_id = {safe_id}")]
     
     return render_template('editreports.html', reportlist=reportlist)
 
 @Report_BP.route("/EditReport/<int:report_id>", methods=['GET','POST'])
 @login_required
 def EditReport(report_id):
-    """Function that allows editing of a specific report"""
+    """Function that allows editing of a report"""
     if db.get_specific_from_table("salon_report", f"report_id = {report_id}") == []:
         flash('Report not found.', 'error')
         if current_user.get_user_type() == 'client' or current_user.get_user_type() == 'professional':
@@ -179,7 +187,7 @@ def EditReport(report_id):
         else:
             return redirect(url_for('Appointment_BP.appointments'))
     else:
-        report = Report(db.get_specific_from_table("salon_report", f"report_id = {report_id}")[0])
+        report = Report(db.get_specific_from_table("salon_report", f"report_id = {safe_id}")[0])
     form = UpdateReportForm()
 
     if request.method == 'POST':
@@ -190,10 +198,10 @@ def EditReport(report_id):
                 "feedback_client" : form.client_feedback.data,
                 "feedback_professional" : form.provider_feedback.data
             }
-            db.update_specific_to_table("salon_report", data, f"report_id = {report_id}")
+            db.update_specific_to_table("salon_report", data, f"report_id = {safe_id}")
             flash('Report updated successfully!','success')
             if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_appoint":
-                add_log(current_user.get_user_id(), "SALON_REPORT", "UPDATE", f"Updated report {report_id}")
+                add_log(current_user.get_user_id(), "SALON_REPORT", "UPDATE", f"Updated report {safe_id}")
             return redirect(url_for('Report_BP.EditReports', appointment_id=report.get_appointment_id()))
 
     form.status.data = report.get_status()
