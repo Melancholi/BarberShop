@@ -10,7 +10,7 @@ class AddReportForm(FlaskForm):
     submit = SubmitField('Add Report')
 
 class ReplyReportForm(FlaskForm):
-    """Class to reply to Report"""
+    """Class to add reply Report"""
     date_report = DateField('Report Date', default=datetime.today(),validators=[DataRequired()])
     feedback = StringField('Feedback', validators=[Length(max=500)])
     submit = SubmitField('Reply')

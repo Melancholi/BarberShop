@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% block javascript %}
             <script src="{{url_for('static', filename='js/register.js')}}" ></script>
+            <script src="{{url_for('static', filename='js/validateRegister.js')}}" ></script>
 {% endblock javascript %}
 {% block content %}
     <section class="extend1">
@@ -10,16 +11,33 @@
                 <form class="form {{ status }}" action="" method="post">
                     <section class="extend3">
                     {{ form.hidden_tag() }}
-                    {{ form.user_type(class=status, placeholder='Enter User Type') }}
+                    {{ form.user_type(class=status, placeholder='Enter User Type' ) }}
                     {{ form.user_name(class=status, placeholder='Enter User Name') }}
+                        <div id="errorName"></div>
+
                     {{ form.email(class=status, placeholder='Enter Email') }}
+                        <div id="errorEmail"></div>
+
                     {{ form.password(class=status, placeholder='Enter Password') }}
+                        <div id="errorPassword"></div>
+
                     {{ form.confirm_password(class=status, placeholder='Confirm password') }}
+                        <div id="errorConfirm"></div>
+
                     {{ form.phone_number(class=status, placeholder='Enter Phone Number') }}
+                        <div id="errorPhone"></div>
+
                     {{ form.address(class=status, placeholder='Enter Address') }}
+                        <div id="errorAddress"></div>
+
                     {{ form.age(class=status, placeholder='Enter Age') }}
+                        <div id="errorAge"></div>
+
                     {{ form.pay_rate(class=status, placeholder='Enter Pay Rate') }}
+                        <div id="errorPay"></div>
+
                     {{ form.specialty(class=status, placeholder='Enter Specialty') }}
+                        <div id="errorSpecialty"></div>
                     {{form.submit(class='button')}} 
                     </section>
                 </form>                

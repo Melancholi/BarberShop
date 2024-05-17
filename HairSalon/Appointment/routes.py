@@ -3,7 +3,7 @@ from markupsafe import escape
 from HairSalon.Appointment.forms import *
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB.database import db
-from HairSalon.utilities import add_log
+from HairSalon.utilities import add_log,get_all_customers,get_all_providers
 from flask_login import login_user, logout_user, current_user, login_required, LoginManager
 from datetime import datetime
 login_manager = LoginManager()
@@ -25,7 +25,7 @@ def get_user_appointments():
 
 @Appointment_BP.route("/appointments", methods=['GET', 'POST'])
 def appointments():
-    """Function returning home.html"""
+    """Function returning the list of appointments in the database with a filtering option"""
     appointmentsTuple = db.get_all_from_table("salon_appointment")
     appointmentslist = []
     for i in appointmentsTuple:
@@ -77,6 +77,10 @@ def add_appointment():
     username =current_user.get_user_name()
     
     appointment_form = AppointmentForm()
+    
+    appointment_form.customer_name.choices= [(customer, customer) for customer in get_all_customers()]
+    appointment_form.provider_name.choices= [(provider, provider ) for provider in get_all_providers()]
+    
     user_type = current_user.get_user_type()
     if current_user.get_user_type() not in ["super_admin","admin_appoint"]:
         user_appointments = get_user_appointments()
@@ -156,12 +160,16 @@ def get_specific_appointment_data(appointment,user_type,username):
 @Appointment_BP.route("/appointment/update/<int:appointment_id>",methods=['GET','POST'])
 @login_required
 def update_appointment(appointment_id):
-    '''Updates the appointment'''
+    '''Updates the appointment with more control on update details depending on the user type'''
     safe_id = int(escape(appointment_id))
 
     form = UpdateForm()
     user_type = current_user.get_user_type()
     username = current_user.get_user_name()
+    
+    form.customer_name.choices= [(customer, customer) for customer in get_all_customers()]
+    form.provider_name.choices= [(provider, provider) for provider in get_all_providers()]
+        
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}") == []:
         flash('Appointment not found.', 'error')
         user_type = current_user.get_user_type()
@@ -173,8 +181,6 @@ def update_appointment(appointment_id):
             return redirect(url_for('Appointment_BP.appointments'))
     appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={safe_id}")[0])
     if form.validate_on_submit():
-        import pdb
-        pdb.set_trace()
         if user_type in ['client','professional']:
             data = get_specific_appointment_data(appointment,user_type,username)
         else:
@@ -242,7 +248,7 @@ def delete_appointment(appointment_id):
 
 @Appointment_BP.route("/my-appointments", methods=['GET', 'POST'])
 def my_appointments():
-    """Function returning home.html"""
+    """Function returning the users appointments with a filtering option"""
     form = FilterAppointmentForm()
     if form.validate_on_submit():
         if form.filter.data == "all":

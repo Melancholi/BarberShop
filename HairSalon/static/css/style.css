@@ -360,3 +360,15 @@ section:has(.web_error){
     padding: 20px;
   }
 /**END ERROR **/
+
+.fieldinvalid {
+    background-color: red;
+}
+
+.fieldvalid {
+    background-color: green;
+}
+input[type="submit"]:disabled {
+    background-color: grey;
+    cursor: not-allowed;
+}
