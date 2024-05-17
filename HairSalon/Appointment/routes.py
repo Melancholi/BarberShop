@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, url_for, redirect, flash,abort
+from markupsafe import escape
 from HairSalon.Appointment.forms import *
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB.database import db
@@ -53,6 +54,7 @@ def appointments():
 @login_required
 def appointment(appointment_id):
     """Function returning a specific appointment details of a person"""
+    safe_id = int(escape(appointment_id))
     appointmentsTuple = db.get_all_from_table("salon_appointment")
     appointmentslist = []
     for i in appointmentsTuple:
@@ -60,7 +62,7 @@ def appointment(appointment_id):
 
     form = FilterAppointmentForm()
     appointmentTuple = db.get_specific_from_table(
-        "salon_appointment", f"appointment_id ={appointment_id}")
+        "salon_appointment", f"appointment_id ={safe_id}")
     if appointmentTuple == []:
         flash('that appointment does not exist', 'error')
         return render_template("appointments.html", form=form, appointments=appointmentslist, status="error")
@@ -155,19 +157,21 @@ def get_specific_appointment_data(appointment,user_type,username):
 @login_required
 def update_appointment(appointment_id):
     '''Updates the appointment'''
+    safe_id = int(escape(appointment_id))
+
     form = UpdateForm()
     user_type = current_user.get_user_type()
     username = current_user.get_user_name()
-    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}") == []:
+    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}") == []:
         flash('Appointment not found.', 'error')
         user_type = current_user.get_user_type()
         if user_type == 'client' or user_type == 'professional':
             return redirect(url_for('Appointment_BP.my_appointments'))
         elif user_type == 'admin_appoint' or user_type == 'super_admin':
-            return redirect(url_for('User_BP.admin_appointment'))
+            return redirect(url_for('Administration_BP.admin_appointment'))
         else:
             return redirect(url_for('Appointment_BP.appointments'))
-    appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={appointment_id}")[0])
+    appointment = Appointment(db.get_specific_from_table("SALON_APPOINTMENT", f"APPOINTMENT_ID={safe_id}")[0])
     if form.validate_on_submit():
         import pdb
         pdb.set_trace()
@@ -186,12 +190,12 @@ def update_appointment(appointment_id):
             'PROVIDER_ID': db.get_specific_field_from_table("USER_ID","SALON_USER",f"USER_NAME='{data[1]}'")[0]
         }
 
-        db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={appointment_id}")
+        db.update_specific_to_table('SALON_APPOINTMENT', update_data, f"APPOINTMENT_ID={safe_id}")
 
         flash('Appointment updated successfully', 'success')
         if current_user.get_user_type() == "super_admin" or current_user.get_user_type() == "admin_appoint":
-            add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "UPDATE", f"Updated appointment {appointment_id}")
-        return redirect(url_for('Appointment_BP.appointment', appointment_id=appointment_id))
+            add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "UPDATE", f"Updated appointment {safe_id}")
+        return redirect(url_for('Appointment_BP.appointment', appointment_id=safe_id))
     else:
         if appointment:
             form.appointment_id.data = appointment.get_appointment_id()
@@ -208,7 +212,8 @@ def update_appointment(appointment_id):
 @login_required
 def delete_appointment(appointment_id):
     '''After verification , deletes the appointment and related data'''
-    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")==[]:
+    safe_id = int(escape(appointment_id))
+    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:
         flash('Appointment not found','error')
         if current_user.get_user_type() == 'client' or current_user.get_user_type() == 'professional':
             return redirect(url_for('Appointment_BP.my_appointments'))
@@ -217,23 +222,23 @@ def delete_appointment(appointment_id):
         else:
             return redirect(url_for('Appointment_BP.appointments'))
     user_type = current_user.get_user_type()
-    db.delete_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={appointment_id}")
-    db.delete_specific_from_table("SALON_REPORT",f"APPOINTMENT_ID={appointment_id}")
-    db.delete_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")
-    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}") == []:
+    db.delete_specific_from_table("SALON_SERVICE",f"APPOINTMENT_ID={safe_id}")
+    db.delete_specific_from_table("SALON_REPORT",f"APPOINTMENT_ID={safe_id}")
+    db.delete_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")
+    if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}") == []:
         flash("Appointment deleted!","success")
         
         if user_type == 'client' or user_type == 'professional':
             return redirect(url_for('Appointment_BP.my_appointments'))
         elif user_type == 'admin_appoint' or user_type == 'super_admin':
-            add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "DELETE", f"Removed appointment {appointment_id}")
+            add_log(current_user.get_user_id(), "SALON_APPOINTMENT", "DELETE", f"Removed appointment {safe_id}")
             return redirect(url_for('Administration_BP.admin_appointment'))
         else:
             return redirect(url_for('Appointment_BP.appointments'))
         
     else:
         flash("Appointment failed to delete!", "error")
-        return redirect(url_for("Appointment_BP.appointment",appointment_id=appointment_id))
+        return redirect(url_for("Appointment_BP.appointment",appointment_id=safe_id))
 
 @Appointment_BP.route("/my-appointments", methods=['GET', 'POST'])
 def my_appointments():
