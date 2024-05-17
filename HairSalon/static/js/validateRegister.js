@@ -15,8 +15,14 @@ function setup() {
     }
 
     function validateEmail() {
-        const email = document.querySelector('#email').value.trim();
+        const email = document.querySelector('#email').value;
         const errorDiv = document.getElementById('errorEmail');
+        //matches for values that have:
+        //at least one character not a whitespace or @
+        //followed by a @
+        //another at least one character
+        //a dot
+        //another at least one character
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (email === "" || !emailRegex.test(email)) {
@@ -29,7 +35,7 @@ function setup() {
     }
 
     function validatePassword() {
-        const password = document.querySelector('#password').value.trim();
+        const password = document.querySelector('#password').value;
         const errorDiv = document.getElementById('errorPassword');
 
         if (password === "") {
@@ -42,8 +48,8 @@ function setup() {
     }
 
     function validateConfirmPassword() {
-        const password = document.querySelector('#password').value.trim();
-        const confirmPassword = document.querySelector('#confirm_password').value.trim();
+        const password = document.querySelector('#password').value;
+        const confirmPassword = document.querySelector('#confirm_password').value;
         const errorDiv = document.getElementById('errorConfirm');
 
         if (confirmPassword === "" || confirmPassword !== password) {
@@ -56,7 +62,7 @@ function setup() {
     }
 
     function validatePhoneNumber() {
-        const phoneNumber = document.querySelector('#phone_number').value.trim();
+        const phoneNumber = document.querySelector('#phone_number').value;
         const errorDiv = document.getElementById('errorPhone');
         const phoneRegex = /^[0-9\-]+$/;
 
@@ -70,7 +76,7 @@ function setup() {
     }
 
     function validateAddress() {
-        const address = document.querySelector('#address').value.trim();
+        const address = document.querySelector('#address').value;
         const errorDiv = document.getElementById('errorAddress');
 
         if (address === "") {
@@ -83,7 +89,7 @@ function setup() {
     }
 
     function validateAge() {
-        const age = document.querySelector('#age').value.trim();
+        const age = document.querySelector('#age').value;
         const errorDiv = document.getElementById('errorAge');
         const ageNumber = parseInt(age);
 

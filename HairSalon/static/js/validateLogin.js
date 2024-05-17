@@ -2,7 +2,7 @@
 
 function setup() {
     function validateName() {
-        const userName = document.querySelector('#user_name').value.trim();
+        const userName = document.querySelector('#user_name').value;
         const errorDiv = document.getElementById('errorName');
 
         if (userName === "") {
@@ -15,7 +15,7 @@ function setup() {
     }
 
     function validatePassword() {
-        const password = document.querySelector('#password').value.trim();
+        const password = document.querySelector('#password').value;
         const errorDiv = document.getElementById('errorPassword');
 
         if (password === "") {
