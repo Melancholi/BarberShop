@@ -1,11 +1,11 @@
 from flask import Flask,render_template
 from flask_login import LoginManager
 from HairSalon.Users.User import User
-from HairSalon.config import Config
+from HairSalon.config import *
 
 login_manager = LoginManager() 
 
-def create_instance(config_file=Config):
+def create_instance(config_file=ConfigProd):
     app = Flask(__name__)
     app.config.from_object(config_file)
 

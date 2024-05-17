@@ -46,7 +46,7 @@ def AddReport(appointment_id):
 @Report_BP.route("/MyReport")
 @login_required 
 def MyReport():
-    """Function that adds a report to a perticular appointment"""
+    """Function that shows the reports related to a user"""
     if current_user.get_user_type() == "professional" or current_user.get_user_type() == "admin_appoint":
         appointmentsFromUserTuple = db.get_specific_from_table("salon_appointment", f"provider_id = {current_user.get_user_id()}")
         appointmentsFromUserList = []
@@ -80,9 +80,8 @@ def MyReport():
 
 @Report_BP.route("/ReplyReports/<int:appointment_id>", methods=['GET', 'POST'])
 @login_required 
-#+ add if currentuser.id == appointment_id ....
 def ReplyReports(appointment_id):
-    """Function that adds a report to a perticular appointment"""
+    """Function that lists the reports related to a specific appointment"""
     safe_id = int(escape(appointment_id))
 
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:
@@ -115,9 +114,8 @@ def ReplyReports(appointment_id):
 
 @Report_BP.route("/ReplyReport/<int:report_id>", methods=['GET', 'POST'])
 @login_required 
-#+ add if currentuser.id == appointment_id ....
 def ReplyReport(report_id):
-    """Function that adds a report to a perticular appointment"""
+    """Function that adds a reply report to a specific report"""
     safe_id = int(escape(report_id))
 
     if db.get_specific_from_table("SALON_REPORT",f"REPORT_ID={safe_id}")==[]:

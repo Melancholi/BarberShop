@@ -1,4 +1,7 @@
 {% extends 'base.html' %}
+{% block javascript%}
+    <script src="{{url_for('static', filename='js/validateLogin.js')}}" ></script>
+{% endblock javascript %}
 {% block content %}
     <section class="extend1">
         <section class="extend2">
@@ -11,7 +14,9 @@
                         {% else %}
                             {{ form.hidden_tag() }}
                             {{ form.user_name(class=status, placeholder='Enter UserName') }}
+                                <div id="errorName"></div>
                             {{ form.password(class=status, placeholder='Enter Password') }}
+                                <div id="errorPassword"></div>
                             {{form.submit(class='button')}} 
                         {% endif %}
                     </section>
