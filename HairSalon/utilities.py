@@ -68,3 +68,4 @@ def add_log( admin_id, changed_table, action, description):
         'Description': description
     }
     db.add_specific_to_table("LOG_TABLE", data)
+                                    

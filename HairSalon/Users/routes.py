@@ -12,7 +12,7 @@ User_BP = Blueprint("User_BP",__name__,url_prefix="/",template_folder="templates
 
 @User_BP.route("/register", methods=['GET','POST'])
 def register():
-    """Function returning register.html"""
+    """Function returning register.html, lets the user register"""
     form = RegisterForm()
     try:
         if current_user.get_user_type() == "super_admin":
@@ -75,7 +75,7 @@ def _hash_password(password):
 
 @User_BP.route("/login", methods=['GET','POST'])
 def login():
-    """Function returning login.html"""
+    """Function returning login.html, lets the user to login"""
     form = LoginForm()
     if request.method == 'POST':
         if form.validate_on_submit():
@@ -110,7 +110,7 @@ def logout():
 @User_BP.route("/edit/<int:user_id>", methods=['GET','POST'])
 @login_required
 def edit(user_id):
-    """Function returning login.html"""
+    """Function that lets the user edit its profile"""
     safe_id = int(escape(user_id))
     
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != safe_id:
@@ -189,7 +189,7 @@ def edit(user_id):
 @User_BP.route("/delete_user/<int:user_id>", methods=['GET','POST'])
 @login_required
 def delete_user(user_id):
-    """Function giving a list of things an admin user can do such as add, edit, and delete users"""
+    """Function to delete users"""
     safe_id = int(escape(user_id))
 
     if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" and current_user.get_user_id() != user_id:
