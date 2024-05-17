@@ -5,6 +5,7 @@ from HairSalon.Report.report import Report
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB.database import db
 from flask_login import login_user, logout_user, current_user, login_required
+import pdb
 
 from HairSalon.utilities import add_log
 
@@ -80,7 +81,7 @@ def MyReport():
 @Report_BP.route("/ReplyReports/<int:appointment_id>", methods=['GET', 'POST'])
 @login_required 
 def ReplyReports(appointment_id):
-    """Function that adds a report to a perticular appointment"""
+    """Function that lists the reports related to a specific appointment"""
     safe_id = int(escape(appointment_id))
 
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:
@@ -114,7 +115,7 @@ def ReplyReports(appointment_id):
 @Report_BP.route("/ReplyReport/<int:report_id>", methods=['GET', 'POST'])
 @login_required 
 def ReplyReport(report_id):
-    """Function that adds a reply report to a perticular appointment"""
+    """Function that adds a reply report to a specific report"""
     safe_id = int(escape(report_id))
 
     if db.get_specific_from_table("SALON_REPORT",f"REPORT_ID={safe_id}")==[]:
@@ -178,7 +179,9 @@ def EditReports(appointment_id):
 @login_required
 def EditReport(report_id):
     """Function that allows editing of a report"""
-    if db.get_specific_from_table("salon_report", f"report_id = {report_id}") == []:
+    safe_id = int(escape(report_id))
+
+    if db.get_specific_from_table("salon_report", f"report_id = {safe_id}") == []:
         flash('Report not found.', 'error')
         if current_user.get_user_type() == 'client' or current_user.get_user_type() == 'professional':
             return redirect(url_for('Appointment_BP.my_appointments'))
