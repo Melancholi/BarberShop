@@ -145,7 +145,7 @@ def ReplyReport(report_id):
 @Report_BP.route("/EditReports/<int:appointment_id>", methods=['GET'])
 @login_required 
 def EditReports(appointment_id):
-    """Function that lists all reports the user can edit"""
+    """Function that edit a report the user can edit"""
     safe_id = int(escape(appointment_id))
 
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={safe_id}")==[]:

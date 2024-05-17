@@ -18,7 +18,7 @@ class RegisterForm(FlaskForm):
     submit = SubmitField("Register")
 
 class AdminRegisterForm(FlaskForm):
-    """Class representing the Register Form"""
+    """Class representing the Admin Register Form"""
     user_type = SelectField("user_type", choices=[('client', 'Client'), ('professional', 'Professional'), 
                                                   ('admin_appoint', 'Admin (Appointment)'), ('admin_user', 'Admin (User)')])
     user_name = StringField("User_Name", validators=[DataRequired(), Length(max=15)])
@@ -34,14 +34,14 @@ class AdminRegisterForm(FlaskForm):
 
 
 class LoginForm(FlaskForm):
-    """Class representing the Register Form"""
+    """Class representing the Login Form"""
     user_name = StringField("User_Name", validators=[DataRequired(), Length(max=15)])
     password = PasswordField("Password", validators=[DataRequired(), Length(max=80)])
     submit = SubmitField("Login")
 
 
 class EditForm(FlaskForm):
-    """Class representing the Register Form"""
+    """Class representing the edit Form"""
     email = StringField("Email", validators=[DataRequired(), Email(), Length(max=120)])
     phone_number = StringField("Phone_Number", validators=[Optional(),Length(max=15)])
     address = StringField("Address", validators=[DataRequired(), Length(max=15)])
@@ -50,7 +50,7 @@ class EditForm(FlaskForm):
     submit = SubmitField("Confirm Edit")
 
 class UpdatePasswordForm(FlaskForm):
-    """Class representing the Register Form"""
+    """Class representing the update password Form"""
     password = PasswordField("Current_Password", validators=[Length(max=80)])
     new_password = PasswordField("New_Password", validators=[DataRequired(), Length(max=80)])
     confirm_new_password = PasswordField("Confirm_New_Password", validators=[DataRequired(),EqualTo("new_password")])
