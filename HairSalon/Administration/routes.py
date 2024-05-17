@@ -5,7 +5,6 @@ from flask_login import logout_user, current_user, login_required
 from HairSalon.utilities import add_log, save_file
 from HairSalon.Users.User import User
 from HairSalon.Appointment.appointment import Appointment
-import pdb
 
 Administration_BP = Blueprint("Administration_BP",__name__,url_prefix="/administration",template_folder="templates")
 

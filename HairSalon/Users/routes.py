@@ -6,7 +6,6 @@ from HairSalon.utilities import add_log, save_file
 from HairSalon.Users.User import User
 from HairSalon.Appointment.appointment import Appointment
 from flask_bcrypt import Bcrypt
-import pdb
 
 User_BP = Blueprint("User_BP",__name__,url_prefix="/",template_folder="templates")
 

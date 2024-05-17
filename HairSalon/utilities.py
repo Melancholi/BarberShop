@@ -46,18 +46,18 @@ def make_slots(start_hour=9,end_hour=17,slot_duration=1):
     return slots
 
 def get_all_providers():
-    providers = []
+    providers_name = []
     data = db.get_specific_from_table("SALON_USER","User_Type='professional'")
     for provider in data:
-        providers.append(User(provider[4]))
-    return providers
+        providers_name.append(provider[4])
+    return providers_name
 
 def get_all_customers():
-    customers = []
+    customers_name = []
     data = db.get_specific_from_table("SALON_USER","User_Type='client'")
     for customer in data:
-        customers.append(User(customer[4]))
-    return customers
+        customers_name.append(customer[4])
+    return customers_name
 
 def add_log( admin_id, changed_table, action, description):
     data = {

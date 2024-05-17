@@ -4,7 +4,6 @@ from HairSalon.Report.report import Report
 from HairSalon.Appointment.appointment import Appointment
 from HairSalon.OracleDB.database import db
 from flask_login import login_user, logout_user, current_user, login_required
-import pdb
 
 from HairSalon.utilities import add_log
 
@@ -43,7 +42,7 @@ def AddReport(appointment_id):
 @Report_BP.route("/MyReport")
 @login_required 
 def MyReport():
-    """Function that adds a report to a perticular appointment"""
+    """Function that shows the reports related to a user"""
     if current_user.get_user_type() == "professional" or current_user.get_user_type() == "admin_appoint":
         appointmentsFromUserTuple = db.get_specific_from_table("salon_appointment", f"provider_id = {current_user.get_user_id()}")
         appointmentsFromUserList = []
@@ -77,7 +76,6 @@ def MyReport():
 
 @Report_BP.route("/ReplyReports/<int:appointment_id>", methods=['GET', 'POST'])
 @login_required 
-#+ add if currentuser.id == appointment_id ....
 def ReplyReports(appointment_id):
     """Function that adds a report to a perticular appointment"""
     if db.get_specific_from_table("SALON_APPOINTMENT",f"APPOINTMENT_ID={appointment_id}")==[]:
@@ -110,9 +108,8 @@ def ReplyReports(appointment_id):
 
 @Report_BP.route("/ReplyReport/<int:report_id>", methods=['GET', 'POST'])
 @login_required 
-#+ add if currentuser.id == appointment_id ....
 def ReplyReport(report_id):
-    """Function that adds a report to a perticular appointment"""
+    """Function that adds a reply report to a perticular appointment"""
     if db.get_specific_from_table("SALON_REPORT",f"REPORT_ID={report_id}")==[]:
         flash('Report not found','error')
         if current_user.get_user_type() == 'client' or current_user.get_user_type() == 'professional':
@@ -172,7 +169,7 @@ def EditReports(appointment_id):
 @Report_BP.route("/EditReport/<int:report_id>", methods=['GET','POST'])
 @login_required
 def EditReport(report_id):
-    """Function that allows editing of a report"""
+    """Function that allows editing of a specific report"""
     if db.get_specific_from_table("salon_report", f"report_id = {report_id}") == []:
         flash('Report not found.', 'error')
         if current_user.get_user_type() == 'client' or current_user.get_user_type() == 'professional':
