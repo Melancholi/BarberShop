@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block javascript %}
+<script src="{{url_for('static', filename='js/confirmDelete.js')}}" ></script>
+{% endblock javascript %}
+{% block content %}
+    <section class="extend1">
+
+        
+        <section class="extend3">
+            <section class="extend2">
+            <form action="" method="post">
+                {{ form.hidden_tag() }}
+                <section class="extend5">
+                    <h2>Status</h2>
+                    {{form.filter (class='form-field') }}
+                    <h2>Sort by</h2>
+                    {{form.sort (class='form-field') }}
+                    {{form.submit (class='button') }}
+                </section>
+            </form>
+            </section>        
+        </section>
+
+
+        <section class="extend4">
+            <section class="extend2">
+                <section class="extend5">
+                    <h2>All appointments</h2>
+                        <section class="appointment_container">
+                        {% for i in appointments %}
+                            <section class="extend8">
+                                <section class="center"> Appoint ID: {{i.get_appointment_id()}}  </section>
+                                <section class="center"> Status: {{i.get_status()}}  </section>
+                                <section class="center"> Customer: {{i.get_consumer_name()}}  </section>
+                                <section class="center"> Professional: {{i.get_provider_name()}}  </section>
+                                <section class="center"> Date: {{i.get_date_only()}}  </section>
+                                <section class="center"> Slot: {{i.get_slot()}}  </section>
+                                {% if current_user.is_authenticated %}
+                                    <section class="center"><a class='select'href='{{ url_for("Appointment_BP.appointment", appointment_id=i.get_appointment_id()) }}'>  show details </a></section>
+                                    {% if i.get_consumer_name() == current_user.get_user_name() or current_user.get_user_type() == "admin_appoint"%}
+                                        <section class="center"><a  class="select" href='{{ url_for("Report_BP.AddReport", appointment_id=i.get_appointment_id()) }}'>  Add a report </a></section>
+                                        <section class="center"><a class='select' href="{{ url_for('Appointment_BP.update_appointment', appointment_id=i.get_appointment_id()) }}">  Update </a></section>
+                                    {% endif %}
+                                    {% if current_user.get_user_type() == "admin_appoint"%}
+                                        <section class="center"><a class='select delete' href="{{url_for('Appointment_BP.delete_appointment',appointment_id=i.get_appointment_id())}}">  Delete </a></section>
+                                        <section class="center"><a class="select" href='{{ url_for("Report_BP.EditReports", appointment_id=i.get_appointment_id()) }}'>  Edit reports </a></section>
+                                    {% endif %}
+                                    {% if i.get_provider_name() == current_user.get_user_name() %}
+                                        <section class="center"><a  class="select" href='{{ url_for("Report_BP.ReplyReports", appointment_id=i.get_appointment_id()) }}'>  Reply to reports </a></section>
+                                    {% endif %}
+                                {% endif %}
+                                
+                            </section>
+                        {% endfor%}  
+                        </section>
+                </section>     
+            </section>
+        </section>
+    </section>
+{% endblock content %}

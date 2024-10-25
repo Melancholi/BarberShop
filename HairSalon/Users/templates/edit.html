@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block javascript %}
+<script src="{{url_for('static', filename='js/confirmDelete.js')}}" ></script>
+{% endblock javascript%}
+{% block content %}
+    <section class="extend1">
+        <section class="extend2">
+            <section class="extend5">
+                <h2>Edit General Profile</h2>
+                <form action="" method="post" enctype="multipart/form-data">
+                    <section class="extend3">
+                        {{ form.hidden_tag() }}
+                        <p >Email</p>
+                        {{ form.email(class=status, placeholder='Edit Email') }}
+                        <p >Phone number</p>
+                        {{ form.phone_number(class=status, placeholder='Enter Phone Number') }}
+                        <p >Address</p>
+                        {{ form.address(class=status, placeholder='Edit Address') }}
+                        <p >Age</p>
+                        {{ form.age(class=status, placeholder='Edit Age') }}
+                        <p> Image</p>
+                        {{ form.profile_image(class=status, placeholder='Edit Age') }}
+
+                        {{form.submit(class='button')}} 
+                    </section>
+                </form>
+                <h2>Edit Password</h2>
+                <form action="" method="post">
+                <section class="extend3">
+                    {{ form.hidden_tag() }}
+                    {% if current_user.get_user_type() != "admin_user" and current_user.get_user_type() != "super_admin" %}
+                    {{ pass_form.password(class=status, placeholder='Enter Current Password') }}
+                    {%endif%}
+                    {{ pass_form.new_password(class=status, placeholder='Enter New Password') }}
+                    {{ pass_form.confirm_new_password(class=status, placeholder='Confirm New Password') }}
+                    {{pass_form.submit(class='button')}}
+                </section>
+                </form>        
+                {% if current_user.get_user_type() != "super_admin" %}            
+                <h2> Delete Account </h2>
+                <section class="extend3">
+                    <a class ="select delete" href="{{url_for('User_BP.delete_user', user_id=id)}}"> Delete User </a>
+                </section>
+                {%endif%}
+            </section>     
+        </section>
+    </section>
+{% endblock content %}

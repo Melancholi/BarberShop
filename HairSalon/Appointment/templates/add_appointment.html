@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block javascript%}
+<script src="{{url_for('static', filename='js/service.js')}}" ></script>
+{% endblock javascript%}
+{% block content %}
+<section class="extend1">
+    <section class="extend3">
+        <section class="extend2">
+            <form method="POST" action="{{ url_for('Appointment_BP.add_appointment') }}">
+                <section class="extend5">
+                    <h2>Create Appointment</h2>
+                    {{ appointment_form.hidden_tag() }}
+                    <div class="extend9"> 
+                        {{ appointment_form.date_appoint.label }} {{ appointment_form.date_appoint(class=status) }}
+                    </div>
+                    <div class="extend9">
+                        {{ appointment_form.slot.label }} {{ appointment_form.slot(class=status) }}
+                    </div>
+                    <div class="extend9">
+                        {{ appointment_form.venue.label }} {{ appointment_form.venue(class=status) }}
+                    </div>
+                    {% if user_type == "client" %}
+                        <div class="extend9">
+                            {{ appointment_form.provider_name.label }} {{ appointment_form.provider_name(class=status) }}
+                        </div>
+                    {% elif user_type == "professional" %}
+                        <div class="extend9">
+                            {{ appointment_form.customer_name.label }} {{ appointment_form.customer_name(class=status) }}
+                        </div>
+                    {% elif user_type == "super_admin" or user_type == "admin_appoint"%}
+                        <div class="extend9">
+                            {{ appointment_form.customer_name.label }} {{ appointment_form.customer_name(class=status) }}
+                        </div>
+                        <div class="extend9">
+                            {{ appointment_form.provider_name.label }} {{ appointment_form.provider_name(class=status) }}
+                        </div>
+                    {% else %}
+                        <div class="extend9">
+                            {{ appointment_form.provider_name.label }} {{ appointment_form.provider_name(class=status) }}
+                        </div>
+                    {% endif %}
+                    <h2> Service </h2>
+                    <div class="extend9">
+                        {{ appointment_form.service_name.label}} {{ appointment_form.service_name(class=status) }}
+                        
+                    </div>
+                    <div class="extend9">
+                        {{ appointment_form.service_price.label }} {{ appointment_form.service_price(readonly=true, class=status) }}
+                        
+                    </div>
+                    <div class="extend9">
+                        {{ appointment_form.service_materials.label }} {{ appointment_form.service_materials(readonly=true, class=status)}}
+                        
+                    </div>
+                    <button type="submit" class=normal>Add Appointment</button>
+                </section>
+            </form>
+        </section>
+    </section>
+    {% if current_user.user_type != "super_admin" and current_user.user_type != "admin_appoint" %}  
+    <section class="extend4">
+        <section class="extend2">
+            <section class="extend5" >
+                <h2>Your Appointments</h2>
+                <section class="appointment_container">
+                    {% if user_appointments %}
+                        {% for appointment in user_appointments %}
+                        <section class="extend8">
+                            <section class="center"> Appoint ID: {{appointment.get_appointment_id()}}  </section>
+                            <section class="center"> Customer: {{appointment.get_consumer_name()}}  </section>
+                            <section class="center"> Professional: {{appointment.get_provider_name()}}  </section>
+                            <section class="center"> Date: {{appointment.get_date_only()}}  </section>
+                            {% if current_user.is_authenticated %}
+                                <section class="center"><a class='select'href='{{ url_for("Appointment_BP.appointment", appointment_id=appointment.get_appointment_id()) }}'>  show details </a></section>
+                                {% if appointment.get_consumer_name() == current_user.get_user_name() or current_user.get_user_type() == "admin_appoint"%}
+                                    <section class="center"><a  class="select" href='{{ url_for("Report_BP.AddReport", appointment_id=appointment.get_appointment_id()) }}'>  Add a report </a></section>
+                                    <section class="center"><a class='select' href="{{ url_for('Appointment_BP.update_appointment', appointment_id=appointment.get_appointment_id()) }}">  Update </a></section>
+                                {% endif %}
+                                {% if current_user.get_user_type() == "admin_appoint"%}
+                                    <section class="center"><a class='select delete' href="{{url_for('Appointment_BP.delete_appointment',appointment_id=appointment.get_appointment_id())}}">  Delete </a></section>
+                                    <section class="center"><a class="select" href='{{ url_for("Report_BP.EditReports", appointment_id=appointment.get_appointment_id()) }}'>  Edit reports </a></section>
+                                {% endif %}
+                                {% if appointment.get_provider_name() == current_user.get_user_name() %}
+                                    <section class="center"><a  class="select" href='{{ url_for("Report_BP.ReplyReports", appointment_id=appointment.get_appointment_id()) }}'>  Reply to reports </a></section>
+                                {% endif %}
+                            {% endif %}
+                            
+                        </section>
+                        {% endfor %}
+                        
+                    {% else %}
+                        <p>No appointments found.</p>
+                    {% endif %}
+                </section>
+            </section>
+        </section>
+    </section>
+    {% endif %}
+
+       
+
+</section>
+{% endblock content %}
+
+
+

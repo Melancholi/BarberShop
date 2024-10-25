@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="extend1">
+    <section class="extend4">
+        <section class="extend2">
+            <section class="extend5">
+                <h2>Edit Report</h2>
+                <form class="form {{ status }}" action="{{ url_for('Report_BP.EditReport', report_id=report.get_report_id()) }}" method="post">
+                    <section class="extend3">
+                        {{ form.hidden_tag() }}
+                        <div class="extend9">
+                            {{ form.status.label }} {{ form.status(placeholder='Status',class='normal') }}
+                        </div>
+                        <div class="extend9">
+                            {{ form.date_report.label }} {{ form.date_report(placeholder='Report Date',class='normal') }}
+                        </div>
+                        {% if current_user.get_user_type() in ["super_admin", "admin_appoint"] %}
+                            <div class="extend9">
+                                {{ form.client_feedback.label }} {{ form.client_feedback(placeholder='Client Feedback',class='normal') }}
+                            </div>
+                            <div class="extend9">
+                                {{ form.provider_feedback.label }} {{ form.provider_feedback(placeholder='Provider Feedback',class='normal') }}
+                            </div>
+                        {% elif current_user.get_user_type() == "professional" %}
+                            <div class="extend9">
+                                {{ form.provider_feedback.label }} {{ form.provider_feedback(placeholder='Provider Feedback',class='normal') }}
+                            </div>
+                        {% else %}
+                            <div class="extend9">
+                                {{ form.client_feedback.label }} {{ form.client_feedback(placeholder='Client Feedback',class='normal') }}
+                            </div>
+                        {% endif %}
+                        <button type="submit" class="button">Update Report</button>
+                    </section>
+                </form>
+            </section>     
+        </section>
+    </section>
+</section>
+
+{% endblock %}

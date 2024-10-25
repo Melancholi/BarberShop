@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <section class="extend1">
+        <section class="extend4">
+            <section class="extend2">
+                <section class="extend5">
+                {% if current_user.is_authenticated %}
+                    {% if (current_user.get_user_type() in ["admin_appoint","client","super_admin"] and form_type=="add") %}
+                    <h2>Add report</h2> 
+                    <form class="form {{ status }}" action="{{ url_for('Report_BP.AddReport', appointment_id=id) }}" method="post">
+                        <section class="extend3">
+                            {{ form.hidden_tag() }}
+                            {{ form.status(class=status, placeholder='Status') }}
+                            {{ form.date_report(class=status, placeholder='Report Date',readonly=true) }}
+                            {{ form.feedback(class=status, placeholder='Client Feedback') }}
+                            {{ form.submit(class='button')}}
+                        </section>
+                    </form>
+                    {% endif %}
+                    {% if (current_user.get_user_type() in ["admin_appoint","super_admin","professional"] and form_type=="reply")%}
+                        <h2>Reply to reports</h2> 
+                        <ul class="center">
+                            {% if reports %}
+                                {% for i in reports %}
+                                <li>
+                                    <section class="center"> {{i}}  </section>
+                                    <form class="form {{ status }}" action="{{ url_for('Report_BP.ReplyReport', report_id=i.get_report_id()) }}" method="post">
+                                        <section class="extend3">
+                                            
+                                            {{ form.submit(class='button', placeholder='Reply to specific report') }}
+                                        </section>
+                                    </form>
+                                </li>
+                                {% endfor%}  
+                            {% else %}
+                                    <p> No reports to reply to ... <p>
+                            {% endif %}
+                        </ul>
+                    {% endif %}
+                {%endif %}
+
+
+
+
+
+
+
+
+                
+                </section>
+            </section>
+        </section>
+    </section>
+    
+{% endblock content %}

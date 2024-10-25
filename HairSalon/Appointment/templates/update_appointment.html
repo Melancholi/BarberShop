@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="extend1">
+    <section class="extend2">
+        <section class="extend5">
+            <h2>Update Appointment</h2>
+            <form method="POST">
+                <section class="extend3">
+                {{ form.hidden_tag() }}
+                <p>Appointment ID</p>
+                {{ form.appointment_id(class="normal",readonly=true) }}
+                <p>Status</p>
+                {{ form.status(class="normal") }}
+                <p>Appointment Date</p>
+                {{ form.date_appoint(class="normal") }}
+                <p>Slot</p>
+                {{ form.slot(class="normal") }}
+                <p>Venue</p>
+                {{ form.venue(class="normal") }}
+                {% if current_user.get_user_type() in ['client','professional'] %}
+                    <p>Provider Name</p> <input type="text" class="normal" readonly value="{{ form.provider_name.data }}"/>
+                    <p>Consumer Name</p> <input type="text" class="normal" readonly value="{{ form.customer_name.data }}"/>
+                {% elif current_user.get_user_type() == "admin_appoint" or current_user.get_user_type() == "super_admin"%}
+                    <p>Provider Name</p> {{ form.provider_name(class="normal") }}
+                    <p>Consumer Name</p> {{ form.customer_name(class="normal",readonly=true) }}
+                {% endif %}
+                    <button type="submit" class="button">Update Appointment</button>
+            </section>
+            </form>
+        </section>
+    </section>
+</section>
+{% endblock content %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="extend1">
+    <section class="extend4">
+        <section class="extend2">
+            <section class="extend5">
+                <h2>Reports</h2>
+                <ul>
+                    {% if reportlist %}
+                        {% for report in reportlist %}
+                            <li>
+                                <p>Report ID: {{ report.get_report_id() }}</p>
+                                <p>Status: {{ report.get_status() }}</p>
+                                <p>Date: {{ report.get_date_report() }}</p>
+                                {% if current_user.get_user_type() in ["super_admin","admin_appoint"] %}
+                                    <p>Feedback Client: {{ report.get_feedback_client() }}</p>
+                                    <p>Feedback Professional: {{ report.get_feedback_professional() }}</p>
+                                {% elif current_user.get_user_type() == "professional" %}
+                                    <p>Feedback Professional: {{ report.get_feedback_professional() }}</p>
+                                {% else %}
+                                    <p>Feedback Client: {{ report.get_feedback_client() }}</p>
+                                {% endif%}                            
+                                <a href="{{ url_for('Report_BP.EditReport', report_id=report.get_report_id()) }}" class="button">Edit</a>
+                            </li>
+                        {% endfor %}
+                    {% else %}
+                            <p> No reports to edit...</p>
+                    {% endif %}
+                </ul>
+            </section>     
+        </section>
+    </section>
+</section>
+
+{% endblock content %}
